@@ -1,0 +1,43 @@
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.turbo/
+.env
+.env.local
+.env.development
+.env.production
+.DS_Store
+prisma/client/
+prisma/client-sqlite/
+prisma/.schema.sqlite.prisma
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+
+# Turbo
+.turbo/
+
+# iOS
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+
+# Android
+android/build/
+android/app/build/
+
+# Environment
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Local recovery copies contain private data
+packages/database/backups/
+
+# Private local verification and build scratch files
+tmp/
