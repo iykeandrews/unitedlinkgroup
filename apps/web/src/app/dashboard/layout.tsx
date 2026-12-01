@@ -1,5 +1,6 @@
 'use client';
 
+import { BirthdayNotice } from "@/components/BirthdayNotice";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -525,7 +526,10 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
              }}
            />
         ) : (
-           children
+           <>
+             <BirthdayNotice businessId={selectedBusiness?.id} role={userRole} />
+             {children}
+           </>
         )}
       </main>
 

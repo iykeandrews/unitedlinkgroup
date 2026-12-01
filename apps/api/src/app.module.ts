@@ -1,3 +1,4 @@
+import { BirthdaysModule } from "./birthdays/birthdays.module";
 import { AppUpdateNotificationsService } from "./app-update-notifications.service";
 import { PrismaModule } from './prisma.module';
 import { Module } from '@nestjs/common';
@@ -56,6 +57,7 @@ import { VendorsModule } from './vendors/vendors.module';
       limit: parseInt(process.env.THROTTLE_LIMIT || '600', 10),
     }]),
     ScheduleModule.forRoot(),
+    BirthdaysModule,
     PrismaModule,
     AuthModule, 
     UsersModule, 

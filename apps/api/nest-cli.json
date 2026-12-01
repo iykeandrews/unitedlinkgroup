@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "tsConfigPath": "tsconfig.build.json",
-    "assets": ["employee-forms/united-link-letterhead.jpg"]
+    "assets": [
+      "employee-forms/united-link-letterhead.jpg",
+      "birthdays/assets/*.gif"
+    ]
   }
 }
