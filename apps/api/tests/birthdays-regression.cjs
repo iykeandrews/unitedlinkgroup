@@ -17,6 +17,9 @@ const email=birthdayEmail('<Alex>','A&B');
 assert.ok(email.html.includes('&lt;Alex&gt;')&&email.html.includes('A&amp;B'));
 assert.ok(email.html.includes('cid:birthday-celebration')&&email.text.includes('Happy Birthday'));
 assert.ok(!email.html.includes('<script'));
+const branded=birthdayEmail('Iyke','United Link Group');
+assert.ok(branded.html.includes('United Link Security Agency'));
+assert.ok(!branded.html.includes('United Link Group')&&!branded.text.includes('United Link Group'));
 
 (async()=>{
  const logs=new Map(), notices=new Map(), deliveries=[];

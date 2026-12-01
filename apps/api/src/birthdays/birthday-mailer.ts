@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import nodemailer from 'nodemailer';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { birthdayEmail } from './birthday-email';
+import { birthdayBusinessName, birthdayEmail } from './birthday-email';
 
 @Injectable()
 export class BirthdayMailer {
@@ -12,10 +12,12 @@ export class BirthdayMailer {
     if (!host || !user || !pass) throw new Error('Birthday email sender is not configured');
     const transport = nodemailer.createTransport({ host, port:Number(env('SMTP_PORT') || 465), secure:env('SMTP_SECURE') !== 'false', auth:{user,pass}, tls:{rejectUnauthorized:true,servername:host}, connectionTimeout:15000, socketTimeout:30000 });
     const artwork = readFileSync(join(__dirname, 'assets', 'birthday-celebration.gif'));
+    const configuredFrom = env('FROM') || user;
+    const senderAddress = configuredFrom.match(/<([^>]+)>/)?.[1] || configuredFrom;
     return {
       verify: () => transport.verify(),
       send: (to: string, firstName: string, business: string) => transport.sendMail({
-        from:env('FROM') || user, replyTo:env('REPLY_TO') || undefined, to,
+        from:{name:birthdayBusinessName(business),address:senderAddress}, replyTo:env('REPLY_TO') || undefined, to,
         ...birthdayEmail(firstName, business),
         attachments:[{filename:'birthday-celebration.gif',content:artwork,contentType:'image/gif',cid:'birthday-celebration',contentDisposition:'inline'}],
       }),

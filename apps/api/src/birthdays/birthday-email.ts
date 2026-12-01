@@ -1,6 +1,11 @@
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 
+export function birthdayBusinessName(name: string) {
+  return name.replace(/United\s*Link\s*Group/ig, 'United Link Security Agency');
+}
+
 export function birthdayEmail(firstName: string, businessName: string) {
+  businessName = birthdayBusinessName(businessName);
   const name = escapeHtml(firstName);
   const business = escapeHtml(businessName);
   return {
