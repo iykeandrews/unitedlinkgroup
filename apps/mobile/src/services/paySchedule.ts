@@ -1,5 +1,6 @@
 // US operating calendar; dates are civil dates, independent of the phone's zone.
-export function nextPaycheck(now = new Date()) {
+export type PaidPayPeriod = { start: string; end: string };
+export function nextPaycheck(now = new Date(), paidPeriods: PaidPayPeriod[] = []) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     year: "numeric",
@@ -13,23 +14,28 @@ export function nextPaycheck(now = new Date()) {
     day = read("day");
   const civil = (y: number, m: number, d: number) =>
     new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
-  if (day === 1)
-    return {
+  let next = day === 1
+    ? {
       due: civil(year, month, 1),
       start: civil(year, month - 1, 1),
       end: civil(year, month - 1, 15),
-    };
-  if (day <= 15)
-    return {
+    }
+    : day <= 15 ? {
       due: civil(year, month, 15),
       start: civil(year, month - 1, 16),
       end: civil(year, month, 0),
-    };
-  return {
+    } : {
     due: civil(year, month + 1, 1),
     start: civil(year, month, 1),
     end: civil(year, month, 15),
   };
+  while (paidPeriods.some(period => period.start <= next.start && period.end >= next.end)) {
+    const [y, m] = next.start.split('-').map(Number);
+    next = next.end.endsWith('-15')
+      ? {start:civil(y,m-1,16),end:civil(y,m,0),due:civil(y,m,15)}
+      : {start:civil(y,m,1),end:civil(y,m,15),due:civil(y,m+1,1)};
+  }
+  return next;
 }
 export const payDateLabel = (value: string) => {
   const [y, m, d] = value.split("-");

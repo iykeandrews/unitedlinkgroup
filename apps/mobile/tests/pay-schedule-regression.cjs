@@ -9,4 +9,10 @@ assert.deepEqual(next(new Date('2027-01-01T12:00Z')),{due:'2027-01-01',start:'20
 assert.deepEqual(next(new Date('2028-03-02T12:00Z')),{due:'2028-03-15',start:'2028-02-16',end:'2028-02-29'});
 assert.equal(next(new Date('2026-11-16T02:00Z')).due,'2026-11-15');
 assert.equal(mod.exports.payDateLabel('2026-11-15'),'11/15/2026');
+const paid=[{start:'2026-11-01',end:'2026-11-15'}];
+assert.deepEqual(next(new Date('2026-12-01T12:00Z'),paid),{due:'2026-12-15',start:'2026-11-16',end:'2026-11-30'});
+assert.equal(next(new Date('2026-11-23T12:00Z'),paid).due,'2026-12-15');
+assert.equal(next(new Date('2026-12-01T12:00Z'),[{start:'2026-11-01',end:'2026-11-14'}]).due,'2026-12-01');
+assert.deepEqual(next(new Date('2026-12-01T12:00Z'),[...paid,{start:'2026-11-16',end:'2026-11-30'}]),{due:'2027-01-01',start:'2026-12-01',end:'2026-12-15'});
+assert.deepEqual(next(new Date('2027-01-01T12:00Z'),[{start:'2026-12-01',end:'2026-12-15'}]),{due:'2027-01-15',start:'2026-12-16',end:'2026-12-31'});
 console.log('Pay schedule passed: both pay periods, deadline days, year rollover, leap years and US operating dates.');
