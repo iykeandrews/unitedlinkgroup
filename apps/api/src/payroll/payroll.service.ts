@@ -1,3 +1,4 @@
+import { payrollCalendarDay } from './paid-periods';
 import {
   allocateFlexPay,
   flexPayCutoff,
@@ -73,6 +74,13 @@ export class PayrollService {
     if (business) return business.id;
 
     throw new BadRequestException("User is not associated with a business");
+  }
+
+  async getPaidPayPeriods(user: any, businessIdHeader?: string) {
+    const businessId = businessIdHeader || user.businessId || await this.getBusinessId(user.userId);
+    await this.validateBusinessAccess(businessId,user);
+    const runs=await this.prisma.payroll.findMany({where:{businessId,status:'PAID'},select:{periodStart:true,periodEnd:true,calendarTimeZone:true},orderBy:{periodEnd:'desc'}});
+    return runs.map(run=>({start:payrollCalendarDay(run.periodStart,run.calendarTimeZone||'UTC'),end:payrollCalendarDay(run.periodEnd,run.calendarTimeZone||'UTC')}));
   }
 
   async getPayStubsForUser(userId: string) {

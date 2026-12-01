@@ -111,6 +111,12 @@ export class PayrollController {
     return this.payrollService.updatePayStub(id, updates, req.user);
   }
 
+  @Get('paid-periods')
+  @Roles(UserRole.BUSINESS_ADMIN,UserRole.SUPER_ADMIN,UserRole.MANAGER,UserRole.EMPLOYEE,UserRole.FINANCE)
+  getPaidPayPeriods(@Request() req: any,@Headers('x-business-id') businessId?: string) {
+    return this.payrollService.getPaidPayPeriods(req.user,businessId);
+  }
+
   @Get("paystubs")
   @Roles(
     UserRole.BUSINESS_ADMIN,
