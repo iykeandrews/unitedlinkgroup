@@ -3,7 +3,9 @@
     "tsConfigPath": "tsconfig.build.json",
     "assets": [
       "employee-forms/united-link-letterhead.jpg",
-      "birthdays/assets/*.gif"
+      "birthdays/assets/*.gif",
+      "onboarding/assets/*.pdf",
+      "onboarding/assets/*.json"
     ]
   }
 }

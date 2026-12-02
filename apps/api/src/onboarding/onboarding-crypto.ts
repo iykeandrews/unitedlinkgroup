@@ -1,0 +1,6 @@
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'crypto';
+export const tokenHash=(token:string)=>createHash('sha256').update(token).digest('hex');
+function key(){const secret=process.env.ENCRYPTION_SECRET||process.env.JWT_SECRET;if(!secret)throw new Error('Employment form encryption must be configured');return createHash('sha256').update(`employment-records:${secret}`).digest();}
+export function seal(value:unknown){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key(),iv);const body=Buffer.concat([cipher.update(JSON.stringify(value),'utf8'),cipher.final()]);return [iv,cipher.getAuthTag(),body].map(b=>b.toString('base64')).join('.');}
+export function unseal(value:string|null):any {if(!value)return {};const [iv,tag,body]=value.split('.').map(v=>Buffer.from(v,'base64'));const decipher=createDecipheriv('aes-256-gcm',key(),iv);decipher.setAuthTag(tag);return JSON.parse(Buffer.concat([decipher.update(body),decipher.final()]).toString('utf8'));}
+export function sessionSecret(){const secret=process.env.JWT_SECRET;if(!secret)throw new Error('Employment form authentication must be configured');return createHash('sha256').update(`employment-session:${secret}`).digest('hex');}

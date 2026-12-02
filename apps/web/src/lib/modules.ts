@@ -198,8 +198,8 @@ export const MODULES: Module[] = [
   },
   { 
     id: 'People_EmploymentForms', 
-    name: 'Employment Forms', 
-    description: 'Create, assign, and track employee forms', 
+    name: 'Employment & Onboarding', 
+    description: 'Invite employees, complete employment packets and manage forms', 
     icon: FileSignature, 
     category: 'Core',
     route: '/dashboard/people/employment-forms'
