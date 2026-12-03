@@ -10,6 +10,7 @@ datasource db {
 
 // Global Users (Super Admins / Owners)
 model User {
+  historyReadReceipts EmployeeHistoryReadReceipt[]
   officerAssessments OfficerAssessment[]
   mobileSessions MobileSession[]
   id        String   @id @default(uuid())
@@ -52,6 +53,7 @@ model User {
 
 // The Tenant
 model Business {
+  conductHistory EmployeeHistoryRecord[]
   onboardingInvitations EmployeeOnboarding[]
   flexPayments FlexPay[]
   officerAssessments OfficerAssessment[]
@@ -166,6 +168,7 @@ model Role {
 }
 
 model Employee {
+  conductHistory EmployeeHistoryRecord[]
   onboardingInvitations EmployeeOnboarding[]
   flexPayments FlexPay[]
   officerAssessments OfficerAssessment[]
@@ -1824,4 +1827,61 @@ model EmployeeOnboarding {
   updatedAt DateTime @updatedAt
   @@index([businessId, status])
   @@index([employeeId])
+}
+
+// Management documentation; source observations are read live rather than copied here.
+model EmployeeHistoryRecord {
+  id String @id @default(uuid())
+  businessId String
+  business Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  employeeId String
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  occurredAt DateTime
+  category String
+  title String
+  description String
+  managementAction String @default("")
+  employeeResponse String @default("")
+  actionType String?
+  status String @default("PENDING")
+  sharedWithEmployee Boolean @default(false)
+  sourceType String?
+  sourceId String?
+  createdById String
+  actorName String
+  version Int @default(0)
+  archivedAt DateTime?
+  evidence String @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  revisions EmployeeHistoryRevision[]
+  readReceipts EmployeeHistoryReadReceipt[]
+  @@unique([businessId, employeeId, sourceType, sourceId])
+  @@index([businessId, employeeId, occurredAt])
+  @@index([businessId, category, status])
+}
+model EmployeeHistoryRevision {
+  id String @id @default(uuid())
+  recordId String
+  record EmployeeHistoryRecord @relation(fields: [recordId], references: [id], onDelete: Restrict)
+  actorUserId String
+  actorName String
+  action String
+  reason String
+  snapshot String
+  createdAt DateTime @default(now())
+  @@index([recordId, createdAt])
+}
+
+// Receipt confirms viewing only; it is not agreement with a management finding.
+model EmployeeHistoryReadReceipt {
+  id String @id @default(uuid())
+  recordId String
+  record EmployeeHistoryRecord @relation(fields: [recordId], references: [id], onDelete: Restrict)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  recordVersion Int
+  readAt DateTime @default(now())
+  @@unique([recordId, userId])
+  @@index([userId, readAt])
 }

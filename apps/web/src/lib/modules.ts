@@ -391,7 +391,9 @@ export const MODULES: Module[] = [
   },
 
   { id: 'Insights_Complaints', name: 'Customer Complaints', description: 'Customer concerns and resolution records', icon: MessageSquare, category: 'Core', route: '/dashboard/insights/complaints' },
-  { id: 'Insights_Queries', name: 'Officer Queries & Decisions', description: 'Misconduct queries, responses and decisions', icon: ClipboardList, category: 'Core', route: '/dashboard/insights/queries' },
+  { id: 'People_ConductHistory', name: 'Conduct & Performance History', description: 'Employee lifecycle documentation', icon: ClipboardList, category: 'Core', route: '/dashboard/people/conduct-history' },
+  { id: 'People_DisciplinaryRegister', name: 'Disciplinary Action Register', description: 'Consolidated formal actions and responses', icon: ClipboardList, category: 'Core', route: '/dashboard/people/disciplinary-register' },
+  { id: 'Insights_Queries', name: 'Conduct & Performance History', description: 'Employee history, achievements, queries and decisions', icon: ClipboardList, category: 'Core', route: '/dashboard/insights/queries' },
 
   // Core Modules - Communications
   { 

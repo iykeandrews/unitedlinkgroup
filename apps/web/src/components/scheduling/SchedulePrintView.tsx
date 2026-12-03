@@ -1,5 +1,5 @@
-import { formatRecordTime } from '../../lib/time/record-zone';
 'use client';
+import { formatRecordTime } from '../../lib/time/record-zone';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';

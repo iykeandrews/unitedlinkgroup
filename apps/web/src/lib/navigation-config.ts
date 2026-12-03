@@ -26,6 +26,8 @@ export const NAV_GROUPS: NavGroup[] = [
       'My_Profile',
       'People',
       'People_EmploymentStatus',
+      'People_ConductHistory',
+      'People_DisciplinaryRegister',
       'People_Roles',
       'People_Departments',
       'People_Certifications',

@@ -1,3 +1,4 @@
+import EmployeeHistory from "./conduct/EmployeeHistory";
 import Link from 'next/link';
 import RateHistory from "./people/RateHistory";
 import { employmentForm, employmentField, employmentPayload } from "./people/employment";
@@ -157,7 +158,7 @@ interface EmployeeProfileModalProps {
   highlightQualificationId?: string;
 }
 
-type Tab = 'Personal' | 'Employment' | 'Qualifications' | 'Shifts' | 'Leave' | 'Availability' | 'News feed';
+type Tab = 'Conduct History' | 'Personal' | 'Employment' | 'Qualifications' | 'Shifts' | 'Leave' | 'Availability' | 'News feed';
 
 const ContentCard = ({ title, children, className = '', action }: { title?: React.ReactNode, children: React.ReactNode, className?: string, action?: React.ReactNode }) => (
   <motion.div
@@ -1125,6 +1126,7 @@ export function EmployeeProfileModal({ isOpen, onClose, employee, onUpdate, init
                 Scheduling
               </h3>
               <div className="space-y-1">
+                <SidebarItem tab="Conduct History" label="Conduct & Performance History" />
                 <SidebarItem tab="Shifts" label="Shift History" />
                 <SidebarItem tab="Leave" label="Leave & Time Off" />
                 <SidebarItem tab="Availability" label="Availability" />
@@ -2073,6 +2075,7 @@ export function EmployeeProfileModal({ isOpen, onClose, employee, onUpdate, init
               <RateHistory key={employee.id} employeeId={employee.id} businessId={roleBusinessId} revision={rateHistoryRevision} />
             )}
 
+            {activeTab === 'Conduct History' && employee && <EmployeeHistory key={employee.id} employeeId={employee.id}/>}
             {activeTab === 'Shifts' && (
               <ContentCard
                 title={

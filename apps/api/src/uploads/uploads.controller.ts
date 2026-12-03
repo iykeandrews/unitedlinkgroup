@@ -1,4 +1,4 @@
-import { Controller, Query, Post, UseInterceptors, UploadedFile, Get, Param, Res, BadRequestException, UseGuards, Injectable, ExecutionContext } from '@nestjs/common';
+import { Controller, Query, Post, UseInterceptors, UploadedFile, Get, Param, Res, BadRequestException, UseGuards, Injectable, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthGuard } from '@nestjs/passport';
 import { Response } from 'express';
@@ -103,6 +103,7 @@ export class UploadsController {
   async serveFile(@Param('filename') filename: string, @Res() res: Response, @Query('stream') stream?: string) {
     // Prevent directory traversal
     const safeFilename = path.basename(filename);
+    if (safeFilename.startsWith("conduct-private-")) throw new ForbiddenException("Use the employee history attachment endpoint");
     if (this.uploadsService.isS3Enabled()) {
       if (stream === '1') {
         const file = await this.uploadsService.getStoredFileStream(safeFilename);
