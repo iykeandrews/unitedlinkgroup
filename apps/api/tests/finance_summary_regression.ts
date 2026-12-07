@@ -302,6 +302,24 @@ async function main() {
       ),
     /Access denied/,
   );
+  const reviewEmployee = {...employee("review-contractor", 0), workerType:"CONTRACTOR_1099"};
+  const originalData = JSON.stringify(data);
+  const reviewed = buildFinanceSummary({...data,reviewEmployees:[reviewEmployee,{...w2,workerType:"W2"}],reviewAdjustments:[{employeeId:reviewEmployee.id,gross:850,reason:"Fixed pay for review"},{employeeId:w2.id,deductions:30,reason:"One-time deduction for review"}]},query);
+  assert.equal(reviewed.workers.find(w=>w.employeeId===reviewEmployee.id).gross,850);
+  assert.equal(reviewed.workers.find(w=>w.employeeId===reviewEmployee.id).hours,0);
+  assert.equal(reviewed.workers.find(w=>w.employeeId===reviewEmployee.id).actualHours,null);
+  assert.equal(reviewed.totals.grossPay,report.totals.grossPay+850);
+  assert.equal(reviewed.totals.deductions,report.totals.deductions+30);
+  assert.equal(reviewed.workers.find(w=>w.employeeId===w2.id).gross,report.workers.find(w=>w.employeeId===w2.id).gross);
+  assert.equal(reviewed.locations.reduce((n,l)=>n+l.gross,0),reviewed.totals.grossPay);
+  assert.equal(reviewed.deductions.filter(d=>d.status==="REVIEW_ONLY").length,1);
+  assert.equal(JSON.stringify(data),originalData);
+  assert.throws(()=>buildFinanceSummary({...data,reviewEmployees:[],reviewAdjustments:[{employeeId:"foreign",gross:850,reason:"Foreign"}]},query));
+  assert.throws(()=>buildFinanceSummary({...data,reviewEmployees:[reviewEmployee],reviewAdjustments:[{employeeId:reviewEmployee.id,gross:-1,reason:"Invalid"}]},query));
+  const reviewWorkbook = new ExcelJS.Workbook();
+  await reviewWorkbook.xlsx.load(await financeSummaryExcel(reviewed) as any);
+  assert(reviewWorkbook.getWorksheet("Deduction detail")!.getSheetValues().flat(2).includes("REVIEW_ONLY"));
+  assert((await financeSummaryPdf(reviewed)).length>100);
   console.log(
     "PASS: service-period revenue, draft exclusions, partial invoice warnings, approved hours, schedule deduplication, historical/shift pay, FUTA annual cap, optional tax, 1099 exclusion, deduction deduplication, incomplete wage warning, tenant access, read-only generation and PDF.",
   );

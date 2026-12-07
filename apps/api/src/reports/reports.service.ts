@@ -17,6 +17,12 @@ export class ReportsService {
     try { overrides=query.manualAmounts !== undefined ? JSON.parse(query.manualAmounts) : (saved?.details ? JSON.parse(saved.details).values : {}); }
     catch { throw new BadRequestException("Invalid saved summary adjustments."); }
     query={...query,manualAmounts:JSON.stringify(overrides)};
+    const workerReview = await this.prisma.auditLog.findFirst({where:{businessId,resource:"FINANCE_SUMMARY_WORKER_REVIEW",resourceId:options.from+"|"+options.to,action:"SAVE"},orderBy:[{createdAt:"desc"},{id:"desc"}]});
+    let reviewAdjustments: any[] = [];
+    try { reviewAdjustments = workerReview?.details ? JSON.parse(workerReview.details).entries : []; }
+    catch { throw new BadRequestException("Invalid saved worker review adjustments."); }
+    if (!Array.isArray(reviewAdjustments)) throw new BadRequestException("Invalid worker review adjustments.");
+    const reviewEmployees = reviewAdjustments.length ? await this.prisma.employee.findMany({where:{businessId,id:{in:reviewAdjustments.map(r=>r.employeeId)}},select:{id:true,firstName:true,lastName:true,workerType:true,payType:true,hourlyRate:true,salary:true,w2Profile:true,contractorProfile:true}}) : [];
     const lower=new Date(options.year+'-01-01T00:00:00Z');lower.setUTCDate(lower.getUTCDate()-9);
     const upper=new Date(options.to+'T00:00:00Z');upper.setUTCDate(upper.getUTCDate()+2);
     const [business,sheets,rateChanges,invoices,locations,shifts,stubs,repayments,loans]=await Promise.all([
@@ -30,7 +36,7 @@ export class ReportsService {
       this.prisma.loanRepayment.findMany({where:{loan:{employee:{businessId}},date:{gte:new Date(options.from+'T00:00:00Z'),lt:upper}},include:{loan:{include:{employee:{select:{firstName:true,lastName:true}}}}}}),
       this.prisma.loan.findMany({where:{employee:{businessId},status:{in:['APPROVED','PAID']}},include:{employee:{select:{firstName:true,lastName:true}}}}),
     ]);
-    return {report:{...buildFinanceSummary({business,sheets,rateChanges,invoices,locations,shifts,stubs,repayments,loans},query),savedOverrides:overrides,savedAt:saved?.createdAt || null},logoUrl:business.logoUrl};
+    return {report:{...buildFinanceSummary({business,sheets,rateChanges,invoices,locations,shifts,stubs,repayments,loans,reviewAdjustments,reviewEmployees},query),savedOverrides:overrides,savedAt:saved?.createdAt || null},logoUrl:business.logoUrl};
   }
 
   async saveFinanceSummary(businessId:string, query:any, userId:string) {
