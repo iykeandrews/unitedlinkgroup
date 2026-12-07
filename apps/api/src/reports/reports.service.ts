@@ -19,6 +19,7 @@ export class ReportsService {
     query={...query,manualAmounts:JSON.stringify(overrides)};
     const workerReview = await this.prisma.auditLog.findFirst({where:{businessId,resource:"FINANCE_SUMMARY_WORKER_REVIEW",resourceId:options.from+"|"+options.to,action:"SAVE"},orderBy:[{createdAt:"desc"},{id:"desc"}]});
     let reviewAdjustments: any[] = [];
+    const adjustmentApproval = workerReview?.details ? JSON.parse(workerReview.details).approved === true : false;
     try { reviewAdjustments = workerReview?.details ? JSON.parse(workerReview.details).entries : []; }
     catch { throw new BadRequestException("Invalid saved worker review adjustments."); }
     if (!Array.isArray(reviewAdjustments)) throw new BadRequestException("Invalid worker review adjustments.");
@@ -36,7 +37,7 @@ export class ReportsService {
       this.prisma.loanRepayment.findMany({where:{loan:{employee:{businessId}},date:{gte:new Date(options.from+'T00:00:00Z'),lt:upper}},include:{loan:{include:{employee:{select:{firstName:true,lastName:true}}}}}}),
       this.prisma.loan.findMany({where:{employee:{businessId},status:{in:['APPROVED','PAID']}},include:{employee:{select:{firstName:true,lastName:true}}}}),
     ]);
-    return {report:{...buildFinanceSummary({business,sheets,rateChanges,invoices,locations,shifts,stubs,repayments,loans,reviewAdjustments,reviewEmployees},query),savedOverrides:overrides,savedAt:saved?.createdAt || null},logoUrl:business.logoUrl};
+    return {report:{...buildFinanceSummary({business,sheets,rateChanges,invoices,locations,shifts,stubs,repayments,loans,reviewAdjustments,reviewEmployees,adjustmentApproval,adjustmentReference:workerReview?.id},query),savedOverrides:overrides,savedAt:saved?.createdAt || null},logoUrl:business.logoUrl};
   }
 
   async saveFinanceSummary(businessId:string, query:any, userId:string) {

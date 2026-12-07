@@ -194,7 +194,7 @@ export function financeSummaryPdf(
       ],
       workers.map((w) => [
         w.name,
-        w.profileRate == null ? "Review" : cash(w.profileRate),
+        w.profileRate == null ? (w.approvedFixedPay ? "Fixed pay" : "Review") : cash(w.profileRate),
         w.hours.toFixed(2),
         w.actualHours == null ? "Review" : w.actualHours.toFixed(2),
         w.missing ? "Review" : cash(w.gross),

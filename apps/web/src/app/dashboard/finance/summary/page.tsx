@@ -284,7 +284,7 @@ export default function FinanceSummaryPage() {
           </p>
         )}
       </section>
-      {report?.workerReviews?.length > 0 && <section className="rounded-xl border p-5 dark:border-slate-700"><h2 className="font-bold">Worker adjustments for review</h2><p className="mt-2 text-sm text-slate-500">For this reporting period only. These amounts appear in this summary and downloads; they have not been added to payroll or posted as payments or loan repayments.</p><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Officer</th><th className="p-2">Pay for review</th><th className="p-2">Deduction for review</th><th className="p-2">Note</th></tr></thead><tbody>{report.workerReviews.map((r:any)=><tr key={r.employeeId} className="border-t"><td className="p-2">{r.name}</td><td className="p-2">{r.gross === undefined ? "—" : formatCurrency(r.gross,report.business.currency)}</td><td className="p-2">{r.deductions === undefined ? "—" : formatCurrency(r.deductions,report.business.currency)}</td><td className="p-2">{r.reason}</td></tr>)}</tbody></table></div></section>}
+      {report?.workerReviews?.length > 0 && <section className="rounded-xl border p-5 dark:border-slate-700"><h2 className="font-bold">{report.adjustmentsApproved ? "Approved worker adjustments" : "Worker adjustments for review"}</h2><p className="mt-2 text-sm text-slate-500">{report.adjustmentsApproved ? "Approved for this pay period and payroll calculations. This does not mark payroll paid or post loan repayments." : "For this reporting period only. These amounts appear in this summary and downloads; they have not been added to payroll or posted as payments or loan repayments."}</p><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Officer</th><th className="p-2">Hours</th><th className="p-2">{report.adjustmentsApproved ? "Approved pay" : "Pay for review"}</th><th className="p-2">{report.adjustmentsApproved ? "Approved deduction" : "Deduction for review"}</th><th className="p-2">Note</th></tr></thead><tbody>{report.workerReviews.map((r:any)=><tr key={r.employeeId} className="border-t"><td className="p-2">{r.name}</td><td className="p-2">{r.hours === undefined ? "—" : Number(r.hours).toFixed(2)}</td><td className="p-2">{r.gross === undefined ? "—" : formatCurrency(r.gross,report.business.currency)}</td><td className="p-2">{r.deductions === undefined ? "—" : formatCurrency(r.deductions,report.business.currency)}</td><td className="p-2">{r.reason}</td></tr>)}</tbody></table></div></section>}
       {report && (
         <section className="rounded-xl border p-5 dark:border-slate-700">
           <h2 className="font-bold">Saved location adjustments</h2>
@@ -424,7 +424,7 @@ export default function FinanceSummaryPage() {
                   .filter((w: any) => w.workerType === type)
                   .map((w: any) => [
                     w.name,
-                    w.profileRate == null ? "Review" : cash(w.profileRate),
+                    w.profileRate == null ? (w.approvedFixedPay ? "Fixed pay" : "Review") : cash(w.profileRate),
                     w.hours.toFixed(2),
                     w.actualHours == null ? "Review" : w.actualHours.toFixed(2),
                     w.missing ? "Review" : cash(w.gross),

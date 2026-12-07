@@ -1,3 +1,4 @@
+import { approvedPeriodAdjustments, fixedPeriodEarnings, applyPeriodDeduction } from "./period-adjustments";
 import { payrollCalendarDay } from './paid-periods';
 import {
   allocateFlexPay,
@@ -788,6 +789,7 @@ export class PayrollService {
       },
       include: { w2Profile: true, contractorProfile: true },
     });
+    const periodAdjustments = await approvedPeriodAdjustments(this.prisma, payroll);
     const data: any[] = [];
     for (const employee of employees) {
       const types =
@@ -809,13 +811,6 @@ export class PayrollService {
           effective.paySchedule !== payroll.paySchedule
         )
           continue;
-        if (
-          workerType === "CONTRACTOR_1099" &&
-          !(employee.contractorProfile?.w9Confirmed ?? employee.w9Confirmed)
-        )
-          throw new BadRequestException(
-            `Confirm W-9 and backup withholding requirements for ${employee.firstName} ${employee.lastName} before paying a contractor.`,
-          );
         const payType = workerType === "W2" ? effective.payType : "HOURLY";
         const rate = profile?.rate ?? employee.hourlyRate ?? 0;
         const salary = ["SALARY", "SALARIED"].includes(payType)
@@ -833,7 +828,9 @@ export class PayrollService {
           throw new BadRequestException(
             "Salaried payroll requires a complete regular pay period. Partial-period salary needs a reviewed prorated calculation.",
           );
-        const earnings = await this.calculateGrossPay(
+        const adjustment = periodAdjustments.get(employee.id);
+        if (!adjustment?.gross && rate === 0 && !await this.prisma.timesheet.count({where:{employeeId:employee.id,workerType,status:"APPROVED",paidExternally:false,startTime:{lte:payroll.periodEnd},endTime:{gt:payroll.periodStart}}})) continue;
+        const earnings = fixedPeriodEarnings(adjustment) || await this.calculateGrossPay(
           effective,
           payroll.periodStart,
           payroll.periodEnd,
@@ -863,7 +860,7 @@ export class PayrollService {
           payroll,
           prior,
         );
-        const deduction = await this.calculateDeductions(
+        let deduction = await this.calculateDeductions(
           employee.id,
           payrollId,
           Math.max(0, earnings.grossPay - tax.employeeTaxes),
@@ -887,6 +884,7 @@ export class PayrollService {
               }, []),
           ),
         );
+        deduction = applyPeriodDeduction(deduction, adjustment, Math.max(0,earnings.grossPay-tax.employeeTaxes));
         const netPay = money(
           earnings.grossPay -
             tax.employeeTaxes -
@@ -1005,7 +1003,9 @@ export class PayrollService {
       throw new BadRequestException(
         "Salary hours cannot be edited as hourly earnings.",
       );
-    const regularPay = hourly ? money(regularHours * rate) : stub.regularPay;
+    const approved = (await approvedPeriodAdjustments(this.prisma, stub.payroll)).get(stub.employeeId);
+    if (approved?.gross !== undefined && (regularHours !== approved.hours || overtimeHours !== 0)) throw new BadRequestException("Update the approved period hours before changing this fixed-pay entry.");
+    const regularPay = approved?.gross ?? (hourly ? money(regularHours * rate) : stub.regularPay);
     const overtimePay = hourly && w2 ? money(overtimeHours * rate * 1.5) : 0;
     const bonus = money(updates.bonus ?? stub.bonus),
       commission = money(updates.commission ?? stub.commission),
@@ -1050,13 +1050,14 @@ export class PayrollService {
           "flex:" + f.flexPayId,
           (reserved.get("flex:" + f.flexPayId) || 0) + f.amount,
         );
-    const auto = await this.calculateDeductions(
+    const automatic = await this.calculateDeductions(
       stub.employeeId,
       stub.payrollId,
       Math.max(0, grossPay - tax.employeeTaxes),
       reserved,
     );
     const existing = parseJson(stub.deductionDetails);
+    const auto = applyPeriodDeduction(automatic, approved, Math.max(0,grossPay-tax.employeeTaxes));
     const manual =
       updates.deductions ??
       (existing.manualOverride ? stub.deductions : undefined);
@@ -1311,7 +1312,8 @@ export class PayrollService {
         currentBusiness &&
         calc?.fingerprint !==
           this.taxFingerprint(person, currentBusiness, payroll);
-      const messages = stale
+      const missingW9 = payroll.status === "DRAFT" && stub.workerType === "CONTRACTOR_1099" && !(person?.contractorProfile?.w9Confirmed ?? person?.w9Confirmed ?? stub.employee?.w9Confirmed);
+      const messages = missingW9 ? ["Confirm W-9 and backup withholding requirements before payroll approval."] : stale
         ? ["Tax rules or employee settings changed. Recalculate this draft."]
         : stub.workerType === "W2" && !calc?.complete
           ? calc?.issues || [

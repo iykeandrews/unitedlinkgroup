@@ -214,7 +214,7 @@ export function buildFinanceSummary(data: any, query: any) {
       throw new BadRequestException("Review adjustments require unique employees in this business.");
     reviewIds.add(entry.employeeId);
     if (!entry.reason || typeof entry.reason !== "string" || entry.reason.length > 1000 ||
-      [entry.gross, entry.deductions].some(v => v !== undefined && (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 1000000)) ||
+      [entry.gross, entry.hours, entry.deductions].some(v => v !== undefined && (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 1000000)) ||
       (entry.gross === undefined && entry.deductions === undefined)) throw new BadRequestException("Invalid worker review amount or reason.");
     let worker = workers.find(w => w.employeeId === employee.id && w.workerType === employee.workerType);
     if (!worker) {
@@ -226,14 +226,21 @@ export function buildFinanceSummary(data: any, query: any) {
       worker.locations["report-review"] = {hours:0,gross:delta};
       worker.gross = money(entry.gross);
       worker.reviewGross = money(entry.gross);
+      worker.approvedFixedPay = data.adjustmentApproval === true;
     }
-    if (entry.deductions !== undefined) {
+    if (entry.hours !== undefined) {
+      const delta = money(entry.hours-worker.hours);
+      worker.locations["report-review"] = {...(worker.locations["report-review"] || {gross:0}),hours:delta};
+      worker.hours = money(entry.hours); worker.approvedPeriodHours = money(entry.hours);
+    }
+    const alreadyPosted = Boolean(data.adjustmentReference) && data.stubs.some((stub:any)=>stub.employeeId === employee.id && (()=>{try{return JSON.parse(stub.deductionDetails || "{}").periodAdjustment?.reference === data.adjustmentReference;}catch{return false;}})());
+    if (entry.deductions !== undefined && !alreadyPosted) {
       worker.deductions = money(worker.deductions + entry.deductions);
-      deductionRows.push({employeeId:employee.id,name:worker.name,type:"Review-only deduction",amount:money(entry.deductions),status:"REVIEW_ONLY",reference:"review:"+employee.id});
+      deductionRows.push({employeeId:employee.id,name:worker.name,type:data.adjustmentApproval ? "Approved payroll deduction" : "Review-only deduction",amount:money(entry.deductions),status:data.adjustmentApproval ? "APPROVED_ADJUSTMENT" : "REVIEW_ONLY",reference:"review:"+employee.id});
     }
     workerReviews.push({...entry,name:worker.name});
   }
-  if (workerReviews.length) warnings.push("Worker review adjustments apply only to this summary and its downloads. They have not been posted to payroll, loan balances, attendance or payments.");
+  if (workerReviews.length) warnings.push(data.adjustmentApproval ? "Approved worker adjustments are assigned to this pay period and payroll calculations. Approval does not mark payroll paid or post loan repayments." : "Worker review adjustments apply only to this summary and its downloads. They have not been posted to payroll, loan balances, attendance or payments.");
   const taxCap = SOCIAL_SECURITY_CAPS[year];
   for (const w of workers) {
     w.hours = money(w.hours);
@@ -280,7 +287,7 @@ export function buildFinanceSummary(data: any, query: any) {
         id,
         name:
           data.locations.find((p: any) => p.id === id)?.name ||
-          (id === "report-review" ? "Report-only worker pay adjustments" : "Unassigned location"),
+          (id === "report-review" ? (data.adjustmentApproval ? "Approved period pay adjustments" : "Report-only worker pay adjustments") : "Unassigned location"),
         invoiceCount: 0,
         revenue: 0,
         salesTax: 0,
@@ -453,7 +460,7 @@ export function buildFinanceSummary(data: any, query: any) {
         ? profileRate
         : null;
     w.actualHours =
-      w.profileRate && !w.missing ? money(w.gross / w.profileRate) : null;
+      w.approvedPeriodHours !== undefined ? w.approvedPeriodHours : w.profileRate && !w.missing ? money(w.gross / w.profileRate) : null;
   }
   const workerTotals = ["W2", "CONTRACTOR_1099"].map((workerType) => {
     const group = workers.filter((w) => w.workerType === workerType);
@@ -502,7 +509,7 @@ export function buildFinanceSummary(data: any, query: any) {
       : money(workerTotals.reduce((n, g) => n + g.actualHours!, 0)),
     deductions: money(
       deductionRows
-        .filter((r) => ["RECORDED", "ASSIGNED", "REVIEW_ONLY"].includes(r.status))
+        .filter((r) => ["RECORDED", "ASSIGNED", "REVIEW_ONLY", "APPROVED_ADJUSTMENT"].includes(r.status))
         .reduce((n, r) => n + r.amount, 0),
     ),
     margin: sum("margin"),
@@ -542,6 +549,7 @@ export function buildFinanceSummary(data: any, query: any) {
     invoices,
     deductions: deductionRows,
     workerReviews,
+    adjustmentsApproved: data.adjustmentApproval === true,
     warnings: [...new Set(warnings)],
     notes: [
       "Actual hours = total gross earnings across all locations in the selected period divided by the current hourly rate on the employee profile. This is a pay-equivalent figure, not clocked attendance. Missing or zero profile rates require review.",
@@ -550,7 +558,7 @@ export function buildFinanceSummary(data: any, query: any) {
         : "Email-date revenue includes invoices first emailed in the selected period. Legacy records without a recovered first-send date are excluded. Revenue excludes sales tax; outstanding balance is current.",
       "Manual location hours replace summary totals only; employee attendance, wages and payroll are unchanged.",
       "Approved hours are grouped by the work-location clock-in date, after unpaid breaks. Gross pay uses saved historical/shift rates and weekly overtime. Historical paid attendance is included as a cost, not paid again.",
-      "Review-only worker adjustments are saved for this exact period, appear in the summary and exports, and do not alter payroll, loans, attendance or payments.",
+      data.adjustmentApproval ? "Approved period adjustments are included in payroll calculations. Approval does not mark payroll paid or post loan repayments." : "Review-only worker adjustments are saved for this exact period, appear in the summary and exports, and do not alter payroll, loans, attendance or payments.",
       "Recorded deductions come from processed/paid payroll and recorded loan repayments. Period-assigned salary advances are included once for their assigned period. Scheduled loan amounts mirror the Deductions page and are per pay period, not applied or prorated here. Employee deductions do not reduce gross wage expense.",
       "Employer taxes are planning estimates for W-2 wages only: Social Security 6.2% up to the annual wage base; Medicare 1.45% without a cap; FUTA 0.6% on the first $7,000, assuming full credit. Optional additional employer tax is a user-entered assumption.",
       "Annual caps use prior approved attendance wages available in this app, not certified payroll taxable wages. Missing/off-platform wage history, benefits and tax exemptions can change the result. State/local taxes, paid-leave levies and workers compensation are excluded unless supplied in the optional estimate.",

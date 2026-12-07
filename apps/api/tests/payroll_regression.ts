@@ -692,6 +692,7 @@ async function main() {
       findUniqueOrThrow: async () => person,
     },
     timesheet: {
+      count: async () => 1,
       findMany: async () => [shift("2026-10-05T09:00Z", "2026-10-05T17:00Z")],
     },
     payroll: {
@@ -733,7 +734,7 @@ async function main() {
     },
     loan: { findMany: async () => [] },
     flexPay: { findMany: async () => [] },
-    auditLog: { create: async () => {} },
+    auditLog: { findFirst: async () => null, create: async () => {} },
     leaveType: { findMany: async () => [] },
     $transaction: async (fn: any) => fn(db),
   };
