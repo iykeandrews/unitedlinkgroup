@@ -1,5 +1,6 @@
 export const historyCategories = [
   "ATTENDANCE",
+  "CALL_OUT",
   "CONDUCT",
   "PERFORMANCE",
   "COMPLIANCE",

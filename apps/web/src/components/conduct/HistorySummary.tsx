@@ -12,6 +12,7 @@ import {
 } from "recharts";
 const labels: Record<string, string> = {
   ATTENDANCE: "Attendance & Punctuality",
+  CALL_OUT: "Call-outs",
   CONDUCT: "Professional Conduct",
   PERFORMANCE: "Job Performance",
   COMPLIANCE: "Policy Compliance",
@@ -28,6 +29,7 @@ const labels: Record<string, string> = {
 };
 const short: Record<string, string> = {
   ATTENDANCE: "Attendance",
+  CALL_OUT: "Call-outs",
   CONDUCT: "Conduct",
   PERFORMANCE: "Performance",
   COMPLIANCE: "Compliance",
@@ -39,6 +41,7 @@ const short: Record<string, string> = {
 };
 const colors: Record<string, string> = {
   ATTENDANCE: "#6366f1",
+  CALL_OUT: "#f97316",
   CONDUCT: "#8b5cf6",
   PERFORMANCE: "#0ea5e9",
   COMPLIANCE: "#14b8a6",
@@ -51,9 +54,11 @@ const colors: Record<string, string> = {
 export default function HistorySummary({
   summary,
   register = false,
+  onViewCallouts,
 }: {
   summary: any;
   register?: boolean;
+  onViewCallouts?: (employeeId?: string) => void;
 }) {
   const rows = (register ? summary.actions : summary.sections) || [];
   const chart = rows.map((r: any) => ({
@@ -85,7 +90,18 @@ export default function HistorySummary({
           {summary.total} matching {summary.total === 1 ? "record" : "records"}
         </span>
       </div>
-      {!register&&!summary.employee&&<p className="text-sm text-gray-500 dark:text-gray-400">Workforce totals include management records and formal queries. Select an employee below to include their live operational history.</p>}
+      {!register&&!summary.employee&&<p className="text-sm text-gray-500 dark:text-gray-400">Workforce totals include management records, formal queries and recorded call-outs. Select an employee below to include their live operational history.</p>}
+      {!register && summary.callouts && (
+        <section aria-label="Officer call-out summary" className="rounded-xl border bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><h3 className="text-lg font-semibold">Officer call-outs</h3><p className="mt-2 text-3xl font-semibold">{summary.callouts.total}</p></div>
+            <button type="button" className="rounded-lg border px-4 py-2 text-sm font-medium" onClick={() => onViewCallouts?.()}>View call-out records</button>
+          </div>
+          <p className="mt-3 text-sm text-gray-500">{summary.callouts.pending} pending · {summary.callouts.approved} approved · {summary.callouts.covered} covered · {summary.callouts.rejected} rejected</p>
+          <p className="mt-2 text-xs text-gray-500">Recorded call-outs for the selected officer and filters, counted once per shift. Rejected requests are included in the recorded total and shown separately. These counts do not determine misconduct.</p>
+          {summary.callouts.officers.length > 0 ? <div className="mt-4 max-h-64 overflow-auto"><table className="w-full text-left text-sm"><thead><tr><th className="py-2">Officer</th><th className="py-2 text-right">Recorded call-outs</th></tr></thead><tbody>{summary.callouts.officers.map((officer: any) => <tr key={officer.employeeId} className="border-t dark:border-slate-700"><td className="py-2"><button type="button" className="text-indigo-600 underline dark:text-indigo-300" onClick={() => onViewCallouts?.(officer.employeeId)}>{officer.name}</button></td><td className="py-2 text-right tabular-nums">{officer.total}</td></tr>)}</tbody></table></div> : <p className="mt-4 text-sm text-gray-500">No recorded call-outs match these filters.</p>}
+        </section>
+      )}
       <div className="grid items-start gap-5 xl:grid-cols-[1.2fr_1fr]">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
           {chart.map((r: any) => (

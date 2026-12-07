@@ -17,7 +17,7 @@ export { historyCategories, disciplinaryTypes } from "./history.constants";
 export class HistoryWriteDto {
   @IsUUID() employeeId!: string;
   @IsDateString() occurredAt!: string;
-  @IsIn(historyCategories) category!: string;
+  @IsIn(historyCategories.filter((category) => category !== "CALL_OUT")) category!: string;
   @IsString() @MinLength(3) @MaxLength(200) title!: string;
   @IsString() @MinLength(5) @MaxLength(15000) description!: string;
   @IsString() @MaxLength(15000) managementAction!: string;
@@ -28,6 +28,7 @@ export class HistoryWriteDto {
   @IsOptional()
   @IsIn([
     "QUERY",
+    "CALL_OUT",
     "ATTENDANCE",
     "SHIFT",
     "ASSESSMENT",

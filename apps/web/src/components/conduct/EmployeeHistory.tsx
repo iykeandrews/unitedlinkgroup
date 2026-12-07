@@ -6,6 +6,7 @@ import api from "../../lib/api";
 import { useBusiness } from "../../context/business-context";
 export const categories: Record<string, string> = {
   ATTENDANCE: "Attendance & Punctuality",
+  CALL_OUT: "Call-outs",
   CONDUCT: "Professional Conduct",
   PERFORMANCE: "Job Performance",
   COMPLIANCE: "Policy Compliance",
@@ -367,7 +368,7 @@ export default function EmployeeHistory({
           </p>
         </>
       )}
-      {summary && <HistorySummary summary={summary} register={register} />}
+      {summary && <HistorySummary summary={summary} register={register} onViewCallouts={(employeeId) => { setFilters(f => ({...f, category: "CALL_OUT", employeeId: employeeId || f.employeeId})); setPage(1); }} />}
       <div className="grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-700 dark:bg-slate-900">
         {!profileId && (
           <label className="text-sm">
@@ -640,7 +641,7 @@ export default function EmployeeHistory({
                   })
                 }
               >
-                {Object.entries(categories).map(([k, v]) => (
+                {Object.entries(categories).filter(([key]) => key !== "CALL_OUT").map(([k, v]) => (
                   <option key={k} value={k}>
                     {v}
                   </option>

@@ -145,6 +145,7 @@ async function main() {
     findMany: async ({ where }: any) => rows.filter((r) => matches(r, where)),
   });
   let failAudit = false;
+  const callouts: any[] = [];
   const db: any = {
     business: read([
       { id: businessId, ownerId: "admin", status: "ACTIVE" },
@@ -156,6 +157,7 @@ async function main() {
     officerAssessment: read(assessments),
     timesheet: read(sheets),
     shift: read(shifts),
+    shiftCallout: read(callouts),
     incidentReport: read([]),
     auditLog: {
       ...read(audits),
@@ -314,12 +316,33 @@ async function main() {
     employeeId: target.id,
   });
   assert.equal(complete.summary.commendations, 1);
-  assert.equal(complete.summary.sections.length,9);
+  assert.equal(complete.summary.sections.length,10);
   assert.equal(complete.summary.sections.reduce((n,r)=>n+r.total,0),complete.total);
   assert.equal(complete.summary.sections.find(r=>r.key==="COMMENDATION")?.total,1);
   assert.equal(complete.summary.sections.find(r=>r.key==="ATTENDANCE")?.observations,2);
   assert.equal(register.summary.actions.reduce((n,r)=>n+r.total,0),register.total);
   assert(complete.items.some((r) => r.source === "COMPLAINT"));
+  callouts.push(...["PENDING", "APPROVED", "REJECTED", "COVERED"].map((status, i) => ({
+    id: randomUUID(), businessId, absentEmployeeId: target.id, absentEmployee: target,
+    status, type: "EXCUSED", reasonCode: "OTHER", reasonNote: "Management-only call-out note",
+    noticeAt: new Date("2026-01-02T05:00Z"), createdAt: now, updatedAt: now,
+    shift: { startTime: new Date("2026-01-02T06:00Z"), endTime: new Date("2026-01-02T14:00Z"), location: {name: "Test site"}, employeeId: employees[0].id },
+  })));
+  callouts.push({...callouts[0], id: randomUUID(), businessId: otherBusiness});
+  const calloutHistory = await service.list(admin, businessId, {employeeId: target.id, category: "CALL_OUT"});
+  assert.equal(calloutHistory.total, 4);
+  assert.equal(calloutHistory.summary.callouts.total, 4);
+  const {summarizeHistory} = await import("../src/conduct/history-summary");
+  const original = calloutHistory.items[0];
+  assert.equal(summarizeHistory([original, {source: "MANAGEMENT", linkedSource: original, occurredAt: original.occurredAt}],target).callouts.total,1);
+  assert((await validate(plainToInstance(HistoryWriteDto,{category:"CALL_OUT"}))).some(e=>e.property==="category"));
+  for (const key of ["pending", "approved", "covered", "rejected"]) assert.equal(calloutHistory.summary.callouts[key], 1);
+  assert.equal(calloutHistory.summary.callouts.officers[0].employeeId, target.id);
+  assert(calloutHistory.items.every(r => r.employeeId === target.id));
+  assert.equal((await service.list(admin,businessId,{category:"CALL_OUT",from:"2026-01-03"})).total,0);
+  assert.equal((await service.list(admin,businessId,{category:"CALL_OUT"})).total,4);
+  assert.equal((await service.list({userId:"officer",role:"EMPLOYEE"},businessId,{employeeId:target.id},false,true)).summary.callouts,null);
+  callouts.length = 0;
   queries[0].outcome = "NO_MISCONDUCT";
   assert(
     (await service.list(admin, businessId, { employeeId: target.id })).items
@@ -347,7 +370,7 @@ async function main() {
   assert.equal(filtered.summary.total,1);
   assert.equal(filtered.summary.sections.filter(r=>r.total>0).length,1);
   const emptySummary=await service.list(admin,businessId,{employeeId:target.id,search:"no-match-this-is-a-test"});
-  assert.equal(emptySummary.summary.sections.length,9);assert(emptySummary.summary.sections.every(r=>r.total===0));
+  assert.equal(emptySummary.summary.sections.length,10);assert(emptySummary.summary.sections.every(r=>r.total===0));
   await assert.rejects(
     service.list(admin, businessId, { from: "2026-02-01", to: "2026-01-01" }),
   );

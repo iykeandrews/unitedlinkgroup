@@ -220,6 +220,33 @@ export class EmployeeHistoryService {
       evidence: [],
       version: q.version,
     }));
+    // Call-outs are attributed to the absent officer, never the replacement officer.
+    // Keep operational reasons and documentation within the existing management scope.
+    if (a.full) {
+      const callouts = await this.db.shiftCallout.findMany({
+        where: { businessId: a.businessId, ...(employeeId ? { absentEmployeeId: employeeId } : {}) },
+        include: { absentEmployee: { select: employeeSelect }, shift: { include: { location: { select: { name: true } } } } },
+      });
+      rows.push(...callouts.map((c) => ({
+        id: `CALL_OUT:${c.id}`, employee: c.absentEmployee, employeeId: c.absentEmployeeId,
+        source: "CALL_OUT", sourceId: c.id, sourceDate: c.updatedAt,
+        category: "CALL_OUT", occurredAt: c.shift.startTime, createdAt: c.createdAt,
+        title: `Call-out · ${c.shift.location?.name || "Assigned shift"}`,
+        description: [
+          `Shift: ${c.shift.startTime.toISOString()} – ${c.shift.endTime.toISOString()}`,
+          `Notice received: ${c.noticeAt.toISOString()}`,
+          `Type: ${c.type}. Reason: ${c.reasonCode}`,
+          c.reasonNote,
+          `Call-out status: ${c.status}`,
+          c.rejectionReason ? `Review note: ${c.rejectionReason}` : null,
+        ].filter(Boolean).join("\n"),
+        status: c.status === "PENDING" ? "PENDING" : c.status === "APPROVED" || c.status === "COVERED" ? "RESOLVED" : "CLOSED",
+        calloutStatus: c.status, calloutType: c.type,
+        managementAction: "", employeeResponse: "", actorName: "Scheduling",
+        sourceUrl: `/dashboard/scheduling?employeeId=${c.absentEmployeeId}`,
+        observation: true, evidence: [],
+      })));
+    }
     if (!employeeId) return rows;
     if (a.full) {
       const complaints = await this.db.conductCase.findMany({
@@ -515,7 +542,8 @@ export class EmployeeHistoryService {
           +new Date(y.occurredAt) - +new Date(x.occurredAt) ||
           x.id.localeCompare(y.id),
       );
-    const summary = summarizeHistory(rows, employee);
+    const summary: any = summarizeHistory(rows, employee);
+    if (!a.full) summary.callouts = null;
     const page = q.page || 1;
     return {
       items: all ? rows : rows.slice((page - 1) * 50, page * 50),
