@@ -33,7 +33,7 @@ export async function financeSummaryExcel(report: FinanceSummary) {
     ["Worker deductions",t.deductions],
     ["Pay without assigned location (included in wages)",report.unallocatedPay.gross],
   ],[2]);
-  add("Locations",["Location","Scheduled hours","Approved hours","Revenue","Officer's wages","Net"],report.locations.map(l=>[l.name,l.scheduledHours,l.approvedHours,l.revenue,l.gross,l.margin]).concat([["TOTAL",t.scheduledHours,t.approvedHours,t.revenue,t.grossPay,t.margin]]),[4,5,6]);
+  add("Locations",["Location","Scheduled hours","Approved hours","Revenue","Officer's wages","Net"],report.locations.map(l=>[l.name,l.scheduledHours,l.approvedHours,l.revenue,l.gross,l.margin]).concat([["TOTAL",report.locationTotals.scheduledHours,report.locationTotals.approvedHours,report.locationTotals.revenue,report.locationTotals.gross,report.locationTotals.margin]]),[4,5,6]);
   for(const [type,name] of [["W2","W-2 employees"],["CONTRACTOR_1099","1099 contractors"]]) {
     const total=report.workerTotals.find(g=>g.workerType===type)!;
     add(name,["Worker","Profile rate","Approved hours","Actual hours","Officer's wages","Deductions"],

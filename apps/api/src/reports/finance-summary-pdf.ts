@@ -122,7 +122,7 @@ export function financeSummaryPdf(
     ["Estimated employer taxes", cash(t.employerTaxes)],
     [
       "Estimated Net Income",
-      t.incomplete ? "Incomplete - review" : cash(t.margin),
+      cash(t.margin),
     ],
   ];
   cards.forEach(([label, value], i) => {
@@ -162,12 +162,12 @@ export function financeSummaryPdf(
     [
       [
         "TOTAL",
-        t.invoices,
-        t.scheduledHours.toFixed(2),
-        t.approvedHours.toFixed(2),
-        cash(t.revenue),
-        cash(t.grossPay),
-        t.incomplete ? "Review" : cash(t.margin),
+        report.locationTotals.invoiceCount,
+        report.locationTotals.scheduledHours.toFixed(2),
+        report.locationTotals.approvedHours.toFixed(2),
+        cash(report.locationTotals.revenue),
+        cash(report.locationTotals.gross),
+        cash(report.locationTotals.margin),
       ],
     ],
   );

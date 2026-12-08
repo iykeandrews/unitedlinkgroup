@@ -520,6 +520,7 @@ export function buildFinanceSummary(data: any, query: any) {
       missingLabor > 0 ||
       locations.some((l) => l.manualInvoiceRequired && !l.manualReason),
   };
+  const locationTotals = Object.fromEntries(["invoiceCount","scheduledHours","approvedHours","revenue","gross","margin"].map(key => [key, money(locations.filter(l=>l.id !== "report-review").reduce((n,l)=>n+l[key],0))]));
   return {
     title: "Revenue & Payroll Summary",
     from,
@@ -541,6 +542,7 @@ export function buildFinanceSummary(data: any, query: any) {
     options,
     totals,
     locations: locations.filter(l => l.id !== "report-review"),
+    locationTotals,
     unallocatedPay: {gross: money(locations.find(l=>l.id === "report-review")?.gross || 0), hours: money(locations.find(l=>l.id === "report-review")?.approvedHours || 0)},
     availableLocations: data.locations.map((l: any) => ({
       ...l,

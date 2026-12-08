@@ -345,9 +345,7 @@ export default function FinanceSummaryPage() {
               ["Employer taxes — estimate", cash(report.totals.employerTaxes)],
               [
                 "Estimated Net Income",
-                report.totals.incomplete
-                  ? "Incomplete — review data"
-                  : cash(report.totals.margin),
+                cash(report.totals.margin),
               ],
             ].map(([label, value]) => (
               <div
@@ -401,6 +399,7 @@ export default function FinanceSummaryPage() {
                 cash(l.gross),
                 cash(l.margin),
               ]),
+              ["TOTAL", report.locationTotals.invoiceCount, report.locationTotals.scheduledHours.toFixed(2), report.locationTotals.approvedHours.toFixed(2), cash(report.locationTotals.revenue), cash(report.locationTotals.gross), cash(report.locationTotals.margin)],
             )}
           </section>
           {report.unallocatedPay?.gross !== 0 && <p className="text-sm text-slate-600">Pay without an assigned location: {cash(report.unallocatedPay?.gross || 0)}. Included in overall wages and net income, separately from location figures.</p>}

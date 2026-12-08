@@ -327,6 +327,12 @@ async function main() {
   assert.equal(approved.locations.some(l=>l.id === "report-review"),false);
   assert.equal(approved.unallocatedPay.gross,850);
   assert.equal(approved.unallocatedPay.hours,45.9);
+  assert.equal(approved.locationTotals.margin,Math.round(approved.locations.reduce((n,l)=>n+l.margin,0)*100)/100);
+  assert.equal(approved.locationTotals.gross+approved.unallocatedPay.gross,approved.totals.grossPay);
+  assert.equal(approved.locationTotals.margin-approved.unallocatedPay.gross,approved.totals.margin);
+  const revisedNet=buildFinanceSummary(data,{...query,manualAmounts:JSON.stringify({site:{amount:2000,reason:"Revenue corrected"}})});
+  assert.equal(revisedNet.locationTotals.margin,Math.round((revisedNet.locationTotals.revenue-revisedNet.locationTotals.gross)*100)/100);
+  assert.equal(revisedNet.locations.find(l=>l.id==="site").margin,Math.round((2000-revisedNet.locations.find(l=>l.id==="site").gross)*100)/100);
   assert(approved.locations.every(l=>l.margin === Math.round((l.revenue-l.gross)*100)/100));
   assert.equal(approved.deductions.find(d=>d.employeeId===reviewEmployee.id).status,"APPROVED_ADJUSTMENT");
   assert.equal(approved.totals.deductions,report.totals.deductions+30);
