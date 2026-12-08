@@ -38,12 +38,13 @@ export class OnboardingService {
   const existing=dto.employeeId?await this.db.employee.findFirst({where:{id:dto.employeeId,businessId:b.id},include:{user:true}}):null;
   if(dto.employeeId&&!existing)throw new NotFoundException('Employee not found');
   if(existing&&['ARCHIVED','TERMINATED'].includes(existing.status))throw new BadRequestException('This employee is archived or terminated');
-  if(existing?.userId&&(existing.user?.email.toLowerCase()!==loginEmail||dto.password))throw new BadRequestException('Use the employee’s existing login email and password. Change account details in the employee profile.');
-  if(!existing?.userId&&!dto.password)throw new BadRequestException('Set a password of at least 12 characters for the new login');
+  if(existing?.userId&&(existing.user?.email.toLowerCase()!==loginEmail||dto.password))throw new BadRequestException('Use the employee’s existing login email. Change normal account details in the employee profile.');
   const existingLogin=await this.db.user.findUnique({where:{email:loginEmail}});
   if(existingLogin&&existingLogin.id!==existing?.userId)throw new ConflictException('This login email is already assigned. Choose the linked employee or another email.');
   if(!existing&&await this.db.employee.findFirst({where:{businessId:b.id,email}}))throw new ConflictException('This employee already exists. Select their employee profile.');
-  const passwordHash=!existing?.userId?await bcrypt.hash(dto.password!,12):undefined;
+  const temporaryPassword=randomBytes(18).toString('base64url')+'Aa1!';
+  const invitationPasswordHash=await bcrypt.hash(temporaryPassword,12);
+  const passwordHash=!existing?.userId?await bcrypt.hash(randomBytes(32).toString('base64url'),12):undefined;
   const token=randomBytes(32).toString('base64url'),hash=tokenHash(token),expiresAt=new Date(Date.now()+14*86400000);
   let row:any;
   try {row=await this.db.$transaction(async tx=>{
@@ -51,34 +52,37 @@ export class OnboardingService {
    const login=existing?.userId?existing.user!:await tx.user.create({data:{email:loginEmail,password:passwordHash!,firstName:dto.firstName.trim(),lastName:dto.lastName.trim(),role:'EMPLOYEE'}});
    const employee=existing?await tx.employee.update({where:{id:existing.id},data:{userId:login.id,officialEmail:loginEmail}}):await tx.employee.create({data:{businessId:b.id,userId:login.id,firstName:dto.firstName.trim(),lastName:dto.lastName.trim(),email,officialEmail:loginEmail,role:'EMPLOYEE',status:'ACTIVE',type:'ONBOARDING',workerType:dto.workerType,payType:'HOURLY',officerCategory:dto.formType==='SO'?'SO':dto.formType==='SPO_ARMED'?'ARMED_SPO':'UNARMED_SPO'}});
    await tx.employeeOnboarding.updateMany({where:{employeeId:employee.id,status:{in:['INVITED','IN_PROGRESS']}},data:{status:'REVOKED',tokenHash:null,activeKey:null}});
-   const record=await tx.employeeOnboarding.create({data:{businessId:b.id,employeeId:employee.id,activeKey:`${b.id}:${employee.id}`,formType:dto.formType,workerType:dto.workerType,taxForm:dto.taxForm,tokenHash:hash,expiresAt,createdByUserId:user.userId},include:{employee:{include:{user:{select:{email:true}}}}}});
+   const record=await tx.employeeOnboarding.create({data:{businessId:b.id,employeeId:employee.id,activeKey:`${b.id}:${employee.id}`,formType:dto.formType,workerType:dto.workerType,taxForm:dto.taxForm,tokenHash:hash,encryptedAnswers:seal({invitationPasswordHash}),expiresAt,createdByUserId:user.userId},include:{employee:{include:{user:{select:{email:true}}}}}});
    await tx.auditLog.create({data:{businessId:b.id,userId:user.userId,action:'ONBOARDING_INVITED',resource:'EmployeeOnboarding',resourceId:record.id}});
    return record;
   },{isolationLevel:'Serializable'});}catch(error:any){if(['P2002','P2034'].includes(error.code))throw new ConflictException('An employee, login or invitation was created at the same time. Refresh and try again.');throw error;}
-  return this.sendInvitation(row,token);
+  return this.sendInvitation(row,token,temporaryPassword);
  }
- private async sendInvitation(row:any,token:string){
+ private async sendInvitation(row:any,token:string,temporaryPassword:string){
   const origin=publicWebOrigin();
   const link=`${origin}/onboarding/employment#invite=${token}`;
   let emailSent=false;
-  try{await this.mail.invite(row.employee.email,row.employee.firstName,row.employee.user.email,link,packetLabel(row.formType));await this.db.employeeOnboarding.update({where:{id:row.id},data:{invitationSentAt:new Date()}});emailSent=true;}catch{}
-  return {invitation:this.summary(row),link,emailSent,...(!emailSent?{deliveryError:'The invitation was created, but email delivery was not confirmed. Copy the private link or resend the invitation.'}:{})};
+  try{await this.mail.invite(row.employee.email,row.employee.firstName,row.employee.user.email,link,packetLabel(row.formType),temporaryPassword);await this.db.employeeOnboarding.update({where:{id:row.id},data:{invitationSentAt:new Date()}});emailSent=true;}catch{}
+  return {invitation:this.summary(row),link,temporaryPassword,copyEmail:'career@unitedlinksecurity.com',emailSent,...(!emailSent?{deliveryError:'The invitation was created, but email delivery was not confirmed. Copy the private link or resend the invitation.'}:{})};
  }
  async reissue(user:any,id:string,businessId?:string){
   const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});
   if(!row)throw new NotFoundException('Invitation not found');
   if(row.status==='SUBMITTED'||row.status==='REVOKED')throw new BadRequestException('Completed or revoked invitations cannot be reissued');
   const token=randomBytes(32).toString('base64url');
-  const changed=await this.db.employeeOnboarding.updateMany({where:{id,businessId:b.id,status:{in:['INVITED','IN_PROGRESS']}},data:{tokenHash:tokenHash(token),expiresAt:new Date(Date.now()+14*86400000),invitationSentAt:null}});
+  const temporaryPassword=randomBytes(18).toString('base64url')+'Aa1!';
+  const invitationPasswordHash=await bcrypt.hash(temporaryPassword,12);
+  const changed=await this.db.employeeOnboarding.updateMany({where:{id,businessId:b.id,tokenHash:row.tokenHash,status:{in:['INVITED','IN_PROGRESS']}},data:{encryptedAnswers:seal({...unseal(row.encryptedAnswers),invitationPasswordHash}),tokenHash:tokenHash(token),expiresAt:new Date(Date.now()+14*86400000),invitationSentAt:null}});
   if(!changed.count)throw new ConflictException('The form status changed. Refresh the list.');
-  return this.sendInvitation({...row,expiresAt:new Date(Date.now()+14*86400000)},token);
+  return this.sendInvitation({...row,expiresAt:new Date(Date.now()+14*86400000)},token,temporaryPassword);
  }
  async revoke(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const changed=await this.db.employeeOnboarding.updateMany({where:{id,businessId:b.id,status:{in:['INVITED','IN_PROGRESS']}},data:{status:'REVOKED',tokenHash:null,activeKey:null}});if(!changed.count)throw new BadRequestException('Invitation is not open');return {ok:true};}
  async login(dto:OnboardingLoginDto){
   const row=await this.db.employeeOnboarding.findUnique({where:{tokenHash:tokenHash(dto.token)},include:{employee:{include:{user:true}},business:true}});
   if(!row||!row.tokenHash||!['INVITED','IN_PROGRESS'].includes(row.status)||row.expiresAt<new Date())throw new GoneException('This invitation has expired or has already been completed. Contact your administrator.');
   const user=row.employee.user;
-  if(row.business.status!=='ACTIVE'||['ARCHIVED','TERMINATED'].includes(row.employee.status)||!user||user.email.toLowerCase()!==dto.email.trim().toLowerCase()||!await bcrypt.compare(dto.password,user.password))throw new UnauthorizedException('The login details do not match this invitation');
+  const invitationPasswordHash=unseal(row.encryptedAnswers).invitationPasswordHash;
+  if(row.business.status!=='ACTIVE'||['ARCHIVED','TERMINATED'].includes(row.employee.status)||!user||user.email.toLowerCase()!==dto.email.trim().toLowerCase()||!await bcrypt.compare(dto.password,invitationPasswordHash||user.password))throw new UnauthorizedException('The login details do not match this invitation');
   const session=await this.jwt.signAsync({sub:user.id,invitationId:row.id,invitationHash:row.tokenHash,scope:'employment-onboarding'},{secret:sessionSecret(),expiresIn:'60m'});
   return {session};
  }
@@ -104,7 +108,7 @@ export class OnboardingService {
   if(Object.keys(errors).length)throw new BadRequestException({message:'Please complete the highlighted fields',errors});
   if(submit){try{const {PDFDocument}=await import('pdf-lib');const pdf=await PDFDocument.create();const image=await pdf.embedPng(Buffer.from(dto.signatureData!.split(',')[1],'base64'));if(image.width<100||image.height<30)throw new Error();}catch{throw new BadRequestException({message:'Please draw a valid signature',errors:{signatureData:'Draw a valid signature'}});}}
   const fields=sections.flatMap(s=>s.fields);const clean=Object.fromEntries(fields.filter(f=>visibleField(f,dto.values,fields)&&dto.values[f.id]!==undefined).map(f=>[f.id,dto.values[f.id]]));
-  const encryptedAnswers=seal({values:clean,signatureName:dto.signatureName||'',signatureData:dto.signatureData||'',schemaVersion:row.schemaVersion});
+  const encryptedAnswers=seal({...(!submit?{invitationPasswordHash:unseal(row.encryptedAnswers).invitationPasswordHash}:{}),values:clean,signatureName:dto.signatureName||'',signatureData:dto.signatureData||'',schemaVersion:row.schemaVersion});
   const completedFields=fields.filter(f=>visibleField(f,clean,fields)&&clean[f.id]!==undefined&&clean[f.id]!==''&&clean[f.id]!==false&&(!Array.isArray(clean[f.id])||(clean[f.id] as unknown[]).length)).length;
   await this.db.$transaction(async tx=>{
    const changed=await tx.employeeOnboarding.updateMany({where:{id:row.id,tokenHash:row.tokenHash,status:{in:['INVITED','IN_PROGRESS']},expiresAt:{gt:new Date()}},data:{encryptedAnswers,completedFields,status:submit?'SUBMITTED':'IN_PROGRESS',...(submit?{submittedAt:new Date(),signatureName:dto.signatureName!.trim(),tokenHash:null,activeKey:null}:{})}});
@@ -120,7 +124,7 @@ export class OnboardingService {
   });
   return {ok:true,status:submit?'SUBMITTED':'IN_PROGRESS',savedAt:new Date().toISOString(),completedFields};
  }
- async adminRecord(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});if(!row)throw new NotFoundException('Employment record not found');return {...this.summary(row),sections:onboardingSections(row),...unseal(row.encryptedAnswers)};}
+ async adminRecord(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});if(!row)throw new NotFoundException('Employment record not found');const {invitationPasswordHash,...answers}=unseal(row.encryptedAnswers);return {...this.summary(row),sections:onboardingSections(row),...answers};}
  async pdf(user:any,id:string,businessId?:string){const record=await this.adminRecord(user,id,businessId);if(record.status!=='SUBMITTED')throw new BadRequestException('The employment packet has not been submitted');return completedOnboardingPdf(record);}
  async emailPdf(user:any,id:string,recipient:string,businessId?:string){
   const record=await this.adminRecord(user,id,businessId);

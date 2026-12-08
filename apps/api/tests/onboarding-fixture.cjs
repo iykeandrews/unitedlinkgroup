@@ -24,7 +24,7 @@ function fixture(){
   notification:{create:async({data})=>create('notifications',data)},auditLog:{create:async({data})=>create('audits',data)},
  };
  let lock=Promise.resolve();db.$transaction=async fn=>{const previous=lock;let release;lock=new Promise(r=>release=r);await previous;const before=structuredClone(state);try{return await fn(db);}catch(error){state=before;throw error;}finally{release();}};
- const mail={invite:async(to,name,email,link,packet)=>{outbox.push({to,name,email,link,packet});},completed:async(to,name,pdf)=>{outbox.push({kind:'COMPLETED_PDF',to,name,bytes:pdf.length});}};
+ const mail={invite:async(to,name,email,link,packet,temporaryPassword)=>{outbox.push({to,name,email,link,packet,temporaryPassword});},completed:async(to,name,pdf)=>{outbox.push({kind:'COMPLETED_PDF',to,name,bytes:pdf.length});}};
  const jwt=new JwtService(),service=new OnboardingService(db,jwt,mail);
  return {service,db,jwt,business,admin,outbox,get state(){return state;}};
 }
