@@ -6,6 +6,14 @@ const {PDFDocument}=require('pdf-lib');
 (async()=>{
  const f=fixture();let invite=await f.service.invite(f.admin,inviteDto,f.business.id);
  assert.equal(f.outbox.length,1);assert.ok(invite.emailSent);
+ const {complaintOrigin}=require('../src/conduct/complaint-origin.ts');
+ assert.equal(complaintOrigin({FRONTEND_URL:'https://unitedlinkgroup.com,https://www.unitedlinkgroup.com,https://unitedlinkgroup-1.onrender.com'}),'https://www.unitedlinkgroup.com');
+ assert.equal(complaintOrigin({PUBLIC_WEB_URL:'https://www.unitedlinkgroup.com/,https://unitedlinkgroup.com'}),'https://www.unitedlinkgroup.com');
+ assert.equal(complaintOrigin({PUBLIC_WEB_URL:'javascript:alert(1)',FRONTEND_URL:'https://www.unitedlinkgroup.com/path'}),'https://www.unitedlinkgroup.com');
+ const originalWeb=process.env.PUBLIC_WEB_URL;process.env.PUBLIC_WEB_URL='https://www.unitedlinkgroup.com,https://unitedlinkgroup.com';
+ const listFixture=fixture();const listInvite=await listFixture.service.invite(listFixture.admin,inviteDto,listFixture.business.id);
+ const listUrl=new URL(listInvite.link);assert.equal(listUrl.origin,'https://www.unitedlinkgroup.com');assert.equal(listUrl.pathname,'/onboarding/employment');assert(!listInvite.link.includes(','));assert.equal(listFixture.outbox[0].link,listInvite.link);
+ process.env.PUBLIC_WEB_URL=originalWeb;
  const token=new URL(invite.link).hash.slice('#invite='.length);
  assert.notEqual(f.state.invitations[0].tokenHash,token);assert.ok(!f.state.users[0].password.includes(inviteDto.password));
  assert.equal(f.state.users[0].role,'EMPLOYEE');

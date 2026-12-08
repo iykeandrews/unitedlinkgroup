@@ -6,6 +6,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { PrismaService } from '../prisma.service';
 import { OnboardingMailer } from './onboarding-mailer';
+import { complaintOrigin as publicWebOrigin } from '../conduct/complaint-origin';
 import { InviteOnboardingDto, OnboardingAnswersDto, OnboardingLoginDto } from './onboarding.dto';
 import { onboardingSections, packetLabel, validateAnswers, visibleField } from './onboarding-schema';
 import { seal, sessionSecret, tokenHash, unseal } from './onboarding-crypto';
@@ -57,7 +58,7 @@ export class OnboardingService {
   return this.sendInvitation(row,token);
  }
  private async sendInvitation(row:any,token:string){
-  const origin=(process.env.PUBLIC_WEB_URL||process.env.FRONTEND_URL||'https://www.unitedlinkgroup.com').replace(/\/$/,'');
+  const origin=publicWebOrigin();
   const link=`${origin}/onboarding/employment#invite=${token}`;
   let emailSent=false;
   try{await this.mail.invite(row.employee.email,row.employee.firstName,row.employee.user.email,link,packetLabel(row.formType));await this.db.employeeOnboarding.update({where:{id:row.id},data:{invitationSentAt:new Date()}});emailSent=true;}catch{}
