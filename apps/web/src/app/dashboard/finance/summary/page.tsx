@@ -399,10 +399,11 @@ export default function FinanceSummaryPage() {
                   cash(l.revenue)
                 ),
                 cash(l.gross),
-                report.totals.incomplete ? "Review" : cash(l.margin),
+                cash(l.margin),
               ]),
             )}
           </section>
+          {report.unallocatedPay?.gross !== 0 && <p className="text-sm text-slate-600">Pay without an assigned location: {cash(report.unallocatedPay?.gross || 0)}. Included in overall wages and net income, separately from location figures.</p>}
           {["W2", "CONTRACTOR_1099"].map((type) => (
             <section
               key={type}

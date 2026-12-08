@@ -311,7 +311,7 @@ async function main() {
   assert.equal(reviewed.totals.grossPay,report.totals.grossPay+850);
   assert.equal(reviewed.totals.deductions,report.totals.deductions+30);
   assert.equal(reviewed.workers.find(w=>w.employeeId===w2.id).gross,report.workers.find(w=>w.employeeId===w2.id).gross);
-  assert.equal(reviewed.locations.reduce((n,l)=>n+l.gross,0),reviewed.totals.grossPay);
+  assert.equal(reviewed.locations.reduce((n,l)=>n+l.gross,0)+reviewed.unallocatedPay.gross,reviewed.totals.grossPay);
   assert.equal(reviewed.deductions.filter(d=>d.status==="REVIEW_ONLY").length,1);
   assert.equal(JSON.stringify(data),originalData);
   assert.throws(()=>buildFinanceSummary({...data,reviewEmployees:[],reviewAdjustments:[{employeeId:"foreign",gross:850,reason:"Foreign"}]},query));
@@ -319,7 +319,15 @@ async function main() {
   const approved = buildFinanceSummary({...data,adjustmentApproval:true,reviewEmployees:[reviewEmployee],reviewAdjustments:[{employeeId:reviewEmployee.id,gross:850,hours:45.9,deductions:30,reason:"Approved period adjustment"}]},query);
   assert.equal(approved.workers.find(w=>w.employeeId===reviewEmployee.id).actualHours,45.9);
   assert.equal(approved.workers.find(w=>w.employeeId===reviewEmployee.id).hours,45.9);
+  const loanApproved = buildFinanceSummary({...data,stubs:[],repayments:[],loans:[{id:"approved-loan",employeeId:contractor.id,employee:contractor,status:"APPROVED",createdAt:new Date("2026-09-01"),balance:1000,perPayPeriodDeduction:500}],adjustmentApproval:true,reviewEmployees:[{...contractor,workerType:"CONTRACTOR_1099"}],reviewAdjustments:[{employeeId:contractor.id,deductions:500,includedLoanIds:["approved-loan"],reason:"Approved loan deduction"}]},query);
+  assert.equal(loanApproved.workers.find(w=>w.employeeId===contractor.id).deductions,500);
+  assert.equal(loanApproved.deductions.filter(d=>d.employeeId===contractor.id).length,1);
+  assert.equal(loanApproved.totals.deductions,500);
   assert.equal(approved.adjustmentsApproved,true);
+  assert.equal(approved.locations.some(l=>l.id === "report-review"),false);
+  assert.equal(approved.unallocatedPay.gross,850);
+  assert.equal(approved.unallocatedPay.hours,45.9);
+  assert(approved.locations.every(l=>l.margin === Math.round((l.revenue-l.gross)*100)/100));
   assert.equal(approved.deductions.find(d=>d.employeeId===reviewEmployee.id).status,"APPROVED_ADJUSTMENT");
   assert.equal(approved.totals.deductions,report.totals.deductions+30);
   const {fixedPeriodEarnings,applyPeriodDeduction,approvedPeriodAdjustments}=await import("../src/payroll/period-adjustments");

@@ -156,7 +156,7 @@ export function financeSummaryPdf(
         ? "Enter manually"
         : cash(l.revenue),
       cash(l.gross),
-      t.incomplete ? "Review" : cash(l.margin),
+      cash(l.margin),
     ]),
     141,
     [

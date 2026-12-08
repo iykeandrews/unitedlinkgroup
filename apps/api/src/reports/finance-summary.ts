@@ -193,6 +193,7 @@ export function buildFinanceSummary(data: any, query: any) {
       continue;
     }
     if (loan.status !== "APPROVED" || reportDay(loan.createdAt) > to || !(loan.balance > 0)) continue;
+    if (data.adjustmentApproval && (data.reviewAdjustments || []).some((entry:any) => entry.employeeId === loan.employeeId && (entry.includedLoanIds || []).includes(loan.id))) continue;
     const amount = money(Math.min(loan.balance, loan.perPayPeriodDeduction));
     const w = workers.find((w) => w.employeeId === loan.employeeId);
     if (w) w.scheduledDeductions += amount;
@@ -539,7 +540,8 @@ export function buildFinanceSummary(data: any, query: any) {
     },
     options,
     totals,
-    locations,
+    locations: locations.filter(l => l.id !== "report-review"),
+    unallocatedPay: {gross: money(locations.find(l=>l.id === "report-review")?.gross || 0), hours: money(locations.find(l=>l.id === "report-review")?.approvedHours || 0)},
     availableLocations: data.locations.map((l: any) => ({
       ...l,
       manualInvoiceRequired: /\bprotos\b/i.test(l.client?.name || ""),
@@ -552,6 +554,7 @@ export function buildFinanceSummary(data: any, query: any) {
     adjustmentsApproved: data.adjustmentApproval === true,
     warnings: [...new Set(warnings)],
     notes: [
+      "Period pay without an assigned work location is included in overall wages and net income, separately from location rows. Location net figures use available revenue less gross wages; warnings identify incomplete source data.",
       "Actual hours = total gross earnings across all locations in the selected period divided by the current hourly rate on the employee profile. This is a pay-equivalent figure, not clocked attendance. Missing or zero profile rates require review.",
       basis === "SERVICE"
         ? "Service-period revenue includes only sent/paid invoices fully contained in the selected service dates. Unsent drafts and void invoices are excluded. Revenue excludes invoice sales tax. Outstanding balance is current, not a historical balance."

@@ -31,6 +31,7 @@ export async function financeSummaryExcel(report: FinanceSummary) {
     ["Estimated employer taxes",t.employerTaxes],
     ["Total employer cost",t.employerCost], ["Estimated Net Income",t.margin],
     ["Worker deductions",t.deductions],
+    ["Pay without assigned location (included in wages)",report.unallocatedPay.gross],
   ],[2]);
   add("Locations",["Location","Scheduled hours","Approved hours","Revenue","Officer's wages","Net"],report.locations.map(l=>[l.name,l.scheduledHours,l.approvedHours,l.revenue,l.gross,l.margin]).concat([["TOTAL",t.scheduledHours,t.approvedHours,t.revenue,t.grossPay,t.margin]]),[4,5,6]);
   for(const [type,name] of [["W2","W-2 employees"],["CONTRACTOR_1099","1099 contractors"]]) {
