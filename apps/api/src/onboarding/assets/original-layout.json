@@ -1,0 +1,4881 @@
+{
+  "spo": [
+    {
+      "field": "@date",
+      "page": 1,
+      "x": 110,
+      "y": 309,
+      "width": 200,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 1,
+      "x": 107,
+      "y": 445,
+      "width": 188,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 1,
+      "x": 296,
+      "y": 445,
+      "width": 135,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 1,
+      "x": 432,
+      "y": 445,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 1,
+      "x": 116,
+      "y": 490,
+      "width": 170,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 1,
+      "x": 287,
+      "y": 490,
+      "width": 94,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 1,
+      "x": 382,
+      "y": 490,
+      "width": 72,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 1,
+      "x": 455,
+      "y": 490,
+      "width": 82,
+      "height": 16
+    },
+    {
+      "field": "position",
+      "page": 1,
+      "x": 199,
+      "y": 334,
+      "width": 338,
+      "height": 16
+    },
+    {
+      "field": "secondPosition",
+      "page": 1,
+      "x": 199,
+      "y": 355,
+      "width": 338,
+      "height": 16
+    },
+    {
+      "field": "desiredSalary",
+      "page": 1,
+      "x": 162,
+      "y": 379,
+      "width": 375,
+      "height": 16
+    },
+    {
+      "field": "referralOther",
+      "page": 1,
+      "x": 425,
+      "y": 423,
+      "width": 112,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 1,
+      "x": 125,
+      "y": 535,
+      "width": 156,
+      "height": 16
+    },
+    {
+      "field": "homePhone",
+      "page": 1,
+      "x": 383,
+      "y": 535,
+      "width": 154,
+      "height": 16
+    },
+    {
+      "field": "email",
+      "page": 1,
+      "x": 108,
+      "y": 559,
+      "width": 193,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 1,
+      "x": 415,
+      "y": 559,
+      "width": 122,
+      "height": 16
+    },
+    {
+      "field": "applicationDate",
+      "page": 1,
+      "x": 474,
+      "y": 625,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "employmentDate",
+      "page": 1,
+      "x": 474,
+      "y": 648,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 163,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Friend"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 235,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Relative"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 308,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Employment Agency"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 452,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Internet Search"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 92,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "ULSA Website"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 308,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "Walk-in"
+    },
+    {
+      "field": "over18",
+      "page": 1,
+      "x": 164,
+      "y": 582,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "over18",
+      "page": 1,
+      "x": 236,
+      "y": 582,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "workPermit",
+      "page": 1,
+      "x": 273,
+      "y": 605,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "workPermit",
+      "page": 1,
+      "x": 323,
+      "y": 605,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "appliedBefore",
+      "page": 1,
+      "x": 292,
+      "y": 626,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "appliedBefore",
+      "page": 1,
+      "x": 344,
+      "y": 626,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "employedBefore",
+      "page": 1,
+      "x": 292,
+      "y": 649,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "employedBefore",
+      "page": 1,
+      "x": 344,
+      "y": 649,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "currentlyEmployed",
+      "page": 1,
+      "x": 219,
+      "y": 672,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "currentlyEmployed",
+      "page": 1,
+      "x": 271,
+      "y": 672,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "contactEmployer",
+      "page": 1,
+      "x": 249,
+      "y": 695,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "contactEmployer",
+      "page": 1,
+      "x": 299,
+      "y": 695,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "eligibleUS",
+      "page": 1,
+      "x": 355,
+      "y": 717,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "eligibleUS",
+      "page": 1,
+      "x": 405,
+      "y": 717,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 197.2,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Full-time"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 271.1,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Part-time"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 344.7,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Per Diem"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 416.5,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Temporary"
+    },
+    {
+      "field": "startDate",
+      "page": 2,
+      "x": 218,
+      "y": 59,
+      "width": 320,
+      "height": 15
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 188.2,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Morning"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 261.4,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Evening"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 325.4,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Weekend"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 405.2,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Overnight"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 482.3,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "All shifts"
+    },
+    {
+      "field": "travel",
+      "page": 2,
+      "x": 266.4,
+      "y": 104.8,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Yes"
+    },
+    {
+      "field": "travel",
+      "page": 2,
+      "x": 309,
+      "y": 104.8,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "No"
+    },
+    {
+      "field": "education0Name",
+      "page": 2,
+      "x": 125,
+      "y": 218,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education0Address",
+      "page": 2,
+      "x": 246,
+      "y": 218,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education0Years",
+      "page": 2,
+      "x": 402,
+      "y": 218,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education0Degree",
+      "page": 2,
+      "x": 469,
+      "y": 218,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "education1Name",
+      "page": 2,
+      "x": 125,
+      "y": 245,
+      "width": 114,
+      "height": 18
+    },
+    {
+      "field": "education1Address",
+      "page": 2,
+      "x": 246,
+      "y": 245,
+      "width": 149,
+      "height": 18
+    },
+    {
+      "field": "education1Years",
+      "page": 2,
+      "x": 402,
+      "y": 245,
+      "width": 60,
+      "height": 18
+    },
+    {
+      "field": "education1Degree",
+      "page": 2,
+      "x": 469,
+      "y": 245,
+      "width": 98,
+      "height": 18
+    },
+    {
+      "field": "education2Name",
+      "page": 2,
+      "x": 125,
+      "y": 268,
+      "width": 114,
+      "height": 17
+    },
+    {
+      "field": "education2Address",
+      "page": 2,
+      "x": 246,
+      "y": 268,
+      "width": 149,
+      "height": 17
+    },
+    {
+      "field": "education2Years",
+      "page": 2,
+      "x": 402,
+      "y": 268,
+      "width": 60,
+      "height": 17
+    },
+    {
+      "field": "education2Degree",
+      "page": 2,
+      "x": 469,
+      "y": 268,
+      "width": 98,
+      "height": 17
+    },
+    {
+      "field": "education3Name",
+      "page": 2,
+      "x": 125,
+      "y": 290,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education3Address",
+      "page": 2,
+      "x": 246,
+      "y": 290,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education3Years",
+      "page": 2,
+      "x": 402,
+      "y": 290,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education3Degree",
+      "page": 2,
+      "x": 469,
+      "y": 290,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "education4Name",
+      "page": 2,
+      "x": 125,
+      "y": 318,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education4Address",
+      "page": 2,
+      "x": 246,
+      "y": 318,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education4Years",
+      "page": 2,
+      "x": 402,
+      "y": 318,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education4Degree",
+      "page": 2,
+      "x": 469,
+      "y": 318,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "honors",
+      "page": 2,
+      "x": 125,
+      "y": 345,
+      "width": 442,
+      "height": 17
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 91.5,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Word"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 161.7,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Excel"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 234.1,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "PowerPoint"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 341.1,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Publisher"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 448.6,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Photoshop"
+    },
+    {
+      "field": "otherComputerSkills",
+      "page": 2,
+      "x": 186,
+      "y": 514,
+      "width": 351,
+      "height": 16
+    },
+    {
+      "field": "driversLicense",
+      "page": 2,
+      "x": 217.5,
+      "y": 619,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Yes"
+    },
+    {
+      "field": "driversLicense",
+      "page": 2,
+      "x": 266.4,
+      "y": 619,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "No"
+    },
+    {
+      "field": "driversLicenseNumber",
+      "page": 2,
+      "x": 432,
+      "y": 619,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "driversLicenseState",
+      "page": 2,
+      "x": 139,
+      "y": 646,
+      "width": 126,
+      "height": 16
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 271.1,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Operator"
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 342.6,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Commercial (CDL)"
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 452.6,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Chauffeur"
+    },
+    {
+      "field": "driversLicenseExpiry",
+      "page": 2,
+      "x": 174,
+      "y": 673,
+      "width": 363,
+      "height": 16
+    },
+    {
+      "field": "specialSkills",
+      "page": 3,
+      "x": 99,
+      "y": 82,
+      "width": 437,
+      "height": 132
+    },
+    {
+      "field": "ref0Name",
+      "page": 3,
+      "x": 108,
+      "y": 292,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref0Position",
+      "page": 3,
+      "x": 117,
+      "y": 315,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref0Company",
+      "page": 3,
+      "x": 122,
+      "y": 338,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref0Address",
+      "page": 3,
+      "x": 119,
+      "y": 361,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref0Phone",
+      "page": 3,
+      "x": 114,
+      "y": 406,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref1Name",
+      "page": 3,
+      "x": 363,
+      "y": 295,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref1Position",
+      "page": 3,
+      "x": 372,
+      "y": 318,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref1Company",
+      "page": 3,
+      "x": 377,
+      "y": 341,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref1Address",
+      "page": 3,
+      "x": 374,
+      "y": 364,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref1Phone",
+      "page": 3,
+      "x": 369,
+      "y": 409,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref2Name",
+      "page": 3,
+      "x": 106,
+      "y": 462,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref2Position",
+      "page": 3,
+      "x": 115,
+      "y": 485,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref2Company",
+      "page": 3,
+      "x": 120,
+      "y": 508,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref2Address",
+      "page": 3,
+      "x": 117,
+      "y": 531,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref2Phone",
+      "page": 3,
+      "x": 112,
+      "y": 576,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref3Name",
+      "page": 3,
+      "x": 363,
+      "y": 462,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref3Position",
+      "page": 3,
+      "x": 372,
+      "y": 485,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref3Company",
+      "page": 3,
+      "x": 377,
+      "y": 508,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref3Address",
+      "page": 3,
+      "x": 374,
+      "y": 531,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref3Phone",
+      "page": 3,
+      "x": 369,
+      "y": 576,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "job0Employer",
+      "page": 4,
+      "x": 79,
+      "y": 170,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job0From",
+      "page": 4,
+      "x": 264,
+      "y": 167,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job0To",
+      "page": 4,
+      "x": 251,
+      "y": 194,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job0Pay",
+      "page": 4,
+      "x": 299,
+      "y": 221,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job0Work",
+      "page": 4,
+      "x": 359,
+      "y": 170,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job0Address",
+      "page": 4,
+      "x": 79,
+      "y": 263,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job0Supervisor",
+      "page": 4,
+      "x": 288,
+      "y": 249,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job0SupervisorTitle",
+      "page": 4,
+      "x": 120,
+      "y": 299,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job0Reason",
+      "page": 4,
+      "x": 234,
+      "y": 315,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "job1Employer",
+      "page": 4,
+      "x": 79,
+      "y": 383,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job1From",
+      "page": 4,
+      "x": 264,
+      "y": 380,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job1To",
+      "page": 4,
+      "x": 251,
+      "y": 407,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job1Pay",
+      "page": 4,
+      "x": 299,
+      "y": 434,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job1Work",
+      "page": 4,
+      "x": 359,
+      "y": 383,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job1Address",
+      "page": 4,
+      "x": 79,
+      "y": 476,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job1Supervisor",
+      "page": 4,
+      "x": 288,
+      "y": 462,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job1SupervisorTitle",
+      "page": 4,
+      "x": 120,
+      "y": 512,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job1Reason",
+      "page": 4,
+      "x": 234,
+      "y": 528,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "job2Employer",
+      "page": 5,
+      "x": 79,
+      "y": 56,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job2From",
+      "page": 5,
+      "x": 264,
+      "y": 53,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job2To",
+      "page": 5,
+      "x": 251,
+      "y": 80,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job2Pay",
+      "page": 5,
+      "x": 299,
+      "y": 107,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job2Work",
+      "page": 5,
+      "x": 359,
+      "y": 56,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job2Address",
+      "page": 5,
+      "x": 79,
+      "y": 149,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job2Supervisor",
+      "page": 5,
+      "x": 288,
+      "y": 135,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job2SupervisorTitle",
+      "page": 5,
+      "x": 120,
+      "y": 185,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job2Reason",
+      "page": 5,
+      "x": 234,
+      "y": 201,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "additionalHistory",
+      "page": 5,
+      "x": 359,
+      "y": 270,
+      "width": 175,
+      "height": 62,
+      "label": null
+    },
+    {
+      "field": "@fullName",
+      "page": 6,
+      "x": 122,
+      "y": 685,
+      "width": 416,
+      "height": 16,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "@fullName",
+      "page": 6,
+      "x": 86,
+      "y": 222,
+      "width": 312,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 6,
+      "x": 170,
+      "y": 710,
+      "width": 220,
+      "height": 25,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "@date",
+      "page": 6,
+      "x": 420,
+      "y": 712,
+      "width": 112,
+      "height": 16,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "lastName",
+      "page": 7,
+      "x": 107,
+      "y": 395,
+      "width": 188,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 7,
+      "x": 296,
+      "y": 395,
+      "width": 135,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 7,
+      "x": 432,
+      "y": 395,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 7,
+      "x": 116,
+      "y": 440,
+      "width": 170,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 7,
+      "x": 287,
+      "y": 440,
+      "width": 94,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 7,
+      "x": 382,
+      "y": 440,
+      "width": 72,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 7,
+      "x": 455,
+      "y": 440,
+      "width": 82,
+      "height": 16
+    },
+    {
+      "field": "position",
+      "page": 7,
+      "x": 176,
+      "y": 323,
+      "width": 312,
+      "height": 16
+    },
+    {
+      "field": "referralOther",
+      "page": 7,
+      "x": 425,
+      "y": 372,
+      "width": 112,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 7,
+      "x": 125,
+      "y": 485,
+      "width": 156,
+      "height": 16
+    },
+    {
+      "field": "homePhone",
+      "page": 7,
+      "x": 383,
+      "y": 485,
+      "width": 154,
+      "height": 16
+    },
+    {
+      "field": "email",
+      "page": 7,
+      "x": 108,
+      "y": 507,
+      "width": 193,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 7,
+      "x": 415,
+      "y": 507,
+      "width": 122,
+      "height": 16
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 163,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Friend"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 235,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Relative"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 308,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Employment Agency"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 452,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Internet Search"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 92,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "ULSA Website"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 308,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "Walk-in"
+    },
+    {
+      "field": "gender",
+      "page": 7,
+      "x": 203,
+      "y": 573,
+      "width": 12,
+      "height": 12,
+      "option": "Male"
+    },
+    {
+      "field": "gender",
+      "page": 7,
+      "x": 203,
+      "y": 600,
+      "width": 12,
+      "height": 12,
+      "option": "Female"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 571,
+      "width": 12,
+      "height": 12,
+      "option": "White"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 585,
+      "width": 12,
+      "height": 12,
+      "option": "Black"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 598,
+      "width": 12,
+      "height": 12,
+      "option": "Hispanic"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 611,
+      "width": 12,
+      "height": 12,
+      "option": "American Indian / Alaska Native"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 625,
+      "width": 12,
+      "height": 12,
+      "option": "Asian / Pacific Islander"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 572,
+      "width": 12,
+      "height": 12,
+      "option": "Disabled"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 585,
+      "width": 12,
+      "height": 12,
+      "option": "Vietnam Era Veteran"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 598,
+      "width": 12,
+      "height": 12,
+      "option": "Disabled Veteran"
+    },
+    {
+      "field": "@signature",
+      "page": 7,
+      "x": 170,
+      "y": 710,
+      "width": 220,
+      "height": 25,
+      "ack": null
+    },
+    {
+      "field": "@date",
+      "page": 7,
+      "x": 420,
+      "y": 718,
+      "width": 112,
+      "height": 16,
+      "ack": null
+    },
+    {
+      "field": "@fullName",
+      "page": 8,
+      "x": 132,
+      "y": 690,
+      "width": 403,
+      "height": 16,
+      "ack": "truth"
+    },
+    {
+      "field": "@signature",
+      "page": 8,
+      "x": 170,
+      "y": 707,
+      "width": 220,
+      "height": 25,
+      "ack": "truth"
+    },
+    {
+      "field": "@date",
+      "page": 8,
+      "x": 420,
+      "y": 715,
+      "width": 112,
+      "height": 16,
+      "ack": "truth"
+    },
+    {
+      "field": "@date",
+      "page": 9,
+      "x": 410,
+      "y": 223,
+      "width": 126,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 9,
+      "x": 154,
+      "y": 250,
+      "width": 279,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 10,
+      "x": 132,
+      "y": 509,
+      "width": 403,
+      "height": 16,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "jobTitle",
+      "page": 10,
+      "x": 102,
+      "y": 535,
+      "width": 432,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 10,
+      "x": 170,
+      "y": 554,
+      "width": 220,
+      "height": 25,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 10,
+      "x": 420,
+      "y": 562,
+      "width": 112,
+      "height": 16,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "emergencyName",
+      "page": 11,
+      "x": 157,
+      "y": 268,
+      "width": 378,
+      "height": 16
+    },
+    {
+      "field": "emergencyRelationship",
+      "page": 11,
+      "x": 231,
+      "y": 295,
+      "width": 304,
+      "height": 16
+    },
+    {
+      "field": "emergencyPhone",
+      "page": 11,
+      "x": 226,
+      "y": 322,
+      "width": 309,
+      "height": 16
+    },
+    {
+      "field": "emergencyAlternate",
+      "page": 11,
+      "x": 235,
+      "y": 349,
+      "width": 300,
+      "height": 16
+    },
+    {
+      "field": "emergencyEmail",
+      "page": 11,
+      "x": 178,
+      "y": 376,
+      "width": 357,
+      "height": 16
+    },
+    {
+      "field": "emergencyAddress",
+      "page": 11,
+      "x": 202,
+      "y": 403,
+      "width": 333,
+      "height": 16
+    },
+    {
+      "field": "emergencyPreferred",
+      "page": 11,
+      "x": 350,
+      "y": 430,
+      "width": 185,
+      "height": 16
+    },
+    {
+      "field": "medicalConditions",
+      "page": 11,
+      "x": 324,
+      "y": 481,
+      "width": 211,
+      "height": 16
+    },
+    {
+      "field": "medications",
+      "page": 11,
+      "x": 233,
+      "y": 508,
+      "width": 302,
+      "height": 16
+    },
+    {
+      "field": "hospital",
+      "page": 11,
+      "x": 259,
+      "y": 535,
+      "width": 276,
+      "height": 16
+    },
+    {
+      "field": "physician",
+      "page": 11,
+      "x": 262,
+      "y": 562,
+      "width": 273,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 11,
+      "x": 132,
+      "y": 676,
+      "width": 403,
+      "height": 16,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@signature",
+      "page": 11,
+      "x": 170,
+      "y": 695,
+      "width": 220,
+      "height": 25,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@date",
+      "page": 11,
+      "x": 420,
+      "y": 703,
+      "width": 112,
+      "height": 16,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@fullName",
+      "page": 12,
+      "x": 132,
+      "y": 553,
+      "width": 403,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@signature",
+      "page": 12,
+      "x": 170,
+      "y": 569,
+      "width": 220,
+      "height": 25,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 12,
+      "x": 420,
+      "y": 577,
+      "width": 112,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "uniformItems",
+      "page": 14,
+      "x": 72,
+      "y": 435,
+      "width": 465,
+      "height": 75,
+      "label": "Requested items, quantities and sizes (or None)"
+    },
+    {
+      "field": "uniformComments",
+      "page": 14,
+      "x": 72,
+      "y": 550,
+      "width": 465,
+      "height": 65,
+      "label": "Uniform / accessories notes"
+    },
+    {
+      "field": "@fullName",
+      "page": 14,
+      "x": 161,
+      "y": 346,
+      "width": 375,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@signature",
+      "page": 14,
+      "x": 170,
+      "y": 386,
+      "width": 220,
+      "height": 25,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 14,
+      "x": 420,
+      "y": 394,
+      "width": 112,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@fullName",
+      "page": 16,
+      "x": 156,
+      "y": 643,
+      "width": 380,
+      "height": 16,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@signature",
+      "page": 16,
+      "x": 170,
+      "y": 659,
+      "width": 220,
+      "height": 25,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@date",
+      "page": 16,
+      "x": 420,
+      "y": 667,
+      "width": 112,
+      "height": 16,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@fullName",
+      "page": 19,
+      "x": 74,
+      "y": 670,
+      "width": 460,
+      "height": 18,
+      "ack": "postOrders"
+    },
+    {
+      "field": "@signature",
+      "page": 19,
+      "x": 170,
+      "y": 705,
+      "width": 220,
+      "height": 25,
+      "ack": "postOrders"
+    },
+    {
+      "field": "@date",
+      "page": 19,
+      "x": 420,
+      "y": 713,
+      "width": 112,
+      "height": 16,
+      "ack": "postOrders"
+    },
+    {
+      "field": "@fullName",
+      "page": 23,
+      "x": 158,
+      "y": 219,
+      "width": 249,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 23,
+      "x": 159,
+      "y": 559,
+      "width": 378,
+      "height": 16
+    },
+    {
+      "field": "employeeId",
+      "page": 23,
+      "x": 233,
+      "y": 586,
+      "width": 307,
+      "height": 16
+    },
+    {
+      "field": "@date",
+      "page": 23,
+      "x": 425,
+      "y": 721,
+      "width": 110,
+      "height": 16
+    },
+    {
+      "field": "photoConsent",
+      "page": 23,
+      "x": 72,
+      "y": 751,
+      "width": 465,
+      "height": 17,
+      "label": "Photograph consent (voluntary)"
+    },
+    {
+      "field": "firstName",
+      "page": 24,
+      "x": 113,
+      "y": 103,
+      "width": 160,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 24,
+      "x": 281,
+      "y": 103,
+      "width": 28,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 24,
+      "x": 320,
+      "y": 103,
+      "width": 140,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 24,
+      "x": 467,
+      "y": 103,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 24,
+      "x": 114,
+      "y": 127,
+      "width": 344,
+      "height": 10
+    },
+    {
+      "field": "@cityStateZip",
+      "page": 24,
+      "x": 114,
+      "y": 151,
+      "width": 344,
+      "height": 12
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 24,
+      "x": 120.4,
+      "y": 164.5,
+      "width": 8,
+      "height": 8,
+      "option": "Single or Married filing separately"
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 24,
+      "x": 120.4,
+      "y": 176.2,
+      "width": 8,
+      "height": 8,
+      "option": "Married filing jointly or Qualifying surviving spouse"
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 24,
+      "x": 120.4,
+      "y": 187.6,
+      "width": 8,
+      "height": 8,
+      "option": "Head of household"
+    },
+    {
+      "field": "w4MultipleJobs",
+      "page": 24,
+      "x": 556.9,
+      "y": 386.3,
+      "width": 8,
+      "height": 8,
+      "option": "Yes"
+    },
+    {
+      "field": "w4Children",
+      "page": 24,
+      "x": 444,
+      "y": 447,
+      "width": 90,
+      "height": 16
+    },
+    {
+      "field": "w4OtherDependents",
+      "page": 24,
+      "x": 444,
+      "y": 465,
+      "width": 90,
+      "height": 16
+    },
+    {
+      "field": "w4DependentsTotal",
+      "page": 24,
+      "x": 512,
+      "y": 496,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4OtherIncome",
+      "page": 24,
+      "x": 512,
+      "y": 532,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4Deductions",
+      "page": 24,
+      "x": 512,
+      "y": 571,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4ExtraWithholding",
+      "page": 24,
+      "x": 512,
+      "y": 595,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4Exempt",
+      "page": 24,
+      "x": 113,
+      "y": 613,
+      "width": 454,
+      "height": 17,
+      "label": "Federal withholding exemption?"
+    },
+    {
+      "field": "@signature",
+      "page": 24,
+      "x": 115,
+      "y": 655,
+      "width": 280,
+      "height": 17,
+      "ack": "w4Certification"
+    },
+    {
+      "field": "@date",
+      "page": 24,
+      "x": 463,
+      "y": 655,
+      "width": 105,
+      "height": 17,
+      "ack": "w4Certification"
+    },
+    {
+      "field": "ssn",
+      "page": 28,
+      "x": 72,
+      "y": 95,
+      "width": 230,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 28,
+      "x": 72,
+      "y": 120,
+      "width": 160,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 28,
+      "x": 245,
+      "y": 120,
+      "width": 30,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 28,
+      "x": 290,
+      "y": 120,
+      "width": 250,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 28,
+      "x": 72,
+      "y": 145,
+      "width": 466,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 28,
+      "x": 72,
+      "y": 171,
+      "width": 260,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 28,
+      "x": 344,
+      "y": 171,
+      "width": 70,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 28,
+      "x": 435,
+      "y": 171,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "stateAllowances",
+      "page": 28,
+      "x": 553,
+      "y": 232,
+      "width": 24,
+      "height": 13
+    },
+    {
+      "field": "stateAdditional",
+      "page": 28,
+      "x": 353,
+      "y": 249,
+      "width": 92,
+      "height": 13
+    },
+    {
+      "field": "stateExempt",
+      "page": 28,
+      "x": 471,
+      "y": 266,
+      "width": 92,
+      "height": 13
+    },
+    {
+      "field": "@signature",
+      "page": 28,
+      "x": 65,
+      "y": 362,
+      "width": 180,
+      "height": 17,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@date",
+      "page": 28,
+      "x": 332,
+      "y": 362,
+      "width": 180,
+      "height": 17,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@fullName",
+      "page": 30,
+      "x": 48,
+      "y": 462,
+      "width": 253,
+      "height": 10
+    },
+    {
+      "field": "ssn",
+      "page": 30,
+      "x": 310,
+      "y": 462,
+      "width": 248,
+      "height": 10
+    },
+    {
+      "field": "@fullAddress",
+      "page": 30,
+      "x": 48,
+      "y": 484,
+      "width": 253,
+      "height": 10
+    },
+    {
+      "field": "stateCounty",
+      "page": 30,
+      "x": 310,
+      "y": 484,
+      "width": 248,
+      "height": 10
+    },
+    {
+      "field": "stateAllowances",
+      "page": 30,
+      "x": 514,
+      "y": 509,
+      "width": 60,
+      "height": 9
+    },
+    {
+      "field": "stateAdditional",
+      "page": 30,
+      "x": 514,
+      "y": 520,
+      "width": 60,
+      "height": 9
+    },
+    {
+      "field": "stateExempt",
+      "page": 30,
+      "x": 512,
+      "y": 568,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 30,
+      "x": 48,
+      "y": 700,
+      "width": 300,
+      "height": 8,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@date",
+      "page": 30,
+      "x": 376,
+      "y": 700,
+      "width": 180,
+      "height": 8,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "w9Name",
+      "page": 32,
+      "x": 69,
+      "y": 124,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9BusinessName",
+      "page": 32,
+      "x": 69,
+      "y": 147,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9ExemptPayee",
+      "page": 32,
+      "x": 535,
+      "y": 199,
+      "width": 27,
+      "height": 10
+    },
+    {
+      "field": "w9Fatca",
+      "page": 32,
+      "x": 496,
+      "y": 234,
+      "width": 66,
+      "height": 10
+    },
+    {
+      "field": "address",
+      "page": 32,
+      "x": 69,
+      "y": 290,
+      "width": 310,
+      "height": 15
+    },
+    {
+      "field": "@cityStateZip",
+      "page": 32,
+      "x": 69,
+      "y": 313,
+      "width": 310,
+      "height": 15
+    },
+    {
+      "field": "w9Accounts",
+      "page": 32,
+      "x": 69,
+      "y": 335,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 79.4,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Individual / sole proprietor"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 183.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "C corporation"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 253.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "S corporation"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 323.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Partnership"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 386.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Trust / estate"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 79.4,
+      "y": 199.1,
+      "width": 8,
+      "height": 8,
+      "option": "LLC"
+    },
+    {
+      "field": "w9Classification",
+      "page": 32,
+      "x": 79.4,
+      "y": 234.6,
+      "width": 8,
+      "height": 8,
+      "option": "Other"
+    },
+    {
+      "field": "w9LLC",
+      "page": 32,
+      "x": 418,
+      "y": 200,
+      "width": 25,
+      "height": 14
+    },
+    {
+      "field": "w9Other",
+      "page": 32,
+      "x": 230,
+      "y": 236,
+      "width": 200,
+      "height": 14
+    },
+    {
+      "field": "w9ForeignOwners",
+      "page": 32,
+      "x": 436.9,
+      "y": 266.7,
+      "width": 8,
+      "height": 8,
+      "option": "Yes"
+    },
+    {
+      "field": "w9TinType",
+      "page": 37,
+      "x": 72,
+      "y": 737,
+      "width": 200,
+      "height": 14,
+      "label": "Taxpayer ID type (last four digits entered on W-9)"
+    },
+    {
+      "field": "w9Tin",
+      "page": 32,
+      "x": 420,
+      "y": 374,
+      "width": 144,
+      "height": 18,
+      "when": {
+        "field": "w9TinType",
+        "value": "SSN / ITIN"
+      }
+    },
+    {
+      "field": "w9BackupWithholding",
+      "page": 37,
+      "x": 72,
+      "y": 772,
+      "width": 460,
+      "height": 14,
+      "label": "Currently subject to backup withholding?"
+    },
+    {
+      "field": "@signature",
+      "page": 32,
+      "x": 124,
+      "y": 573,
+      "width": 250,
+      "height": 19,
+      "ack": "w9Certification"
+    },
+    {
+      "field": "@date",
+      "page": 32,
+      "x": 412,
+      "y": 573,
+      "width": 148,
+      "height": 19,
+      "ack": "w9Certification"
+    },
+    {
+      "field": "jobTitle",
+      "page": 23,
+      "x": 151,
+      "y": 612,
+      "width": 389,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 23,
+      "x": 219,
+      "y": 639,
+      "width": 317,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 23,
+      "x": 155,
+      "y": 713,
+      "width": 240,
+      "height": 25,
+      "ack": "photoConsent"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 28,
+      "x": 194,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Single"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 28,
+      "x": 240,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing jointly"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 28,
+      "x": 405,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing separately"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 28,
+      "x": 194,
+      "y": 207,
+      "width": 10,
+      "height": 10,
+      "option": "Head of household"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 30,
+      "x": 56,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Single"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 30,
+      "x": 126,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing jointly"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 30,
+      "x": 416,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing separately"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 382,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "Other"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 382,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "Other"
+    },
+    {
+      "field": "w9Tin",
+      "page": 32,
+      "x": 420,
+      "y": 421,
+      "width": 144,
+      "height": 18,
+      "when": {
+        "field": "w9TinType",
+        "value": "EIN"
+      }
+    },
+    {
+      "field": "@fullName",
+      "page": 22,
+      "x": 127,
+      "y": 643,
+      "width": 406,
+      "height": 16,
+      "ack": "firearmPolicy"
+    },
+    {
+      "field": "@signature",
+      "page": 22,
+      "x": 124,
+      "y": 661,
+      "width": 230,
+      "height": 24,
+      "ack": "firearmPolicy"
+    },
+    {
+      "field": "@date",
+      "page": 22,
+      "x": 101,
+      "y": 691,
+      "width": 436,
+      "height": 16,
+      "ack": "firearmPolicy"
+    }
+  ],
+  "so": [
+    {
+      "field": "@date",
+      "page": 1,
+      "x": 110,
+      "y": 309,
+      "width": 200,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 1,
+      "x": 107,
+      "y": 445,
+      "width": 188,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 1,
+      "x": 296,
+      "y": 445,
+      "width": 135,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 1,
+      "x": 432,
+      "y": 445,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 1,
+      "x": 116,
+      "y": 490,
+      "width": 170,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 1,
+      "x": 287,
+      "y": 490,
+      "width": 94,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 1,
+      "x": 382,
+      "y": 490,
+      "width": 72,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 1,
+      "x": 455,
+      "y": 490,
+      "width": 82,
+      "height": 16
+    },
+    {
+      "field": "position",
+      "page": 1,
+      "x": 199,
+      "y": 334,
+      "width": 338,
+      "height": 16
+    },
+    {
+      "field": "secondPosition",
+      "page": 1,
+      "x": 199,
+      "y": 355,
+      "width": 338,
+      "height": 16
+    },
+    {
+      "field": "desiredSalary",
+      "page": 1,
+      "x": 162,
+      "y": 379,
+      "width": 375,
+      "height": 16
+    },
+    {
+      "field": "referralOther",
+      "page": 1,
+      "x": 425,
+      "y": 423,
+      "width": 112,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 1,
+      "x": 125,
+      "y": 535,
+      "width": 156,
+      "height": 16
+    },
+    {
+      "field": "homePhone",
+      "page": 1,
+      "x": 383,
+      "y": 535,
+      "width": 154,
+      "height": 16
+    },
+    {
+      "field": "email",
+      "page": 1,
+      "x": 108,
+      "y": 559,
+      "width": 193,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 1,
+      "x": 415,
+      "y": 559,
+      "width": 122,
+      "height": 16
+    },
+    {
+      "field": "applicationDate",
+      "page": 1,
+      "x": 474,
+      "y": 625,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "employmentDate",
+      "page": 1,
+      "x": 474,
+      "y": 648,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 163,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Friend"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 235,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Relative"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 308,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Employment Agency"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 452,
+      "y": 402,
+      "width": 12,
+      "height": 12,
+      "option": "Internet Search"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 92,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "ULSA Website"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 308,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "Walk-in"
+    },
+    {
+      "field": "over18",
+      "page": 1,
+      "x": 164,
+      "y": 582,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "over18",
+      "page": 1,
+      "x": 236,
+      "y": 582,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "workPermit",
+      "page": 1,
+      "x": 273,
+      "y": 605,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "workPermit",
+      "page": 1,
+      "x": 323,
+      "y": 605,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "appliedBefore",
+      "page": 1,
+      "x": 292,
+      "y": 626,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "appliedBefore",
+      "page": 1,
+      "x": 344,
+      "y": 626,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "employedBefore",
+      "page": 1,
+      "x": 292,
+      "y": 649,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "employedBefore",
+      "page": 1,
+      "x": 344,
+      "y": 649,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "currentlyEmployed",
+      "page": 1,
+      "x": 219,
+      "y": 672,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "currentlyEmployed",
+      "page": 1,
+      "x": 271,
+      "y": 672,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "contactEmployer",
+      "page": 1,
+      "x": 249,
+      "y": 695,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "contactEmployer",
+      "page": 1,
+      "x": 299,
+      "y": 695,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "eligibleUS",
+      "page": 1,
+      "x": 355,
+      "y": 717,
+      "width": 12,
+      "height": 12,
+      "option": "Yes"
+    },
+    {
+      "field": "eligibleUS",
+      "page": 1,
+      "x": 405,
+      "y": 717,
+      "width": 12,
+      "height": 12,
+      "option": "No"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 197.2,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Full-time"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 271.1,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Part-time"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 344.7,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Per Diem"
+    },
+    {
+      "field": "employmentDesired",
+      "page": 2,
+      "x": 416.5,
+      "y": 37.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Temporary"
+    },
+    {
+      "field": "startDate",
+      "page": 2,
+      "x": 218,
+      "y": 59,
+      "width": 320,
+      "height": 15
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 188.2,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Morning"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 261.4,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Evening"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 325.4,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Weekend"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 405.2,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Overnight"
+    },
+    {
+      "field": "shifts",
+      "page": 2,
+      "x": 482.3,
+      "y": 82.5,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "All shifts"
+    },
+    {
+      "field": "travel",
+      "page": 2,
+      "x": 266.4,
+      "y": 104.8,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Yes"
+    },
+    {
+      "field": "travel",
+      "page": 2,
+      "x": 309,
+      "y": 104.8,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "No"
+    },
+    {
+      "field": "education0Name",
+      "page": 2,
+      "x": 125,
+      "y": 218,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education0Address",
+      "page": 2,
+      "x": 246,
+      "y": 218,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education0Years",
+      "page": 2,
+      "x": 402,
+      "y": 218,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education0Degree",
+      "page": 2,
+      "x": 469,
+      "y": 218,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "education1Name",
+      "page": 2,
+      "x": 125,
+      "y": 245,
+      "width": 114,
+      "height": 18
+    },
+    {
+      "field": "education1Address",
+      "page": 2,
+      "x": 246,
+      "y": 245,
+      "width": 149,
+      "height": 18
+    },
+    {
+      "field": "education1Years",
+      "page": 2,
+      "x": 402,
+      "y": 245,
+      "width": 60,
+      "height": 18
+    },
+    {
+      "field": "education1Degree",
+      "page": 2,
+      "x": 469,
+      "y": 245,
+      "width": 98,
+      "height": 18
+    },
+    {
+      "field": "education2Name",
+      "page": 2,
+      "x": 125,
+      "y": 268,
+      "width": 114,
+      "height": 17
+    },
+    {
+      "field": "education2Address",
+      "page": 2,
+      "x": 246,
+      "y": 268,
+      "width": 149,
+      "height": 17
+    },
+    {
+      "field": "education2Years",
+      "page": 2,
+      "x": 402,
+      "y": 268,
+      "width": 60,
+      "height": 17
+    },
+    {
+      "field": "education2Degree",
+      "page": 2,
+      "x": 469,
+      "y": 268,
+      "width": 98,
+      "height": 17
+    },
+    {
+      "field": "education3Name",
+      "page": 2,
+      "x": 125,
+      "y": 290,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education3Address",
+      "page": 2,
+      "x": 246,
+      "y": 290,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education3Years",
+      "page": 2,
+      "x": 402,
+      "y": 290,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education3Degree",
+      "page": 2,
+      "x": 469,
+      "y": 290,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "education4Name",
+      "page": 2,
+      "x": 125,
+      "y": 318,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "field": "education4Address",
+      "page": 2,
+      "x": 246,
+      "y": 318,
+      "width": 149,
+      "height": 22
+    },
+    {
+      "field": "education4Years",
+      "page": 2,
+      "x": 402,
+      "y": 318,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "field": "education4Degree",
+      "page": 2,
+      "x": 469,
+      "y": 318,
+      "width": 98,
+      "height": 22
+    },
+    {
+      "field": "honors",
+      "page": 2,
+      "x": 125,
+      "y": 345,
+      "width": 442,
+      "height": 17
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 91.5,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Word"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 161.7,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Excel"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 234.1,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "PowerPoint"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 341.1,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Publisher"
+    },
+    {
+      "field": "computerSkills",
+      "page": 2,
+      "x": 448.6,
+      "y": 478.6,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Photoshop"
+    },
+    {
+      "field": "otherComputerSkills",
+      "page": 2,
+      "x": 186,
+      "y": 514,
+      "width": 351,
+      "height": 16
+    },
+    {
+      "field": "driversLicense",
+      "page": 2,
+      "x": 217.5,
+      "y": 619,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Yes"
+    },
+    {
+      "field": "driversLicense",
+      "page": 2,
+      "x": 266.4,
+      "y": 619,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "No"
+    },
+    {
+      "field": "driversLicenseNumber",
+      "page": 2,
+      "x": 432,
+      "y": 619,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "driversLicenseState",
+      "page": 2,
+      "x": 139,
+      "y": 646,
+      "width": 126,
+      "height": 16
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 271.1,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Operator"
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 342.6,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Commercial (CDL)"
+    },
+    {
+      "field": "driversLicenseType",
+      "page": 2,
+      "x": 452.6,
+      "y": 646,
+      "width": 11.8,
+      "height": 10.2,
+      "option": "Chauffeur"
+    },
+    {
+      "field": "driversLicenseExpiry",
+      "page": 2,
+      "x": 174,
+      "y": 673,
+      "width": 363,
+      "height": 16
+    },
+    {
+      "field": "specialSkills",
+      "page": 3,
+      "x": 99,
+      "y": 82,
+      "width": 437,
+      "height": 132
+    },
+    {
+      "field": "ref0Name",
+      "page": 3,
+      "x": 108,
+      "y": 292,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref0Position",
+      "page": 3,
+      "x": 117,
+      "y": 315,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref0Company",
+      "page": 3,
+      "x": 122,
+      "y": 338,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref0Address",
+      "page": 3,
+      "x": 119,
+      "y": 361,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref0Phone",
+      "page": 3,
+      "x": 114,
+      "y": 406,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref1Name",
+      "page": 3,
+      "x": 363,
+      "y": 295,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref1Position",
+      "page": 3,
+      "x": 372,
+      "y": 318,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref1Company",
+      "page": 3,
+      "x": 377,
+      "y": 341,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref1Address",
+      "page": 3,
+      "x": 374,
+      "y": 364,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref1Phone",
+      "page": 3,
+      "x": 369,
+      "y": 409,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref2Name",
+      "page": 3,
+      "x": 106,
+      "y": 462,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref2Position",
+      "page": 3,
+      "x": 115,
+      "y": 485,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref2Company",
+      "page": 3,
+      "x": 120,
+      "y": 508,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref2Address",
+      "page": 3,
+      "x": 117,
+      "y": 531,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref2Phone",
+      "page": 3,
+      "x": 112,
+      "y": 576,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "ref3Name",
+      "page": 3,
+      "x": 363,
+      "y": 462,
+      "width": 190,
+      "height": 16
+    },
+    {
+      "field": "ref3Position",
+      "page": 3,
+      "x": 372,
+      "y": 485,
+      "width": 181,
+      "height": 16
+    },
+    {
+      "field": "ref3Company",
+      "page": 3,
+      "x": 377,
+      "y": 508,
+      "width": 176,
+      "height": 16
+    },
+    {
+      "field": "ref3Address",
+      "page": 3,
+      "x": 374,
+      "y": 531,
+      "width": 179,
+      "height": 37
+    },
+    {
+      "field": "ref3Phone",
+      "page": 3,
+      "x": 369,
+      "y": 576,
+      "width": 184,
+      "height": 16
+    },
+    {
+      "field": "job0Employer",
+      "page": 4,
+      "x": 79,
+      "y": 170,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job0From",
+      "page": 4,
+      "x": 264,
+      "y": 167,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job0To",
+      "page": 4,
+      "x": 251,
+      "y": 194,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job0Pay",
+      "page": 4,
+      "x": 299,
+      "y": 221,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job0Work",
+      "page": 4,
+      "x": 359,
+      "y": 170,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job0Address",
+      "page": 4,
+      "x": 79,
+      "y": 263,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job0Supervisor",
+      "page": 4,
+      "x": 288,
+      "y": 249,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job0SupervisorTitle",
+      "page": 4,
+      "x": 120,
+      "y": 299,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job0Reason",
+      "page": 4,
+      "x": 234,
+      "y": 315,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "job1Employer",
+      "page": 4,
+      "x": 79,
+      "y": 383,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job1From",
+      "page": 4,
+      "x": 264,
+      "y": 380,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job1To",
+      "page": 4,
+      "x": 251,
+      "y": 407,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job1Pay",
+      "page": 4,
+      "x": 299,
+      "y": 434,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job1Work",
+      "page": 4,
+      "x": 359,
+      "y": 383,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job1Address",
+      "page": 4,
+      "x": 79,
+      "y": 476,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job1Supervisor",
+      "page": 4,
+      "x": 288,
+      "y": 462,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job1SupervisorTitle",
+      "page": 4,
+      "x": 120,
+      "y": 512,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job1Reason",
+      "page": 4,
+      "x": 234,
+      "y": 528,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "job2Employer",
+      "page": 5,
+      "x": 79,
+      "y": 56,
+      "width": 150,
+      "height": 70
+    },
+    {
+      "field": "job2From",
+      "page": 5,
+      "x": 264,
+      "y": 53,
+      "width": 87,
+      "height": 16
+    },
+    {
+      "field": "job2To",
+      "page": 5,
+      "x": 251,
+      "y": 80,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "job2Pay",
+      "page": 5,
+      "x": 299,
+      "y": 107,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "field": "job2Work",
+      "page": 5,
+      "x": 359,
+      "y": 56,
+      "width": 175,
+      "height": 70
+    },
+    {
+      "field": "job2Address",
+      "page": 5,
+      "x": 79,
+      "y": 149,
+      "width": 150,
+      "height": 33
+    },
+    {
+      "field": "job2Supervisor",
+      "page": 5,
+      "x": 288,
+      "y": 135,
+      "width": 246,
+      "height": 16
+    },
+    {
+      "field": "job2SupervisorTitle",
+      "page": 5,
+      "x": 120,
+      "y": 185,
+      "width": 108,
+      "height": 32
+    },
+    {
+      "field": "job2Reason",
+      "page": 5,
+      "x": 234,
+      "y": 201,
+      "width": 300,
+      "height": 32
+    },
+    {
+      "field": "additionalHistory",
+      "page": 5,
+      "x": 359,
+      "y": 270,
+      "width": 175,
+      "height": 62,
+      "label": null
+    },
+    {
+      "field": "@fullName",
+      "page": 6,
+      "x": 122,
+      "y": 685,
+      "width": 416,
+      "height": 16,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "@fullName",
+      "page": 6,
+      "x": 86,
+      "y": 222,
+      "width": 312,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 6,
+      "x": 170,
+      "y": 710,
+      "width": 220,
+      "height": 25,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "@date",
+      "page": 6,
+      "x": 420,
+      "y": 712,
+      "width": 112,
+      "height": 16,
+      "ack": "releaseAuthorization"
+    },
+    {
+      "field": "lastName",
+      "page": 7,
+      "x": 107,
+      "y": 395,
+      "width": 188,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 7,
+      "x": 296,
+      "y": 395,
+      "width": 135,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 7,
+      "x": 432,
+      "y": 395,
+      "width": 104,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 7,
+      "x": 116,
+      "y": 440,
+      "width": 170,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 7,
+      "x": 287,
+      "y": 440,
+      "width": 94,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 7,
+      "x": 382,
+      "y": 440,
+      "width": 72,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 7,
+      "x": 455,
+      "y": 440,
+      "width": 82,
+      "height": 16
+    },
+    {
+      "field": "position",
+      "page": 7,
+      "x": 176,
+      "y": 323,
+      "width": 312,
+      "height": 16
+    },
+    {
+      "field": "referralOther",
+      "page": 7,
+      "x": 425,
+      "y": 372,
+      "width": 112,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 7,
+      "x": 125,
+      "y": 485,
+      "width": 156,
+      "height": 16
+    },
+    {
+      "field": "homePhone",
+      "page": 7,
+      "x": 383,
+      "y": 485,
+      "width": 154,
+      "height": 16
+    },
+    {
+      "field": "email",
+      "page": 7,
+      "x": 108,
+      "y": 507,
+      "width": 193,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 7,
+      "x": 415,
+      "y": 507,
+      "width": 122,
+      "height": 16
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 163,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Friend"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 235,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Relative"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 308,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Employment Agency"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 452,
+      "y": 351,
+      "width": 12,
+      "height": 12,
+      "option": "Internet Search"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 92,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "ULSA Website"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 308,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "Walk-in"
+    },
+    {
+      "field": "gender",
+      "page": 7,
+      "x": 203,
+      "y": 573,
+      "width": 12,
+      "height": 12,
+      "option": "Male"
+    },
+    {
+      "field": "gender",
+      "page": 7,
+      "x": 203,
+      "y": 600,
+      "width": 12,
+      "height": 12,
+      "option": "Female"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 571,
+      "width": 12,
+      "height": 12,
+      "option": "White"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 585,
+      "width": 12,
+      "height": 12,
+      "option": "Black"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 598,
+      "width": 12,
+      "height": 12,
+      "option": "Hispanic"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 611,
+      "width": 12,
+      "height": 12,
+      "option": "American Indian / Alaska Native"
+    },
+    {
+      "field": "ethnicity",
+      "page": 7,
+      "x": 266,
+      "y": 625,
+      "width": 12,
+      "height": 12,
+      "option": "Asian / Pacific Islander"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 572,
+      "width": 12,
+      "height": 12,
+      "option": "Disabled"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 585,
+      "width": 12,
+      "height": 12,
+      "option": "Vietnam Era Veteran"
+    },
+    {
+      "field": "veteranDisability",
+      "page": 7,
+      "x": 428,
+      "y": 598,
+      "width": 12,
+      "height": 12,
+      "option": "Disabled Veteran"
+    },
+    {
+      "field": "@signature",
+      "page": 7,
+      "x": 170,
+      "y": 710,
+      "width": 220,
+      "height": 25,
+      "ack": null
+    },
+    {
+      "field": "@date",
+      "page": 7,
+      "x": 420,
+      "y": 718,
+      "width": 112,
+      "height": 16,
+      "ack": null
+    },
+    {
+      "field": "@fullName",
+      "page": 8,
+      "x": 132,
+      "y": 690,
+      "width": 403,
+      "height": 16,
+      "ack": "truth"
+    },
+    {
+      "field": "@signature",
+      "page": 8,
+      "x": 170,
+      "y": 707,
+      "width": 220,
+      "height": 25,
+      "ack": "truth"
+    },
+    {
+      "field": "@date",
+      "page": 8,
+      "x": 420,
+      "y": 715,
+      "width": 112,
+      "height": 16,
+      "ack": "truth"
+    },
+    {
+      "field": "@date",
+      "page": 9,
+      "x": 410,
+      "y": 223,
+      "width": 126,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 9,
+      "x": 154,
+      "y": 250,
+      "width": 279,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 10,
+      "x": 132,
+      "y": 509,
+      "width": 403,
+      "height": 16,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "jobTitle",
+      "page": 10,
+      "x": 102,
+      "y": 535,
+      "width": 432,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 10,
+      "x": 170,
+      "y": 554,
+      "width": 220,
+      "height": 25,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 10,
+      "x": 420,
+      "y": 562,
+      "width": 112,
+      "height": 16,
+      "ack": "confidentialityAgreement"
+    },
+    {
+      "field": "emergencyName",
+      "page": 11,
+      "x": 157,
+      "y": 268,
+      "width": 378,
+      "height": 16
+    },
+    {
+      "field": "emergencyRelationship",
+      "page": 11,
+      "x": 231,
+      "y": 295,
+      "width": 304,
+      "height": 16
+    },
+    {
+      "field": "emergencyPhone",
+      "page": 11,
+      "x": 226,
+      "y": 322,
+      "width": 309,
+      "height": 16
+    },
+    {
+      "field": "emergencyAlternate",
+      "page": 11,
+      "x": 235,
+      "y": 349,
+      "width": 300,
+      "height": 16
+    },
+    {
+      "field": "emergencyEmail",
+      "page": 11,
+      "x": 178,
+      "y": 376,
+      "width": 357,
+      "height": 16
+    },
+    {
+      "field": "emergencyAddress",
+      "page": 11,
+      "x": 202,
+      "y": 403,
+      "width": 333,
+      "height": 16
+    },
+    {
+      "field": "emergencyPreferred",
+      "page": 11,
+      "x": 350,
+      "y": 430,
+      "width": 185,
+      "height": 16
+    },
+    {
+      "field": "medicalConditions",
+      "page": 11,
+      "x": 324,
+      "y": 481,
+      "width": 211,
+      "height": 16
+    },
+    {
+      "field": "medications",
+      "page": 11,
+      "x": 233,
+      "y": 508,
+      "width": 302,
+      "height": 16
+    },
+    {
+      "field": "hospital",
+      "page": 11,
+      "x": 259,
+      "y": 535,
+      "width": 276,
+      "height": 16
+    },
+    {
+      "field": "physician",
+      "page": 11,
+      "x": 262,
+      "y": 562,
+      "width": 273,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 11,
+      "x": 132,
+      "y": 676,
+      "width": 403,
+      "height": 16,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@signature",
+      "page": 11,
+      "x": 170,
+      "y": 695,
+      "width": 220,
+      "height": 25,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@date",
+      "page": 11,
+      "x": 420,
+      "y": 703,
+      "width": 112,
+      "height": 16,
+      "ack": "emergencyConsent"
+    },
+    {
+      "field": "@fullName",
+      "page": 12,
+      "x": 132,
+      "y": 553,
+      "width": 403,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@signature",
+      "page": 12,
+      "x": 170,
+      "y": 569,
+      "width": 220,
+      "height": 25,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 12,
+      "x": 420,
+      "y": 577,
+      "width": 112,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "uniformItems",
+      "page": 14,
+      "x": 72,
+      "y": 435,
+      "width": 465,
+      "height": 75,
+      "label": "Requested items, quantities and sizes (or None)"
+    },
+    {
+      "field": "uniformComments",
+      "page": 14,
+      "x": 72,
+      "y": 550,
+      "width": 465,
+      "height": 65,
+      "label": "Uniform / accessories notes"
+    },
+    {
+      "field": "@fullName",
+      "page": 14,
+      "x": 161,
+      "y": 346,
+      "width": 375,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@signature",
+      "page": 14,
+      "x": 170,
+      "y": 386,
+      "width": 220,
+      "height": 25,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@date",
+      "page": 14,
+      "x": 420,
+      "y": 394,
+      "width": 112,
+      "height": 16,
+      "ack": "uniformAgreement"
+    },
+    {
+      "field": "@fullName",
+      "page": 16,
+      "x": 156,
+      "y": 643,
+      "width": 380,
+      "height": 16,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@signature",
+      "page": 16,
+      "x": 170,
+      "y": 659,
+      "width": 220,
+      "height": 25,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@date",
+      "page": 16,
+      "x": 420,
+      "y": 667,
+      "width": 112,
+      "height": 16,
+      "ack": "payrollPolicy"
+    },
+    {
+      "field": "@fullName",
+      "page": 17,
+      "x": 158,
+      "y": 219,
+      "width": 249,
+      "height": 16
+    },
+    {
+      "field": "@fullName",
+      "page": 17,
+      "x": 159,
+      "y": 559,
+      "width": 378,
+      "height": 16
+    },
+    {
+      "field": "employeeId",
+      "page": 17,
+      "x": 233,
+      "y": 586,
+      "width": 307,
+      "height": 16
+    },
+    {
+      "field": "@date",
+      "page": 17,
+      "x": 425,
+      "y": 721,
+      "width": 110,
+      "height": 16
+    },
+    {
+      "field": "photoConsent",
+      "page": 17,
+      "x": 72,
+      "y": 751,
+      "width": 465,
+      "height": 17,
+      "label": "Photograph consent (voluntary)"
+    },
+    {
+      "field": "firstName",
+      "page": 18,
+      "x": 113,
+      "y": 103,
+      "width": 160,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 18,
+      "x": 281,
+      "y": 103,
+      "width": 28,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 18,
+      "x": 320,
+      "y": 103,
+      "width": 140,
+      "height": 16
+    },
+    {
+      "field": "ssn",
+      "page": 18,
+      "x": 467,
+      "y": 103,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 18,
+      "x": 114,
+      "y": 127,
+      "width": 344,
+      "height": 10
+    },
+    {
+      "field": "@cityStateZip",
+      "page": 18,
+      "x": 114,
+      "y": 151,
+      "width": 344,
+      "height": 12
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 18,
+      "x": 120.4,
+      "y": 164.5,
+      "width": 8,
+      "height": 8,
+      "option": "Single or Married filing separately"
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 18,
+      "x": 120.4,
+      "y": 176.2,
+      "width": 8,
+      "height": 8,
+      "option": "Married filing jointly or Qualifying surviving spouse"
+    },
+    {
+      "field": "w4FilingStatus",
+      "page": 18,
+      "x": 120.4,
+      "y": 187.6,
+      "width": 8,
+      "height": 8,
+      "option": "Head of household"
+    },
+    {
+      "field": "w4MultipleJobs",
+      "page": 18,
+      "x": 556.9,
+      "y": 386.3,
+      "width": 8,
+      "height": 8,
+      "option": "Yes"
+    },
+    {
+      "field": "w4Children",
+      "page": 18,
+      "x": 444,
+      "y": 447,
+      "width": 90,
+      "height": 16
+    },
+    {
+      "field": "w4OtherDependents",
+      "page": 18,
+      "x": 444,
+      "y": 465,
+      "width": 90,
+      "height": 16
+    },
+    {
+      "field": "w4DependentsTotal",
+      "page": 18,
+      "x": 512,
+      "y": 496,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4OtherIncome",
+      "page": 18,
+      "x": 512,
+      "y": 532,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4Deductions",
+      "page": 18,
+      "x": 512,
+      "y": 571,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4ExtraWithholding",
+      "page": 18,
+      "x": 512,
+      "y": 595,
+      "width": 55,
+      "height": 16
+    },
+    {
+      "field": "w4Exempt",
+      "page": 18,
+      "x": 113,
+      "y": 613,
+      "width": 454,
+      "height": 17,
+      "label": "Federal withholding exemption?"
+    },
+    {
+      "field": "@signature",
+      "page": 18,
+      "x": 115,
+      "y": 655,
+      "width": 280,
+      "height": 17,
+      "ack": "w4Certification"
+    },
+    {
+      "field": "@date",
+      "page": 18,
+      "x": 463,
+      "y": 655,
+      "width": 105,
+      "height": 17,
+      "ack": "w4Certification"
+    },
+    {
+      "field": "ssn",
+      "page": 22,
+      "x": 72,
+      "y": 95,
+      "width": 230,
+      "height": 16
+    },
+    {
+      "field": "firstName",
+      "page": 22,
+      "x": 72,
+      "y": 120,
+      "width": 160,
+      "height": 16
+    },
+    {
+      "field": "middleName",
+      "page": 22,
+      "x": 245,
+      "y": 120,
+      "width": 30,
+      "height": 16
+    },
+    {
+      "field": "lastName",
+      "page": 22,
+      "x": 290,
+      "y": 120,
+      "width": 250,
+      "height": 16
+    },
+    {
+      "field": "address",
+      "page": 22,
+      "x": 72,
+      "y": 145,
+      "width": 466,
+      "height": 16
+    },
+    {
+      "field": "city",
+      "page": 22,
+      "x": 72,
+      "y": 171,
+      "width": 260,
+      "height": 16
+    },
+    {
+      "field": "state",
+      "page": 22,
+      "x": 344,
+      "y": 171,
+      "width": 70,
+      "height": 16
+    },
+    {
+      "field": "zip",
+      "page": 22,
+      "x": 435,
+      "y": 171,
+      "width": 100,
+      "height": 16
+    },
+    {
+      "field": "stateAllowances",
+      "page": 22,
+      "x": 553,
+      "y": 232,
+      "width": 24,
+      "height": 13
+    },
+    {
+      "field": "stateAdditional",
+      "page": 22,
+      "x": 353,
+      "y": 249,
+      "width": 92,
+      "height": 13
+    },
+    {
+      "field": "stateExempt",
+      "page": 22,
+      "x": 471,
+      "y": 266,
+      "width": 92,
+      "height": 13
+    },
+    {
+      "field": "@signature",
+      "page": 22,
+      "x": 65,
+      "y": 362,
+      "width": 180,
+      "height": 17,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@date",
+      "page": 22,
+      "x": 332,
+      "y": 362,
+      "width": 180,
+      "height": 17,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@fullName",
+      "page": 24,
+      "x": 48,
+      "y": 462,
+      "width": 253,
+      "height": 10
+    },
+    {
+      "field": "ssn",
+      "page": 24,
+      "x": 310,
+      "y": 462,
+      "width": 248,
+      "height": 10
+    },
+    {
+      "field": "@fullAddress",
+      "page": 24,
+      "x": 48,
+      "y": 484,
+      "width": 253,
+      "height": 10
+    },
+    {
+      "field": "stateCounty",
+      "page": 24,
+      "x": 310,
+      "y": 484,
+      "width": 248,
+      "height": 10
+    },
+    {
+      "field": "stateAllowances",
+      "page": 24,
+      "x": 514,
+      "y": 509,
+      "width": 60,
+      "height": 9
+    },
+    {
+      "field": "stateAdditional",
+      "page": 24,
+      "x": 514,
+      "y": 520,
+      "width": 60,
+      "height": 9
+    },
+    {
+      "field": "stateExempt",
+      "page": 24,
+      "x": 512,
+      "y": 568,
+      "width": 63,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 24,
+      "x": 48,
+      "y": 700,
+      "width": 300,
+      "height": 8,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "@date",
+      "page": 24,
+      "x": 376,
+      "y": 700,
+      "width": 180,
+      "height": 8,
+      "ack": "stateTaxCertification"
+    },
+    {
+      "field": "w9Name",
+      "page": 26,
+      "x": 69,
+      "y": 124,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9BusinessName",
+      "page": 26,
+      "x": 69,
+      "y": 147,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9ExemptPayee",
+      "page": 26,
+      "x": 535,
+      "y": 199,
+      "width": 27,
+      "height": 10
+    },
+    {
+      "field": "w9Fatca",
+      "page": 26,
+      "x": 496,
+      "y": 234,
+      "width": 66,
+      "height": 10
+    },
+    {
+      "field": "address",
+      "page": 26,
+      "x": 69,
+      "y": 290,
+      "width": 310,
+      "height": 15
+    },
+    {
+      "field": "@cityStateZip",
+      "page": 26,
+      "x": 69,
+      "y": 313,
+      "width": 310,
+      "height": 15
+    },
+    {
+      "field": "w9Accounts",
+      "page": 26,
+      "x": 69,
+      "y": 335,
+      "width": 490,
+      "height": 15
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 79.4,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Individual / sole proprietor"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 183.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "C corporation"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 253.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "S corporation"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 323.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Partnership"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 386.5,
+      "y": 186.2,
+      "width": 8,
+      "height": 8,
+      "option": "Trust / estate"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 79.4,
+      "y": 199.1,
+      "width": 8,
+      "height": 8,
+      "option": "LLC"
+    },
+    {
+      "field": "w9Classification",
+      "page": 26,
+      "x": 79.4,
+      "y": 234.6,
+      "width": 8,
+      "height": 8,
+      "option": "Other"
+    },
+    {
+      "field": "w9LLC",
+      "page": 26,
+      "x": 418,
+      "y": 200,
+      "width": 25,
+      "height": 14
+    },
+    {
+      "field": "w9Other",
+      "page": 26,
+      "x": 230,
+      "y": 236,
+      "width": 200,
+      "height": 14
+    },
+    {
+      "field": "w9ForeignOwners",
+      "page": 26,
+      "x": 436.9,
+      "y": 266.7,
+      "width": 8,
+      "height": 8,
+      "option": "Yes"
+    },
+    {
+      "field": "w9TinType",
+      "page": 31,
+      "x": 72,
+      "y": 737,
+      "width": 200,
+      "height": 14,
+      "label": "Taxpayer ID type (last four digits entered on W-9)"
+    },
+    {
+      "field": "w9Tin",
+      "page": 26,
+      "x": 420,
+      "y": 374,
+      "width": 144,
+      "height": 18,
+      "when": {
+        "field": "w9TinType",
+        "value": "SSN / ITIN"
+      }
+    },
+    {
+      "field": "w9BackupWithholding",
+      "page": 31,
+      "x": 72,
+      "y": 772,
+      "width": 460,
+      "height": 14,
+      "label": "Currently subject to backup withholding?"
+    },
+    {
+      "field": "@signature",
+      "page": 26,
+      "x": 124,
+      "y": 573,
+      "width": 250,
+      "height": 19,
+      "ack": "w9Certification"
+    },
+    {
+      "field": "@date",
+      "page": 26,
+      "x": 412,
+      "y": 573,
+      "width": 148,
+      "height": 19,
+      "ack": "w9Certification"
+    },
+    {
+      "field": "@fullName",
+      "page": 33,
+      "x": 74,
+      "y": 487,
+      "width": 460,
+      "height": 18,
+      "ack": "postOrders"
+    },
+    {
+      "field": "@signature",
+      "page": 33,
+      "x": 74,
+      "y": 526,
+      "width": 300,
+      "height": 22,
+      "ack": "postOrders"
+    },
+    {
+      "field": "@date",
+      "page": 33,
+      "x": 432,
+      "y": 532,
+      "width": 102,
+      "height": 18,
+      "ack": "postOrders"
+    },
+    {
+      "field": "jobTitle",
+      "page": 17,
+      "x": 151,
+      "y": 612,
+      "width": 389,
+      "height": 16
+    },
+    {
+      "field": "phone",
+      "page": 17,
+      "x": 219,
+      "y": 639,
+      "width": 317,
+      "height": 16
+    },
+    {
+      "field": "@signature",
+      "page": 17,
+      "x": 155,
+      "y": 713,
+      "width": 240,
+      "height": 25,
+      "ack": "photoConsent"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 22,
+      "x": 194,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Single"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 22,
+      "x": 240,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing jointly"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 22,
+      "x": 405,
+      "y": 192,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing separately"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 22,
+      "x": 194,
+      "y": 207,
+      "width": 10,
+      "height": 10,
+      "option": "Head of household"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 24,
+      "x": 56,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Single"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 24,
+      "x": 126,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing jointly"
+    },
+    {
+      "field": "stateFilingStatus",
+      "page": 24,
+      "x": 416,
+      "y": 496,
+      "width": 10,
+      "height": 10,
+      "option": "Married filing separately"
+    },
+    {
+      "field": "referral",
+      "page": 1,
+      "x": 382,
+      "y": 425,
+      "width": 12,
+      "height": 12,
+      "option": "Other"
+    },
+    {
+      "field": "referral",
+      "page": 7,
+      "x": 382,
+      "y": 375,
+      "width": 12,
+      "height": 12,
+      "option": "Other"
+    },
+    {
+      "field": "w9Tin",
+      "page": 26,
+      "x": 420,
+      "y": 421,
+      "width": 144,
+      "height": 18,
+      "when": {
+        "field": "w9TinType",
+        "value": "EIN"
+      }
+    }
+  ]
+}

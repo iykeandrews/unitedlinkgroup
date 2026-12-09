@@ -10,6 +10,7 @@ import { complaintOrigin as publicWebOrigin } from '../conduct/complaint-origin'
 import { InviteOnboardingDto, OnboardingAnswersDto, OnboardingLoginDto } from './onboarding.dto';
 import { onboardingSections, packetLabel, validateAnswers, visibleField } from './onboarding-schema';
 import { seal, sessionSecret, tokenHash, unseal } from './onboarding-crypto';
+import { originalLayout, originalSections, lastFourValues, originalValues } from './original-layout';
 import { completedOnboardingPdf } from './onboarding-pdf';
 
 @Injectable()
@@ -42,6 +43,8 @@ export class OnboardingService {
   const existingLogin=await this.db.user.findUnique({where:{email:loginEmail}});
   if(existingLogin&&existingLogin.id!==existing?.userId)throw new ConflictException('This login email is already assigned. Choose the linked employee or another email.');
   if(!existing&&await this.db.employee.findFirst({where:{businessId:b.id,email}}))throw new ConflictException('This employee already exists. Select their employee profile.');
+  const adminDefaults={firstName:dto.firstName.trim(),middleName:dto.middleName||existing?.middleName||'',lastName:dto.lastName.trim(),phone:dto.phone||existing?.phone||'',address:dto.address||existing?.address||'',city:dto.city||existing?.city||'',state:dto.state||existing?.state||'',zip:dto.zip||existing?.zip||'',position:packetLabel(dto.formType),desiredSalary:dto.desiredSalary?.trim()||String(existing?.hourlyRate||existing?.salary||'')};
+  if(!adminDefaults.desiredSalary)throw new BadRequestException('Enter the offered salary or rate when creating this invitation');
   const temporaryPassword=randomBytes(18).toString('base64url')+'Aa1!';
   const invitationPasswordHash=await bcrypt.hash(temporaryPassword,12);
   const passwordHash=!existing?.userId?await bcrypt.hash(randomBytes(32).toString('base64url'),12):undefined;
@@ -52,7 +55,7 @@ export class OnboardingService {
    const login=existing?.userId?existing.user!:await tx.user.create({data:{email:loginEmail,password:passwordHash!,firstName:dto.firstName.trim(),lastName:dto.lastName.trim(),role:'EMPLOYEE'}});
    const employee=existing?await tx.employee.update({where:{id:existing.id},data:{userId:login.id,officialEmail:loginEmail}}):await tx.employee.create({data:{businessId:b.id,userId:login.id,firstName:dto.firstName.trim(),lastName:dto.lastName.trim(),email,officialEmail:loginEmail,role:'EMPLOYEE',status:'ACTIVE',type:'ONBOARDING',workerType:dto.workerType,payType:'HOURLY',officerCategory:dto.formType==='SO'?'SO':dto.formType==='SPO_ARMED'?'ARMED_SPO':'UNARMED_SPO'}});
    await tx.employeeOnboarding.updateMany({where:{employeeId:employee.id,status:{in:['INVITED','IN_PROGRESS']}},data:{status:'REVOKED',tokenHash:null,activeKey:null}});
-   const record=await tx.employeeOnboarding.create({data:{businessId:b.id,employeeId:employee.id,activeKey:`${b.id}:${employee.id}`,formType:dto.formType,workerType:dto.workerType,taxForm:dto.taxForm,tokenHash:hash,encryptedAnswers:seal({invitationPasswordHash}),expiresAt,createdByUserId:user.userId},include:{employee:{include:{user:{select:{email:true}}}}}});
+   const record=await tx.employeeOnboarding.create({data:{businessId:b.id,employeeId:employee.id,activeKey:`${b.id}:${employee.id}`,formType:dto.formType,workerType:dto.workerType,taxForm:dto.taxForm,schemaVersion:'2026-12-09-original',tokenHash:hash,encryptedAnswers:seal({invitationPasswordHash,adminDefaults}),expiresAt,createdByUserId:user.userId},include:{employee:{include:{user:{select:{email:true}}}}}});
    await tx.auditLog.create({data:{businessId:b.id,userId:user.userId,action:'ONBOARDING_INVITED',resource:'EmployeeOnboarding',resourceId:record.id}});
    return record;
   },{isolationLevel:'Serializable'});}catch(error:any){if(['P2002','P2034'].includes(error.code))throw new ConflictException('An employee, login or invitation was created at the same time. Refresh and try again.');throw error;}
@@ -95,10 +98,15 @@ export class OnboardingService {
    return row;
   }catch{throw new UnauthorizedException('This form session has expired or the form is already submitted. Reopen your invitation to sign in again.');}
  }
- async form(authorization?:string){const row=await this.session(authorization);const saved=unseal(row.encryptedAnswers);return {id:row.id,packet:packetLabel(row.formType),formType:row.formType,workerType:row.workerType,taxForm:row.taxForm,expiresAt:row.expiresAt,schemaVersion:row.schemaVersion,sections:onboardingSections(row),values:saved.values||{firstName:row.employee.firstName,lastName:row.employee.lastName,email:row.employee.email,position:packetLabel(row.formType)},signatureName:saved.signatureName||'',signatureData:saved.signatureData||''};}
- async original(authorization?:string){const row=await this.session(authorization);return readFileSync(join(__dirname,'assets',row.formType==='SO'?'so-employment.pdf':'spo-employment.pdf'));}
+ async form(authorization?:string){const row=await this.session(authorization);const saved=unseal(row.encryptedAnswers);return {id:row.id,packet:packetLabel(row.formType),formType:row.formType,workerType:row.workerType,taxForm:row.taxForm,expiresAt:row.expiresAt,schemaVersion:row.schemaVersion,sections:originalSections(row),originalLayout:originalLayout(row),pageCount:row.formType==='SO'?33:37,values:originalValues(row,lastFourValues({firstName:row.employee.firstName,lastName:row.employee.lastName,email:row.employee.email,...saved.adminDefaults,...saved.values,...(saved.adminDefaults?.desiredSalary?{desiredSalary:saved.adminDefaults.desiredSalary}:{}),position:saved.values?.position&&saved.values.position!==saved.adminDefaults?.position?saved.values.position:packetLabel(row.formType)})),signatureName:saved.signatureName||'',signatureData:saved.signatureData||''};}
+ async pageImage(pageNumber:number,authorization?:string){const row=await this.session(authorization);if(!Number.isInteger(pageNumber)||pageNumber<1||pageNumber>(row.formType==='SO'?33:37))throw new BadRequestException('Invalid page');return readFileSync(join(__dirname,'assets','pages',`${row.formType==='SO'?'so':'spo'}-${pageNumber}.webp`));}
+ async draftPdf(authorization?:string){const row=await this.session(authorization);const saved=unseal(row.encryptedAnswers);return completedOnboardingPdf({...this.summary(row),sections:originalSections(row),values:saved.values||{},signatureData:saved.signatureData,signatureName:saved.signatureName});}
+ async original(authorization?:string){const row=await this.session(authorization);return readFileSync(join(__dirname,'assets',row.formType==='SO'?'so-employment-clean.pdf':'spo-employment-clean.pdf'));}
  async save(authorization:string|undefined,dto:OnboardingAnswersDto,submit=false){
-  const row=await this.session(authorization),sections=onboardingSections(row);
+  const row=await this.session(authorization),sections=originalSections(row);
+  const stored=unseal(row.encryptedAnswers);
+  if(stored.adminDefaults?.desiredSalary&&dto.values.desiredSalary!==undefined&&dto.values.desiredSalary!==stored.adminDefaults.desiredSalary)throw new BadRequestException('The offered salary is set by your administrator and cannot be changed');
+  dto={...dto,values:{...dto.values,...(stored.adminDefaults?.desiredSalary?{desiredSalary:stored.adminDefaults.desiredSalary}:{})}};
   const errors=validateAnswers(sections,dto.values,submit);
   if(submit){
    const expected=`${dto.values.firstName||''} ${dto.values.lastName||''}`.trim().replace(/\s+/g,' ').toLowerCase();
@@ -108,7 +116,7 @@ export class OnboardingService {
   if(Object.keys(errors).length)throw new BadRequestException({message:'Please complete the highlighted fields',errors});
   if(submit){try{const {PDFDocument}=await import('pdf-lib');const pdf=await PDFDocument.create();const image=await pdf.embedPng(Buffer.from(dto.signatureData!.split(',')[1],'base64'));if(image.width<100||image.height<30)throw new Error();}catch{throw new BadRequestException({message:'Please draw a valid signature',errors:{signatureData:'Draw a valid signature'}});}}
   const fields=sections.flatMap(s=>s.fields);const clean=Object.fromEntries(fields.filter(f=>visibleField(f,dto.values,fields)&&dto.values[f.id]!==undefined).map(f=>[f.id,dto.values[f.id]]));
-  const encryptedAnswers=seal({...(!submit?{invitationPasswordHash:unseal(row.encryptedAnswers).invitationPasswordHash}:{}),values:clean,signatureName:dto.signatureName||'',signatureData:dto.signatureData||'',schemaVersion:row.schemaVersion});
+  const encryptedAnswers=seal({legacyAnswers:{...stored.legacyAnswers,...Object.fromEntries(Object.entries(stored.values||{}).filter(([id])=>!fields.some(f=>f.id===id)))},adminDefaults:stored.adminDefaults,...(!submit?{invitationPasswordHash:unseal(row.encryptedAnswers).invitationPasswordHash}:{}),values:clean,signatureName:dto.signatureName||'',signatureData:dto.signatureData||'',schemaVersion:row.schemaVersion});
   const completedFields=fields.filter(f=>visibleField(f,clean,fields)&&clean[f.id]!==undefined&&clean[f.id]!==''&&clean[f.id]!==false&&(!Array.isArray(clean[f.id])||(clean[f.id] as unknown[]).length)).length;
   await this.db.$transaction(async tx=>{
    const changed=await tx.employeeOnboarding.updateMany({where:{id:row.id,tokenHash:row.tokenHash,status:{in:['INVITED','IN_PROGRESS']},expiresAt:{gt:new Date()}},data:{encryptedAnswers,completedFields,status:submit?'SUBMITTED':'IN_PROGRESS',...(submit?{submittedAt:new Date(),signatureName:dto.signatureName!.trim(),tokenHash:null,activeKey:null}:{})}});
@@ -117,14 +125,14 @@ export class OnboardingService {
     const personalEmail=String(clean.email).trim().toLowerCase();
     const duplicate=await tx.employee.findFirst({where:{businessId:row.businessId,email:personalEmail,id:{not:row.employeeId}}});
     if(duplicate)throw new BadRequestException({message:'This personal email is already assigned to another employee',errors:{email:'Use your personal email address'}});
-    await tx.employee.update({where:{id:row.employeeId},data:{firstName:String(clean.firstName).trim(),lastName:String(clean.lastName).trim(),middleName:String(clean.middleName||'').trim()||null,email:personalEmail,dateOfBirth:new Date(String(clean.dateOfBirth)),phone:String(clean.phone),address:String(clean.address),city:String(clean.city),state:String(clean.state),zip:String(clean.zip),emergencyContactName:String(clean.emergencyName),emergencyContactPhone:String(clean.emergencyPhone)}});
+    await tx.employee.update({where:{id:row.employeeId},data:{firstName:String(clean.firstName).trim(),lastName:String(clean.lastName).trim(),middleName:String(clean.middleName||'').trim()||null,email:personalEmail,...(clean.dateOfBirth?{dateOfBirth:new Date(String(clean.dateOfBirth))}:{}),phone:String(clean.phone),address:String(clean.address),city:String(clean.city),state:String(clean.state),zip:String(clean.zip),emergencyContactName:String(clean.emergencyName),emergencyContactPhone:String(clean.emergencyPhone)}});
     await tx.auditLog.create({data:{businessId:row.businessId,userId:row.employee.userId,action:'ONBOARDING_SUBMITTED',resource:'EmployeeOnboarding',resourceId:row.id,details:JSON.stringify({schemaVersion:row.schemaVersion,formType:row.formType})}});
     await tx.notification.create({data:{userId:row.business.ownerId,type:'ONBOARDING',title:'Employment packet submitted',message:`${row.employee.firstName} ${row.employee.lastName} has completed their ${packetLabel(row.formType)} packet.`,metadata:JSON.stringify({businessId:row.businessId,employeeId:row.employeeId,actionUrl:'/dashboard/people/onboarding'})}});
    }
   });
   return {ok:true,status:submit?'SUBMITTED':'IN_PROGRESS',savedAt:new Date().toISOString(),completedFields};
  }
- async adminRecord(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});if(!row)throw new NotFoundException('Employment record not found');const {invitationPasswordHash,...answers}=unseal(row.encryptedAnswers);return {...this.summary(row),sections:onboardingSections(row),...answers};}
+ async adminRecord(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});if(!row)throw new NotFoundException('Employment record not found');const {invitationPasswordHash,...answers}=unseal(row.encryptedAnswers);return {...this.summary(row),sections:row.schemaVersion==='2026-12-09-original'?originalSections(row):onboardingSections(row),...answers};}
  async pdf(user:any,id:string,businessId?:string){const record=await this.adminRecord(user,id,businessId);if(record.status!=='SUBMITTED')throw new BadRequestException('The employment packet has not been submitted');return completedOnboardingPdf(record);}
  async emailPdf(user:any,id:string,recipient:string,businessId?:string){
   const record=await this.adminRecord(user,id,businessId);

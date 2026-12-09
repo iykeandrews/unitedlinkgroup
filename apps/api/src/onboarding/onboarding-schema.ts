@@ -56,6 +56,7 @@ export function validateAnswers(sections:Section[],values:Record<string,unknown>
    if(f.required&&!v.trim())errors[f.id]='This field is required';
    if(f.options&&!f.options.includes(v))errors[f.id]='Choose a listed option';
    if(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))errors[f.id]='Enter a valid email';
+   if(f.type==='ssnLast4'&&!/^\d{4}$/.test(v))errors[f.id]='Enter only the last four digits';
    if(f.type==='ssn'&&!/^\d{9}$/.test(v.replace(/[- ]/g,'')))errors[f.id]='Enter nine digits';
    if(f.type==='date'&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))errors[f.id]='Enter a valid date';
    if(f.type==='number'&&(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)<(f.min??0)||Number(v)>(f.max??1e9)))errors[f.id]='Enter a valid amount or number';

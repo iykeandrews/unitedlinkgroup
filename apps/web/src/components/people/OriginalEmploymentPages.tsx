@@ -1,0 +1,26 @@
+'use client';
+import axios from 'axios';
+import {useEffect,useRef,useState} from 'react';
+type Placement={field:string;page:number;x:number;y:number;width:number;height:number;option?:string;label?:string;ack?:string;when?:{field:string;value:string}};
+export function OriginalEmploymentPages({pages,layout,fields,values,onChange,session,errors,signatureData,readOnly=false}:{pages:number[];layout:Placement[];fields:any[];values:any;onChange:(id:string,value:any)=>void;session:string;errors:any;signatureData:string;readOnly?:boolean}){
+ return <div className="space-y-7">{pages.map(page=><OriginalPage key={page} {...{page,layout,fields,values,onChange,session,errors,signatureData,readOnly}}/>)}</div>;
+}
+function OriginalPage({page,layout,fields,values,onChange,session,errors,signatureData,readOnly}:any){
+ const [src,setSrc]=useState(''),[error,setError]=useState(''),[scale,setScale]=useState(1);const element=useRef<HTMLDivElement>(null);
+ useEffect(()=>{let url='',cancelled=false;axios.get(`/api/onboarding/pages/${page}`,{headers:{Authorization:`Bearer ${session}`},responseType:'blob'}).then(r=>{url=URL.createObjectURL(r.data);if(!cancelled)setSrc(url);}).catch(()=>setError('This original page could not load. Please reopen the invitation.'));return()=>{cancelled=true;if(url)URL.revokeObjectURL(url);};},[page,session]);
+ useEffect(()=>{if(!element.current)return;const observer=new ResizeObserver(entries=>setScale(entries[0].contentRect.width/612));observer.observe(element.current);return()=>observer.disconnect();},[]);
+ const computed=(id:string)=>id==='@fullName'?[values.firstName,values.middleName,values.lastName].filter(Boolean).join(' '):id==='@fullAddress'?[values.address,values.city,values.state,values.zip].filter(Boolean).join(', '):id==='@cityStateZip'?[values.city,values.state,values.zip].filter(Boolean).join(', '):'';
+ return <section aria-label={`Original form page ${page}`}><p className="mb-2 text-xs font-semibold text-slate-500">ORIGINAL DOCUMENT · PAGE {page}</p>{error?<p role="alert">{error}</p>:<div className="overflow-x-auto rounded-lg border bg-slate-100 p-2"><div ref={element} className="relative mx-auto w-full min-w-[680px] max-w-[980px] bg-white shadow" style={{aspectRatio:'612 / 792'}}>{src?<img src={src} alt={`Original employment form, page ${page}`} className="absolute inset-0 h-full w-full"/>:<p className="p-10">Loading original page…</p>}{src&&layout.filter((p:Placement)=>p.page===page).map((p:Placement,i:number)=>{
+  const f=fields.find((f:any)=>f.id===p.field);if(!f&&!p.field.startsWith('@'))return null;
+  if(p.ack&&!values[p.ack]||p.ack==='photoConsent'&&values.photoConsent!=='I consent')return null;
+  if(f?.when&&values[f.when.field]!==f.when.value||p.when&&values[p.when.field]!==p.when.value)return null;
+  const position:any={position:'absolute',left:`${p.x/612*100}%`,top:`${p.y/792*100}%`,width:`${p.width/612*100}%`,height:`${p.height/792*100}%`,fontSize:Math.max(8,Math.min(10,p.height/1.3)*scale),lineHeight:1.1,paddingTop:0,paddingBottom:0,boxSizing:'border-box',resize:'none'};
+  const label=f?.label||p.field;const value=values[p.field]??'';
+  if(p.field==='@signature')return signatureData?<img key={i} style={position} src={signatureData} alt="Electronic signature"/>:null;
+  if(p.field.startsWith('@'))return <span key={i} style={position} className="pointer-events-none overflow-hidden text-blue-950">{computed(p.field)}</span>;
+  if(p.option){const selected=Array.isArray(value)?value.includes(p.option):value===p.option;return <span key={i}><input aria-label={`${label}: ${p.option}`} title={`${label}: ${p.option}`} type="checkbox" style={{...position,appearance:'none',WebkitAppearance:'none',border:'1px solid #64748b',borderRadius:2,backgroundColor:selected?'#4338ca':'#fff',margin:0}} checked={selected} disabled={readOnly} onChange={()=>onChange(p.field,f.type==='multiselect'?(selected?value.filter((v:string)=>v!==p.option):[...(value||[]),p.option]):selected?'':p.option)} className="cursor-pointer focus:ring-2 focus:ring-indigo-400"/>{selected&&<svg aria-hidden="true" viewBox="0 0 12 12" style={{...position,pointerEvents:'none'}}><path d="M2 6l2.5 2.5L10 3" fill="none" stroke="white" strokeWidth="1.8"/></svg>}</span>;}
+  const className=`m-0 rounded-none border px-0.5 text-blue-950 outline-indigo-600 focus:bg-indigo-50 ${errors[p.field]?'border-red-600 bg-red-50':'border-indigo-300/60 bg-white'} disabled:border-transparent disabled:bg-transparent`;
+  const common={key:i,style:position,className,title:label,'aria-label':label,'aria-invalid':!!errors[p.field],disabled:readOnly||f.readOnly,value,onChange:(e:any)=>onChange(p.field,e.target.value)};
+  return <span key={i}>{p.label&&<span style={{...position,top:`${(p.y-10)/792*100}%`,height:'auto',fontSize:8*scale}} className="text-blue-900">{p.label}</span>}{f.options?<select {...common}><option value="">Choose</option>{f.options.map((v:string)=><option key={v}>{v}</option>)}</select>:p.height>22?<textarea {...common} rows={2}/>:<input {...common} type={f.type==='date'?'date':f.type==='ssn'||f.type==='ssnLast4'?'text':f.type==='number'?'number':'text'} autoComplete="off" inputMode={f.type==='ssnLast4'?'numeric':undefined} maxLength={f.type==='ssnLast4'?4:undefined} placeholder={f.type==='ssnLast4'?'Last 4':undefined}/>}</span>;
+ })}</div></div>}</section>;
+}

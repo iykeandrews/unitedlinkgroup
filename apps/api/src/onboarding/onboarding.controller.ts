@@ -30,6 +30,8 @@ export class OnboardingController {
  @Post('login') @Throttle({default:{limit:5,ttl:60000}})
  login(@Body() dto:OnboardingLoginDto){return this.service.login(dto);}
  @Get('form') form(@Headers('authorization') auth?:string){return this.service.form(auth);}
+ @Get('pages/:page') async page(@Param('page') page:string,@Headers('authorization') auth:string|undefined,@Res() res:Response){res.type('image/webp').send(await this.service.pageImage(Number(page),auth));}
+ @Get('preview-pdf') async previewPdf(@Headers('authorization') auth:string|undefined,@Res() res:Response){res.type('application/pdf').send(await this.service.draftPdf(auth));}
  @Get('original') async original(@Headers('authorization') auth:string|undefined,@Res() res:Response){const data=await this.service.original(auth);res.type('application/pdf').setHeader('Content-Disposition','inline; filename="employment-packet.pdf"');res.send(data);}
  @Post('draft') draft(@Headers('authorization') auth:string|undefined,@Body() dto:OnboardingAnswersDto){return this.service.save(auth,dto,false);}
  @Post('submit') submit(@Headers('authorization') auth:string|undefined,@Body() dto:OnboardingAnswersDto){return this.service.save(auth,dto,true);}

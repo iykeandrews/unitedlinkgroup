@@ -1,18 +1,29 @@
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { readFileSync } from 'fs';
-import { join } from 'path';
+import {PDFDocument,StandardFonts,rgb} from 'pdf-lib';
+import {readFileSync} from 'fs';
+import {join} from 'path';
+import {visibleField} from './onboarding-schema';
+import {originalLayout,originalValue} from './original-layout';
 export async function completedOnboardingPdf(record:any){
- const pdf=await PDFDocument.create();const regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
- let page:any,y=0;
- const printable=(s:string)=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e\n]/g,'?');
- const newPage=()=>{page=pdf.addPage([612,792]);y=735;page.drawText('UNITED LINK SECURITY AGENCY',{x:45,y,size:12,font:bold,color:rgb(.06,.11,.21)});y-=24;};
- const text=(value:string,size=10,strong=false)=>{const font=strong?bold:regular;for(const paragraph of printable(value).split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const next=line?`${line} ${word}`:word;if(font.widthOfTextAtSize(next,size)>520&&line){if(y<55)newPage();page.drawText(line,{x:45,y,size,font});y-=size+5;line=word;}else line=next;}if(y<55)newPage();page.drawText(line,{x:45,y,size,font});y-=size+5;}};
- newPage();text('COMPLETED EMPLOYMENT RECORD',20,true);text(record.packet,13,true);text(`Employee: ${record.firstName} ${record.lastName}`);text(`Record: ${record.id}`);text(`Submitted: ${new Date(record.submittedAt).toISOString()}`);text(`Packet version: ${record.schemaVersion||'2026-12-02'}`);text('This signed digital record contains the employee responses and section acknowledgements. The original source packet follows as a reference; employer-only sections remain for administrative completion.');y-=12;
- for(const section of record.sections){if(y<110)newPage();text(section.title,13,true);for(const f of section.fields){const answer=record.values?.[f.id];if(answer===undefined||answer==='')continue;text(`${f.label}: ${Array.isArray(answer)?answer.join(', '):answer===true?'Acknowledged':String(answer)}`);}y-=12;}
- if(y<180)newPage();text('ELECTRONIC SIGNATURE',13,true);text(`Signed by: ${record.signatureName}`);text(`Signed at: ${new Date(record.submittedAt).toISOString()}`);
- if(record.signatureData){const image=await pdf.embedPng(Buffer.from(record.signatureData.split(',')[1],'base64'));page.drawImage(image,{x:45,y:y-75,width:230,height:70});y-=90;}
- const source=await PDFDocument.load(readFileSync(join(__dirname,'assets',record.formType==='SO'?'so-employment.pdf':'spo-employment.pdf')));
- for(const original of await pdf.copyPages(source,source.getPageIndices()))pdf.addPage(original);
- pdf.setTitle(`Employment record - ${record.firstName} ${record.lastName}`);pdf.setAuthor('United Link Security Agency');
- return Buffer.from(await pdf.save());
+ const pdf=await PDFDocument.load(readFileSync(join(__dirname,'assets',record.formType==='SO'?'so-employment-clean.pdf':'spo-employment-clean.pdf')));
+ const font=await pdf.embedFont(StandardFonts.Helvetica),allowed=new Set((record.sections||[]).flatMap((s:any)=>s.fields.map((f:any)=>f.id)));
+ const clean=(s:string)=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e\n]/g,'?');
+ let image:any;if(record.signatureData)image=await pdf.embedPng(Buffer.from(record.signatureData.split(',')[1],'base64'));
+ for(const p of originalLayout(record)){
+  if(!p.field.startsWith('@')&&!allowed.has(p.field)||p.ack&&!record.values?.[p.ack])continue;
+  const field=(record.sections||[]).flatMap((s:any)=>s.fields).find((f:any)=>f.id===p.field);
+  if(field&&!visibleField(field,record.values||{},(record.sections||[]).flatMap((s:any)=>s.fields)))continue;
+  if(p.ack==='photoConsent'&&record.values?.photoConsent!=='I consent')continue;
+  if(p.when&&record.values?.[p.when.field]!==p.when.value)continue;
+  const page=pdf.getPage(p.page-1),height=page.getHeight();
+  if(p.field==='@signature'){if(image)page.drawImage(image,{x:p.x,y:height-p.y-p.height,width:p.width,height:p.height});continue;}
+  if(p.label)page.drawText(clean(p.label),{x:p.x,y:height-p.y+3,size:7,font,color:rgb(.15,.2,.35)});
+  const value=record.values?.[p.field];
+  if(p.option){page.drawRectangle({x:p.x,y:height-p.y-p.height,width:p.width,height:p.height,borderWidth:.6,borderColor:rgb(.35,.4,.65),color:rgb(1,1,1)});if(value!==p.option&&!(Array.isArray(value)&&value.includes(p.option)))continue;page.drawText('X',{x:p.x+1,y:height-p.y-p.height+1,size:Math.min(10,p.height-2),font,color:rgb(.05,.16,.28)});continue;}
+  let text=clean(originalValue(p.field,record));if(!text)continue;if(p.field==='stateExempt')text=value==='Yes'?'EXEMPT':'';if(!text)continue;
+  const wrap=(size:number)=>{const lines:string[]=[];let line='';for(const word of text.split(/\s+/)){const next=line?line+' '+word:word;if(font.widthOfTextAtSize(next,size)>p.width-3&&line){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;};
+  let size=10,lines=wrap(size);while(size>5&&(lines.length*(size+1)>p.height||lines.some(l=>font.widthOfTextAtSize(l,size)>p.width))){size-=.5;lines=wrap(size);}
+  if(lines.length*(size+1)>p.height)throw new Error('Answer is too long for its original form field: '+p.field);
+  lines.forEach((line,i)=>page.drawText(line,{x:p.x+1,y:height-p.y-size-i*(size+1),size,font,color:rgb(.05,.16,.28)}));
+ }
+ pdf.setTitle(`Employment record - ${record.firstName} ${record.lastName}`);pdf.setAuthor('United Link Security Agency');return Buffer.from(await pdf.save());
 }
