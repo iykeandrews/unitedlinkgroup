@@ -65,6 +65,7 @@ async function main() {
         mail.push(value);
       },
     } as any,
+    {isS3Enabled:()=>true,getStoredFileStream:async()=>({body:require('node:stream').Readable.from([Buffer.from('sample photo')])})} as any,
   );
   const admin = { role: "SUPER_ADMIN", userId: "admin" };
   for (const type of [
@@ -97,7 +98,7 @@ async function main() {
       before,
       "retrying a request must reuse the saved report",
     );
-    report.evidence = [{ originalName: "uploaded-before-email.jpg" }];
+    report.evidence = [{ originalName: "uploaded-before-email.jpg", filename: "incident-test.jpg", kind: "IMAGE" }];
     assert.equal(
       (await service.completeSubmission(created.id, admin)).status,
       "SENT",

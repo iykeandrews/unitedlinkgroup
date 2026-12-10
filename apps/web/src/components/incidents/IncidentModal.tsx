@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, ModalActionButton } from '../Modal';
 import api from '../../lib/api';
 import { AlertTriangle, Calendar, Clock, MapPin, Shield, Upload, Users } from 'lucide-react';
@@ -76,6 +76,9 @@ export default function IncidentModal({ isOpen, onClose, onSuccess, initialData 
   const [gps, setGps] = useState<{ geoLat?: number; geoLng?: number }>({});
   const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
+  const submissionId=useRef('');
+  const uploadedFiles=useRef(new Set<File>());
+  useEffect(()=>{if(isOpen){submissionId.current=crypto.randomUUID();uploadedFiles.current.clear();}},[isOpen]);
 
   const [form, setForm] = useState(() => {
     const now = new Date();
@@ -294,29 +297,34 @@ export default function IncidentModal({ isOpen, onClose, onSuccess, initialData 
         const res = await api.patch(`/incident-reports/${initialData.id}`, payload);
         incidentId = res.data?.id || initialData.id;
       } else {
-        const res = await api.post('/incident-reports', payload);
+        const res = await api.post('/incident-reports', {...payload,submissionId:submissionId.current,deferEmail:true});
         incidentId = res.data?.id;
         clientDelivery = res.data?.clientDelivery?.status;
       }
 
       if (incidentId && files.length) {
+        const failed:string[]=[];
         for (const f of files) {
+          if(uploadedFiles.current.has(f))continue;
           const fd = new FormData();
           fd.append('file', f);
           try {
             await api.post(`/incident-reports/${incidentId}/evidence`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+            uploadedFiles.current.add(f);
           } catch {
-            toast.error(`Failed to upload: ${f.name}`);
+            failed.push(f.name);
           }
         }
+        if(failed.length)throw new Error(`Report saved, but these files could not upload: ${failed.join(', ')}. Please submit again to retry before emailing.`);
       }
+      if(!initialData?.id){const delivery=await api.post(`/incident-reports/${incidentId}/complete-submission`);clientDelivery=delivery.data?.status;}
 
       toast.success(initialData ? 'Incident report updated' : 'Incident report submitted');
       if (clientDelivery === 'FAILED') toast.warning('Report saved, but client email delivery failed. Ask an administrator to check the delivery timeline.');
       onSuccess();
       onClose();
     } catch (err: any) {
-      const message = err?.response?.data?.message || 'Failed to save incident report';
+      const message = err?.response?.data?.message || err?.message || 'Failed to save incident report';
       toast.error(message);
     } finally {
       setLoading(false);

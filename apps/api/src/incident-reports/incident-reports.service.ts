@@ -9,13 +9,16 @@ import {Workbook} from 'exceljs';
 import { reportEmailHtml } from './report-email';
 import {SmtpMailerService} from '../common/email/smtp-mailer.service';
 import { reportCategoryLabel } from './report-category';
+import {UploadsService} from '../uploads/uploads.service';
+import {reportPhotos} from './report-photos';
 
 @Injectable()
 export class IncidentReportsService {
   constructor(
     private prisma: PrismaService,
     private notifications: NotificationsService,
-    private mailer: SmtpMailerService
+    private mailer: SmtpMailerService,
+    private uploads: UploadsService = new UploadsService()
   ) {}
 
   private getUserId(user: any): string {
@@ -312,13 +315,15 @@ export class IncidentReportsService {
     const cc=[...new Set<string>(['reports@unitedlinksecurity.com','unitedlink2019@gmail.com',...recipients.slice(1),...JSON.parse(report.location?.incidentReportCcEmails||'[]')].map((email:string)=>email.trim().toLowerCase()))].filter(email=>email!==recipients[0].trim().toLowerCase());
     const business=await this.prisma.business.findUnique({where:{id:report.businessId}});
     let status='EMAIL_SENT';
+    let photoCount=0;
     try {
+      const photos=await reportPhotos(report,this.uploads);photoCount=photos.length;
       const text=[business?.name,reportCategoryLabel(report.type)+' '+(report.reportNumber||report.id),report.title,'Location: '+report.location?.name,'Occurred: '+reportDate(report.incidentAt||report.date),'Severity: '+report.severity,report.description,'Response: '+(report.responseAction||''),'The full report is attached as a PDF.'].filter(Boolean).join('\n\n');
-      await this.mailer.send({smtpProfile:'REPORT',replyTo:'reports@unitedlinksecurity.com',to:recipients[0],cc,subject:`${reportCategoryLabel(report.type)} ${report.reportNumber||report.id} · ${report.location?.name||business?.name}`,text,html:reportEmailHtml(report,business),attachments:[{filename:`report-${report.reportNumber||report.id}.pdf`,content:reportPdf([report],business),contentType:'application/pdf'}]});
+      await this.mailer.send({smtpProfile:'REPORT',replyTo:'reports@unitedlinksecurity.com',to:recipients[0],cc,subject:`${reportCategoryLabel(report.type)} ${report.reportNumber||report.id} · ${report.location?.name||business?.name}`,text:text+(photoCount?`\n\n${photoCount} report photo(s) are also attached.`:''),html:reportEmailHtml(report,business,photoCount),attachments:[{filename:`report-${report.reportNumber||report.id}.pdf`,content:reportPdf([report],business),contentType:'application/pdf'},...photos]});
     } catch {
       status='EMAIL_FAILED';
     }
-    await this.prisma.incidentTimelineEvent.create({data:{incidentId:id,actorUserId:this.getUserId(user),eventType:status,payload:JSON.stringify({recipients:[recipients[0],...cc],message:status==='EMAIL_SENT'?'Accepted by mail server':'Delivery failed or partially accepted. Check recipients and email configuration before retrying.'})}});
+    await this.prisma.incidentTimelineEvent.create({data:{incidentId:id,actorUserId:this.getUserId(user),eventType:status,payload:JSON.stringify({recipients:[recipients[0],...cc],photoCount,message:status==='EMAIL_SENT'?'Accepted by mail server':'Delivery failed or partially accepted. Check report photos, recipients and email configuration before retrying.'})}});
     return {status:status==='EMAIL_SENT'?'SENT':'FAILED'};
   }
 
