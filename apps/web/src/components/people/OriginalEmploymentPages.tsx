@@ -2,10 +2,10 @@
 import axios from 'axios';
 import {useEffect,useRef,useState} from 'react';
 type Placement={field:string;page:number;x:number;y:number;width:number;height:number;option?:string;label?:string;ack?:string;when?:{field:string;value:string}};
-export function OriginalEmploymentPages({pages,layout,fields,values,onChange,session,errors,signatureData,readOnly=false}:{pages:number[];layout:Placement[];fields:any[];values:any;onChange:(id:string,value:any)=>void;session:string;errors:any;signatureData:string;readOnly?:boolean}){
- return <div className="space-y-7">{pages.map(page=><OriginalPage key={page} {...{page,layout,fields,values,onChange,session,errors,signatureData,readOnly}}/>)}</div>;
+export function OriginalEmploymentPages({pages,layout,fields,values,onChange,session,errors,signatureData,signatureName,readOnly=false}:{pages:number[];layout:Placement[];fields:any[];values:any;onChange:(id:string,value:any)=>void;session:string;errors:any;signatureData:string;signatureName?:string;readOnly?:boolean}){
+ return <div className="space-y-7">{pages.map(page=><OriginalPage key={page} {...{page,layout,fields,values,onChange,session,errors,signatureData,signatureName,readOnly}}/>)}</div>;
 }
-function OriginalPage({page,layout,fields,values,onChange,session,errors,signatureData,readOnly}:any){
+function OriginalPage({page,layout,fields,values,onChange,session,errors,signatureData,signatureName,readOnly}:any){
  const [src,setSrc]=useState(''),[error,setError]=useState(''),[scale,setScale]=useState(1);const element=useRef<HTMLDivElement>(null);
  useEffect(()=>{let url='',cancelled=false;axios.get(`/api/onboarding/pages/${page}`,{headers:{Authorization:`Bearer ${session}`},responseType:'blob'}).then(r=>{url=URL.createObjectURL(r.data);if(!cancelled)setSrc(url);}).catch(()=>setError('This original page could not load. Please reopen the invitation.'));return()=>{cancelled=true;if(url)URL.revokeObjectURL(url);};},[page,session]);
  useEffect(()=>{if(!element.current)return;const observer=new ResizeObserver(entries=>setScale(entries[0].contentRect.width/612));observer.observe(element.current);return()=>observer.disconnect();},[]);
@@ -16,6 +16,7 @@ function OriginalPage({page,layout,fields,values,onChange,session,errors,signatu
   if(f?.when&&values[f.when.field]!==f.when.value||p.when&&values[p.when.field]!==p.when.value)return null;
   const position:any={position:'absolute',left:`${p.x/612*100}%`,top:`${p.y/792*100}%`,width:`${p.width/612*100}%`,height:`${p.height/792*100}%`,fontSize:Math.max(8,Math.min(10,p.height/1.3)*scale),lineHeight:1.1,paddingTop:0,paddingBottom:0,boxSizing:'border-box',resize:'none'};
   const label=f?.label||p.field;const value=values[p.field]??'';
+  if(p.field==='@signature'&&signatureName)return <span key={i} style={{...position,fontFamily:'Georgia,serif',fontStyle:'italic',fontSize:Math.min(12,p.height-1,p.width/Math.max(signatureName.length*.6,1))*scale}} className="pointer-events-none overflow-hidden text-blue-950">{signatureName}</span>;
   if(p.field==='@signature')return signatureData?<img key={i} style={position} src={signatureData} alt="Electronic signature"/>:null;
   if(p.field.startsWith('@'))return <span key={i} style={position} className="pointer-events-none overflow-hidden text-blue-950">{computed(p.field)}</span>;
   if(p.option){const selected=Array.isArray(value)?value.includes(p.option):value===p.option;return <span key={i}><input aria-label={`${label}: ${p.option}`} title={`${label}: ${p.option}`} type="checkbox" style={{...position,appearance:'none',WebkitAppearance:'none',border:'1px solid #64748b',borderRadius:2,backgroundColor:selected?'#4338ca':'#fff',margin:0}} checked={selected} disabled={readOnly} onChange={()=>onChange(p.field,f.type==='multiselect'?(selected?value.filter((v:string)=>v!==p.option):[...(value||[]),p.option]):selected?'':p.option)} className="cursor-pointer focus:ring-2 focus:ring-indigo-400"/>{selected&&<svg aria-hidden="true" viewBox="0 0 12 12" style={{...position,pointerEvents:'none'}}><path d="M2 6l2.5 2.5L10 3" fill="none" stroke="white" strokeWidth="1.8"/></svg>}</span>;}
