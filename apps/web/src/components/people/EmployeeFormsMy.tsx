@@ -6,6 +6,7 @@ import { format, isBefore, isSameDay } from 'date-fns';
 import { CheckCircle2, FileSignature, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '../../lib/api';
+import { CompletedOnboardingForms } from './CompletedOnboardingForms';
 import { useBusiness } from '../../context/business-context';
 
 type AssignmentStatus = 'PENDING' | 'SUBMITTED' | 'VOID';
@@ -95,6 +96,8 @@ export function EmployeeFormsMy() {
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Forms</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">Complete assigned employment forms and SOP acknowledgements.</p>
         </div>
+
+        <CompletedOnboardingForms />
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <StatCard label="Pending" value={stats.pending} danger={stats.overdue > 0} icon={<FileSignature className="w-4 h-4" />} />

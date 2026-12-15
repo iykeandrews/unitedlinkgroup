@@ -6,6 +6,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { ActivityIndicator, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+import CompletedOnboardingScreen from "../screens/CompletedOnboardingScreen";
 import InformationScreen from "../screens/InformationScreen";
 import LoginScreen from "../screens/LoginScreen";
 import MainTabNavigator from "./MainTabNavigator";
@@ -156,6 +157,7 @@ export default function AppNavigator() {
             <Stack.Screen name="Availability" component={AvailabilityScreen} />
             <Stack.Screen name="Settings" component={SettingsScreen} />
             <Stack.Screen name="Information" component={InformationScreen} />
+            <Stack.Screen name="CompletedOnboarding" component={CompletedOnboardingScreen} />
             <Stack.Screen name="OfficerAssessments" component={OfficerAssessmentsScreen} />
             <Stack.Screen name="MyQueries" component={MyQueriesScreen} />
             <Stack.Screen name="ChatThread" component={ChatThreadScreen} />

@@ -13,6 +13,10 @@ class PrivateRecordInterceptor implements NestInterceptor {intercept(context:Exe
 @UseInterceptors(PrivateRecordInterceptor)
 export class OnboardingController {
  constructor(private service:OnboardingService){}
+ @Get('my-completed') @UseGuards(JwtAuthGuard)
+ myCompleted(@Request() req:any){return this.service.myCompleted(req.user);}
+ @Get('my-completed/:id/pdf') @UseGuards(JwtAuthGuard)
+ async myCompletedPdf(@Request() req:any,@Param('id') id:string,@Res() res:Response){const data=await this.service.myCompletedPdf(req.user,id);res.type('application/pdf').setHeader('Content-Disposition','attachment; filename="completed-employment-record.pdf"');res.send(data);}
  @Get('admin') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.BUSINESS_ADMIN,UserRole.SUPER_ADMIN)
  list(@Request() req:any,@Headers('x-business-id') b?:string){return this.service.list(req.user,b);}
  @Post('admin/invite') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.BUSINESS_ADMIN,UserRole.SUPER_ADMIN)

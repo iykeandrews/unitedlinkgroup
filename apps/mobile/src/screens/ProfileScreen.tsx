@@ -912,6 +912,10 @@ export default function ProfileScreen() {
           <Text style={[styles.sectionTitle, { color: palette.text }]}>
             Work resources
           </Text>
+          <TouchableOpacity accessibilityRole="button" onPress={() => navigate("CompletedOnboarding")}>
+            <Text style={{color:palette.cyan,fontSize:16,fontWeight:"700"}}>Completed onboarding forms</Text>
+            <Text style={{color:palette.muted,marginTop:5}}>View, save or share your submitted employment packet.</Text>
+          </TouchableOpacity>
           <TouchableOpacity
             accessibilityRole="button"
             onPress={() => navigate("Information", { kind: "sop" })}

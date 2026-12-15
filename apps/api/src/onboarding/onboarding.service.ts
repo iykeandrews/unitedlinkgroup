@@ -130,6 +130,24 @@ export class OnboardingService {
   });
   return {ok:true,status:submit?'SUBMITTED':'IN_PROGRESS',savedAt:new Date().toISOString(),completedFields};
  }
+ private async ownEmployee(user:any){
+  if(!user?.userId)throw new UnauthorizedException();
+  const employee=await this.db.employee.findFirst({where:{userId:user.userId,...(user.businessId?{businessId:user.businessId}:{})},select:{id:true,businessId:true}});
+  if(!employee)throw new NotFoundException('Employee profile not found');
+  return employee;
+ }
+ async myCompleted(user:any){
+  const employee=await this.ownEmployee(user);
+  const rows=await this.db.employeeOnboarding.findMany({where:{employeeId:employee.id,businessId:employee.businessId,status:'SUBMITTED'},select:{id:true,formType:true,submittedAt:true},orderBy:{submittedAt:'desc'}});
+  return rows.map(row=>({id:row.id,packet:packetLabel(row.formType),submittedAt:row.submittedAt}));
+ }
+ async myCompletedPdf(user:any,id:string){
+  const employee=await this.ownEmployee(user);
+  const row=await this.db.employeeOnboarding.findFirst({where:{id,employeeId:employee.id,businessId:employee.businessId,status:'SUBMITTED'},include:{employee:{include:{user:{select:{email:true}}}}}});
+  if(!row)throw new NotFoundException('Completed employment record not found');
+  const saved=unseal(row.encryptedAnswers);
+  return completedOnboardingPdf({...this.summary(row),sections:row.schemaVersion==='2026-12-09-original'?originalSections(row):onboardingSections(row),values:saved.values||{},signatureName:saved.signatureName,signatureMethod:saved.signatureMethod,signatureData:saved.signatureData});
+ }
  async adminRecord(user:any,id:string,businessId?:string){const b=await this.business(user,businessId);const row=await this.db.employeeOnboarding.findFirst({where:{id,businessId:b.id},include:{employee:{include:{user:{select:{email:true}}}}}});if(!row)throw new NotFoundException('Employment record not found');const {invitationPasswordHash,...answers}=unseal(row.encryptedAnswers);return {...this.summary(row),sections:row.schemaVersion==='2026-12-09-original'?originalSections(row):onboardingSections(row),...answers};}
  async pdf(user:any,id:string,businessId?:string){const record=await this.adminRecord(user,id,businessId);if(record.status!=='SUBMITTED')throw new BadRequestException('The employment packet has not been submitted');return completedOnboardingPdf(record);}
  async emailPdf(user:any,id:string,recipient:string,businessId?:string){
