@@ -53,6 +53,7 @@ model User {
 
 // The Tenant
 model Business {
+  clientPortalAccounts ClientPortalAccount[]
   conductHistory EmployeeHistoryRecord[]
   onboardingInvitations EmployeeOnboarding[]
   flexPayments FlexPay[]
@@ -510,6 +511,8 @@ model EmailTemplate {
 }
 
 model Client {
+  portalEnabled Boolean @default(false)
+  portalAccounts ClientPortalAccount[]
   id          String   @id @default(uuid())
   businessId  String
   business    Business @relation(fields: [businessId], references: [id])
@@ -1403,6 +1406,8 @@ model Qualification {
 }
 
 model IncidentReport {
+  clientVisibleToId String? // Client identity at publication; moving a site does not transfer shared reports.
+  clientVisible Boolean @default(false) // Published to this location’s client portal by the service provider.
   id          String   @id @default(uuid())
   businessId  String
   business    Business @relation(fields: [businessId], references: [id])
@@ -1884,4 +1889,28 @@ model EmployeeHistoryReadReceipt {
   readAt DateTime @default(now())
   @@unique([recordId, userId])
   @@index([userId, readAt])
+}
+
+
+model ClientPortalAccount {
+  id String @id @default(uuid())
+  businessId String
+  business Business @relation(fields:[businessId],references:[id])
+  clientId String
+  client Client @relation(fields:[clientId],references:[id],onDelete:Cascade)
+  email String
+  displayName String
+  passwordHash String
+  status String @default("ACTIVE")
+  permissions String @default("[]")
+  allLocations Boolean @default(true)
+  locationIds String @default("[]")
+  mustChangePassword Boolean @default(true)
+  tokenVersion Int @default(0)
+  lastLoginAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([businessId,email])
+  @@index([businessId,clientId])
 }

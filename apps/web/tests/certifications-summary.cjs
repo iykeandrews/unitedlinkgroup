@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('fs'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
+const {certificationSummary,certificationPage}=require('../src/lib/certification-summary.ts');
+const today='2026-12-17';
+const records=[{status:'EXPIRED',expiryDate:'2027-06-01'},{status:'ACTIVE',expiryDate:'2026-12-17'},{status:'ACTIVE',expiryDate:'2026-12-16'},{status:'ACTIVE'},{status:'PENDING'}];
+assert.deepEqual(certificationSummary(records,today),{total:5,active:3,expiringSoon:1,expired:1,pending:1,bands:[1,0,0,1]});
+const rows=Array.from({length:26},(_,id)=>({id}));
+assert.equal(certificationPage(rows,1,10).items.length,10);
+assert.deepEqual(certificationPage(rows,3,10).items,[{id:20},{id:21},{id:22},{id:23},{id:24},{id:25}]);
+assert.equal(certificationPage(rows.slice(0,5),3,10).current,1);
+assert.deepEqual(certificationPage([],4,25),{pages:1,current:1,items:[],start:0,end:0});
+console.log('PASS status/chart summaries, date boundaries and pagination across empty, partial and shrinking results.');

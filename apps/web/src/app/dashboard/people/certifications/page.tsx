@@ -27,6 +27,8 @@ import { toast } from 'sonner';
 import { UserRole } from '@unitedlinkgroup/types';
 import { Modal } from '@/components/Modal';
 import { credentialDisplay, openQualificationDocument } from '@/lib/qualification-documents';
+import { CertificationCharts } from '@/components/people/CertificationCharts';
+import {certificationStatus, certificationSummary, certificationPage, expiryDays} from '@/lib/certification-summary';
 import ServiceDatePicker from '@/components/invoices/ServiceDatePicker';
 
 interface Employee {
@@ -63,7 +65,10 @@ interface CompanyCertification {
 }
 
 export default function CertificationsPage() {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [openingDocument, setOpeningDocument] = useState<string | null>(null);
+  const [licenseOptions,setLicenseOptions] = useState<{id:string;name:string;jurisdiction:string;issuingOrganization:string}[]>([]);
   const [departmentNames, setDepartmentNames] = useState<string[]>([]);
   const [qualifications, setQualifications] = useState<Qualification[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -75,7 +80,8 @@ export default function CertificationsPage() {
   const [sortConfig, setSortConfig] = useState<{ key: keyof Qualification | 'employeeName'; direction: 'asc' | 'desc' }>({ key: 'expiryDate', direction: 'asc' });
   const [userRole, setUserRole] = useState<string | null>(null);
   const isEmployee = userRole === UserRole.EMPLOYEE;
-  const canManageAll = userRole === UserRole.SUPER_ADMIN;
+  const canManageAll = [UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN,UserRole.MANAGER].includes(userRole as UserRole);
+  const canManageCompany = [UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN].includes(userRole as UserRole);
   const [scope, setScope] = useState<'EMPLOYEES' | 'COMPANY'>('EMPLOYEES');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -107,16 +113,18 @@ export default function CertificationsPage() {
 
       const endpoint = role === UserRole.EMPLOYEE ? '/employees/me/qualifications' : '/employees/qualifications/all';
       const response = await api.get(endpoint);
-      setQualifications(response.data || []);
+      setQualifications((response.data || []).map((q:Qualification)=>({...q,status:certificationStatus(q)})));
       try {
         const options = await api.get('/employees/qualifications/options');
         setDepartmentNames((options.data.departments || []).map((department: any) => department.name));
+        setLicenseOptions(options.data.licenseOptions || (options.data.departments || []).map((d:any)=>({...d,jurisdiction:'Departments',issuingOrganization:''})));
       } catch {
         setDepartmentNames([]);
+        setLicenseOptions([]);
         toast.error('Unable to load license departments. Please refresh.');
       }
 
-      if (role === UserRole.SUPER_ADMIN) {
+      if ([UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN,UserRole.MANAGER].includes(role)) {
         try {
           const empRes = await api.get('/employees', { params: { status: 'ACTIVE' } });
           setEmployees(empRes.data || []);
@@ -124,8 +132,10 @@ export default function CertificationsPage() {
           setEmployees([]);
         }
         try {
+          if(role===UserRole.MANAGER){setCompanyCertifications([]);}else{
           const companyRes = await api.get('/company-certifications');
-          setCompanyCertifications(companyRes.data || []);
+          setCompanyCertifications((companyRes.data || []).map((q:CompanyCertification)=>({...q,status:certificationStatus(q)})));
+          }
         } catch (e) {
           setCompanyCertifications([]);
         }
@@ -151,9 +161,10 @@ export default function CertificationsPage() {
 
   const getStatusColor = (status: string, expiryDate?: string) => {
     if (status === 'EXPIRED') return 'bg-red-100 text-red-800 border-red-200';
+    if (status === 'PENDING') return 'bg-slate-100 text-slate-700 border-slate-200';
     
     if (expiryDate) {
-      const daysUntilExpiry = Math.ceil((new Date(expiryDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+      const daysUntilExpiry = expiryDays(expiryDate)!;
       if (daysUntilExpiry < 0) return 'bg-red-100 text-red-800 border-red-200';
       if (daysUntilExpiry <= 30) return 'bg-orange-100 text-orange-800 border-orange-200';
       if (daysUntilExpiry <= 90) return 'bg-yellow-100 text-yellow-800 border-yellow-200';
@@ -166,13 +177,13 @@ export default function CertificationsPage() {
     if (status === 'EXPIRED') return 'Expired';
     
     if (expiryDate) {
-      const daysUntilExpiry = Math.ceil((new Date(expiryDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+      const daysUntilExpiry = expiryDays(expiryDate)!;
       if (daysUntilExpiry < 0) return 'Expired';
       if (daysUntilExpiry <= 30) return `Expiring in ${daysUntilExpiry} days`;
       if (daysUntilExpiry <= 90) return `Expiring in ${Math.ceil(daysUntilExpiry / 30)} months`;
     }
     
-    return 'Active';
+    return status === 'PENDING' ? 'Pending' : 'Active';
   };
 
   const handleSort = (key: keyof Qualification | 'employeeName') => {
@@ -190,7 +201,7 @@ export default function CertificationsPage() {
                           qual.name.toLowerCase().includes(q) ||
                           (qual.credentialId || '').toLowerCase().includes(q);
     
-    const matchesStatus = statusFilter === 'ALL' || qual.status === statusFilter;
+    const matchesStatus = statusFilter === 'ALL' || (statusFilter === 'EXPIRING' ? qual.status === 'ACTIVE' && expiryDays(qual.expiryDate)! >= 0 && expiryDays(qual.expiryDate)! <= 90 && !!qual.expiryDate : qual.status === statusFilter);
     const matchesType = typeFilter === 'ALL' || qual.type === typeFilter;
 
     return matchesSearch && matchesStatus && matchesType;
@@ -202,7 +213,7 @@ export default function CertificationsPage() {
       qual.name.toLowerCase().includes(q) ||
       (qual.credentialId || '').toLowerCase().includes(q) ||
       (qual.issuingOrganization || '').toLowerCase().includes(q);
-    const matchesStatus = statusFilter === 'ALL' || qual.status === statusFilter;
+    const matchesStatus = statusFilter === 'ALL' || (statusFilter === 'EXPIRING' ? qual.status === 'ACTIVE' && expiryDays(qual.expiryDate)! >= 0 && expiryDays(qual.expiryDate)! <= 90 && !!qual.expiryDate : qual.status === statusFilter);
     const matchesType = typeFilter === 'ALL' || qual.type === typeFilter;
     return matchesSearch && matchesStatus && matchesType;
   });
@@ -239,20 +250,11 @@ export default function CertificationsPage() {
     return 0;
   });
 
-  const stats = {
-    total: (scope === 'COMPANY' ? companyCertifications : qualifications).length,
-    active: (scope === 'COMPANY' ? companyCertifications : qualifications).filter((q: any) => q.status === 'ACTIVE').length,
-    expiringSoon: (scope === 'COMPANY' ? companyCertifications : qualifications).filter((q: any) => {
-      if (!q.expiryDate || q.status !== 'ACTIVE') return false;
-      const days = Math.ceil((new Date(q.expiryDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-      return days >= 0 && days <= 90;
-    }).length,
-    expired: (scope === 'COMPANY' ? companyCertifications : qualifications).filter((q: any) => {
-      if (q.status === 'EXPIRED') return true;
-      if (!q.expiryDate) return false;
-      return new Date(q.expiryDate) < new Date();
-    }).length
-  };
+  const matchingRecords = scope === 'COMPANY' ? sortedCompanyCertifications : sortedQualifications;
+  const pagination = certificationPage(matchingRecords, page, pageSize);
+  const stats = certificationSummary(matchingRecords);
+  useEffect(()=>{setPage(1);},[searchQuery,statusFilter,typeFilter,scope,pageSize,sortConfig.key,sortConfig.direction]);
+  useEffect(()=>{if(page!==pagination.current)setPage(pagination.current);},[page,pagination.current]);
 
   const handleExport = () => {
     if (isEmployee) return;
@@ -397,8 +399,8 @@ export default function CertificationsPage() {
       type: q.type || 'CERTIFICATION',
       issuingOrganization: q.issuingOrganization || '',
       credentialId: q.credentialId || '',
-      issueDate: q.issueDate ? new Date(q.issueDate).toISOString().slice(0, 10) : '',
-      expiryDate: q.expiryDate ? new Date(q.expiryDate).toISOString().slice(0, 10) : '',
+      issueDate: q.issueDate ? q.issueDate.slice(0, 10) : '',
+      expiryDate: q.expiryDate ? q.expiryDate.slice(0, 10) : '',
     });
     setFile(null);
     setIsModalOpen(true);
@@ -413,8 +415,8 @@ export default function CertificationsPage() {
       type: q.type || 'CERTIFICATION',
       issuingOrganization: q.issuingOrganization || '',
       credentialId: q.credentialId || '',
-      issueDate: q.issueDate ? new Date(q.issueDate).toISOString().slice(0, 10) : '',
-      expiryDate: q.expiryDate ? new Date(q.expiryDate).toISOString().slice(0, 10) : '',
+      issueDate: q.issueDate ? q.issueDate.slice(0, 10) : '',
+      expiryDate: q.expiryDate ? q.expiryDate.slice(0, 10) : '',
     });
     setFile(null);
     setIsModalOpen(true);
@@ -453,8 +455,8 @@ export default function CertificationsPage() {
         type: formData.type,
         issuingOrganization: formData.issuingOrganization.trim() || undefined,
         credentialId: formData.credentialId.trim() || undefined,
-        issueDate: formData.issueDate ? new Date(formData.issueDate).toISOString() : undefined,
-        expiryDate: formData.expiryDate ? new Date(formData.expiryDate).toISOString() : undefined,
+        issueDate: formData.issueDate ? formData.issueDate+'T00:00:00.000Z' : null,
+        expiryDate: formData.expiryDate ? formData.expiryDate+'T00:00:00.000Z' : null,
         ...(fileUrl ? { fileUrl } : {}),
       };
 
@@ -528,7 +530,7 @@ export default function CertificationsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-slate-900" style={{colorScheme:'light'}}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -558,7 +560,7 @@ export default function CertificationsPage() {
         </div>
       </div>
 
-      {canManageAll && (
+      {canManageCompany && (
         <div className="bg-white p-2 rounded-xl shadow-sm border border-gray-200 inline-flex gap-2">
           <button
             type="button"
@@ -633,6 +635,7 @@ export default function CertificationsPage() {
           >
             <option value="ALL">All Status</option>
             <option value="ACTIVE">Active</option>
+            <option value="EXPIRING">Expiring within 90 days</option>
             <option value="EXPIRED">Expired</option>
             <option value="PENDING">Pending</option>
           </select>
@@ -650,6 +653,8 @@ export default function CertificationsPage() {
           </select>
         </div>
       </div>
+
+      {!loading && <CertificationCharts records={matchingRecords} />}
 
       {/* Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -683,6 +688,7 @@ export default function CertificationsPage() {
                     )}
                   </div>
                 </th>
+                <th className="px-6 py-4 cursor-pointer hover:bg-gray-100" onClick={()=>handleSort('issueDate')}>Issue Date</th>
                 <th className="px-6 py-4 cursor-pointer hover:bg-gray-100" onClick={() => handleSort('expiryDate')}>
                   <div className="flex items-center gap-2">
                     Expiry Date
@@ -705,18 +711,18 @@ export default function CertificationsPage() {
             <tbody className="divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan={isEmployee || scope === 'COMPANY' ? 5 : 6} className="px-6 py-8 text-center text-gray-500">
+                  <td colSpan={isEmployee || scope === 'COMPANY' ? 6 : 7} className="px-6 py-8 text-center text-gray-500">
                     Loading qualifications...
                   </td>
                 </tr>
               ) : (scope === 'COMPANY' ? sortedCompanyCertifications.length === 0 : sortedQualifications.length === 0) ? (
                 <tr>
-                  <td colSpan={isEmployee || scope === 'COMPANY' ? 5 : 6} className="px-6 py-8 text-center text-gray-500">
+                  <td colSpan={isEmployee || scope === 'COMPANY' ? 6 : 7} className="px-6 py-8 text-center text-gray-500">
                     No qualifications found matching your filters.
                   </td>
                 </tr>
               ) : (
-                (scope === 'COMPANY' ? (sortedCompanyCertifications as any[]) : (sortedQualifications as any[])).map((qual: any) => (
+                pagination.items.map((qual: any) => (
                   <tr key={qual.id} className="hover:bg-gray-50 transition-colors">
                     {!isEmployee && scope === 'EMPLOYEES' && qual.employee && (
                       <td className="px-6 py-4">
@@ -745,6 +751,7 @@ export default function CertificationsPage() {
                         {qual.type}
                       </span>
                     </td>
+                    <td className="px-6 py-4 whitespace-nowrap">{credentialDisplay(qual.issueDate)}</td>
                     <td className="px-6 py-4">
                       {qual.expiryDate ? (
                         <div className="flex items-center gap-1.5">
@@ -825,13 +832,16 @@ export default function CertificationsPage() {
           </table>
         </div>
         
-        {/* Pagination could go here */}
-        {!loading && sortedQualifications.length > 0 && (
-          <div className="px-6 py-4 border-t border-gray-200 bg-gray-50 text-xs text-gray-500 flex justify-between items-center">
-            <span>Showing {sortedQualifications.length} qualifications</span>
-            {/* Simple placeholder for now */}
-          </div>
-        )}
+        {!loading && <nav aria-label="Certifications pagination" className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-200 bg-gray-50 px-6 py-4 text-sm text-gray-600">
+          <span aria-live="polite">Showing {pagination.start}–{pagination.end} of {matchingRecords.length} credentials</span>
+          <div className="flex flex-wrap items-center gap-3"><label>Rows per page <select aria-label="Rows per page" className="ml-2 rounded border bg-white p-2" value={pageSize} onChange={e=>setPageSize(Number(e.target.value))}>{[10,25,50].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+          <button aria-label="First page" disabled={pagination.current===1} onClick={()=>setPage(1)} className="rounded border bg-white px-3 py-2 disabled:opacity-40">First</button>
+          <button disabled={pagination.current===1} onClick={()=>setPage(pagination.current-1)} className="rounded border bg-white px-3 py-2 disabled:opacity-40">Previous</button>
+          <span>Page {pagination.current} of {pagination.pages}</span>
+          <button disabled={pagination.current===pagination.pages} onClick={()=>setPage(pagination.current+1)} className="rounded border bg-white px-3 py-2 disabled:opacity-40">Next</button>
+          <button aria-label="Last page" disabled={pagination.current===pagination.pages} onClick={()=>setPage(pagination.pages)} className="rounded border bg-white px-3 py-2 disabled:opacity-40">Last</button></div>
+        </nav>}
+
       </div>
 
       <Modal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); resetForm(); }} title={editingId ? 'Update certification' : 'Add certification'} maxWidth="max-w-2xl">
@@ -857,12 +867,12 @@ export default function CertificationsPage() {
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
               {formData.type === 'LICENSE' && scope === 'EMPLOYEES' ? (
-                <select aria-label="License name / department" value={formData.name} onChange={event => setFormData(current => ({...current, name:event.target.value}))} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                  <option value="">Select a department</option>
+                <select aria-label="License name / department" value={formData.name} onChange={event => {const name=event.target.value;const option=licenseOptions.find(d=>d.name===name);setFormData(current=>({...current,name,...(option?.issuingOrganization?{issuingOrganization:option.issuingOrganization}:{})}));}} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                  <option value="">Select a license / department</option>
                   {formData.name && !departmentNames.includes(formData.name) && <option value={formData.name}>{formData.name} (existing)</option>}
-                  {departmentNames.map(name => <option key={name} value={name}>{name}</option>)}
+                  {Array.from(new Set(licenseOptions.map(option=>option.jurisdiction))).map(group=><optgroup key={group} label={group}>{licenseOptions.filter(option=>option.jurisdiction===group).map(option=><option key={option.id} value={option.name}>{option.name}</option>)}</optgroup>)}
                 </select>
-              ) : <input value={formData.name} onChange={event => setFormData(current => ({...current, name:event.target.value}))} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Certification name" />}
+              ) : <input value={formData.name} onChange={event => {const name=event.target.value;const option=licenseOptions.find(d=>d.name===name);setFormData(current=>({...current,name,...(option?.issuingOrganization?{issuingOrganization:option.issuingOrganization}:{})}));}} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Certification name" />}
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
@@ -897,11 +907,11 @@ export default function CertificationsPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Issue Date</label>
-              <ServiceDatePicker label="Issue date (MM/DD/YYYY)" value={formData.issueDate} onChange={value => setFormData(current => ({...current, issueDate:value}))} max={formData.expiryDate || undefined} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
+              <ServiceDatePicker label="Issue date (MM/DD/YYYY)" value={formData.issueDate} onChange={value => setFormData(current => ({...current, issueDate:value}))} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
-              <ServiceDatePicker label="Expiry date (MM/DD/YYYY)" value={formData.expiryDate} onChange={value => setFormData(current => ({...current, expiryDate:value}))} min={formData.issueDate || undefined} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
+              <ServiceDatePicker label="Expiry date (MM/DD/YYYY)" value={formData.expiryDate} onChange={value => setFormData(current => ({...current, expiryDate:value}))} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">Document</label>

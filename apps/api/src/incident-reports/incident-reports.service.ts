@@ -106,6 +106,7 @@ export class IncidentReportsService {
     businessIdHeader?: string,
     context?: { userAgent?: string }
   ) {
+    if ('clientVisible' in data || 'clientVisibleToId' in data) throw new BadRequestException('Use the client portal sharing controls to publish incident reports');
     const businessId = await this.resolveBusinessId(user, businessIdHeader);
     await this.validateBusinessAccess(businessId, user);
 
@@ -402,6 +403,8 @@ export class IncidentReportsService {
   }
 
   async update(id: string, data: Partial<CreateIncidentReportDto>, user: any) {
+    if ('clientVisible' in data || 'clientVisibleToId' in data) throw new BadRequestException('Use the client portal sharing controls to publish incident reports');
+    const clientContentChanged = ['title','description','responseAction','buildingArea','locationId','images'].some(key => (data as any)[key] !== undefined);
     const report = await this.prisma.incidentReport.findUnique({ where: { id } });
     if (!report) throw new NotFoundException('Incident report not found');
 
@@ -418,6 +421,7 @@ export class IncidentReportsService {
         where: { id },
         data: {
           ...rest,
+          ...(clientContentChanged ? { clientVisible: false, clientVisibleToId: null } : {}),
           images: images ? JSON.stringify(images) : undefined,
           evidenceCollected: nextEvidenceCollected,
           date: nextIncidentAt ?? undefined,

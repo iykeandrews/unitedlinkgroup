@@ -9,6 +9,12 @@ const editable = [
   "fileUrl",
   "status",
 ] as const;
+export function credentialStatus(expiry: unknown, fallback = 'ACTIVE', now = new Date()) {
+  if (!expiry) return fallback;
+  const day = now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const expiryDay = expiry instanceof Date ? expiry.toISOString().slice(0,10) : String(expiry).slice(0,10);
+  return expiryDay < day ? 'EXPIRED' : 'ACTIVE';
+}
 export function qualificationFields(input: any, existing?: any) {
   if (!input || typeof input !== "object" || Array.isArray(input))
     throw new BadRequestException("Invalid credential details");
@@ -41,5 +47,13 @@ export function qualificationFields(input: any, existing?: any) {
     data.expiryDate !== undefined ? data.expiryDate : existing?.expiryDate;
   if (issue && expiry && +new Date(expiry) < +new Date(issue))
     throw new BadRequestException("Expiry date cannot be before issue date");
+  for (const key of ["issueDate", "expiryDate"]) {
+    if (data[key] != null) {
+      const day = typeof data[key] === "string" ? data[key].slice(0,10) : new Date(data[key]).toISOString().slice(0,10);
+      data[key] = new Date(day + "T00:00:00.000Z");
+    }
+  }
+  if (data.expiryDate !== undefined) data.status = credentialStatus(data.expiryDate, "ACTIVE");
+  else if (expiry) data.status = credentialStatus(expiry);
   return data;
 }

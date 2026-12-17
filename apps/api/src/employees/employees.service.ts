@@ -1,5 +1,6 @@
+import { departmentLicenseOptions } from './license-options';
 import { availabilityInput } from './availability-input';
-import { qualificationFields } from "./qualification-fields";
+import { qualificationFields, credentialStatus } from "./qualification-fields";
 import { rateChanges } from "./rate-history.util";
 import { normalizeEmployment, effectivePay } from "./employment.util";
 import { Injectable, BadRequestException, NotFoundException, Logger, ForbiddenException } from '@nestjs/common';
@@ -279,7 +280,7 @@ export class EmployeesService {
     const whereClause: any = {
       employee: {
         businessId,
-        status: { in: ['ACTIVE', 'ON_LEAVE'] },
+        status: 'ACTIVE',
       },
       OR: [
         { status: 'EXPIRED' },
@@ -317,7 +318,7 @@ export class EmployeesService {
       },
     });
 
-    return qualifications;
+    return qualifications.map(q => ({...q, status: credentialStatus(q.expiryDate, q.status)}));
   }
 
   async getAllQualifications(user: any, businessIdHeader?: string) {
@@ -344,7 +345,7 @@ export class EmployeesService {
       },
     });
 
-    return qualifications;
+    return qualifications.map(q => ({...q, status: credentialStatus(q.expiryDate, q.status)}));
   }
 
   async qualificationOptions(user: any, businessIdHeader?: string) {
@@ -354,7 +355,7 @@ export class EmployeesService {
       select: { id: true, name: true },
       orderBy: { name: 'asc' },
     });
-    return { departments, issuingOrganizations: ['DLCP', 'Maryland State Police Licensing Division'] };
+    return { departments, licenseOptions: departmentLicenseOptions(departments), issuingOrganizations: ['DLCP', 'Maryland State Police Licensing Division'] };
   }
 
   async getMyQualifications(user: any, businessIdHeader?: string) {
@@ -368,10 +369,7 @@ export class EmployeesService {
   async addMyQualification(user: any, data: any, businessIdHeader?: string) {
     const employee = await this.getMe(user, businessIdHeader);
     data = qualificationFields(data);
-    let status = data.status || 'ACTIVE';
-    if (data.expiryDate && new Date(data.expiryDate) < new Date()) {
-      status = 'EXPIRED';
-    }
+    const status = data.status || 'ACTIVE';
     return this.prisma.qualification.create({
       data: {
         ...data,
@@ -387,10 +385,7 @@ export class EmployeesService {
     if (!qual) throw new NotFoundException('Qualification not found');
     data = qualificationFields(data, qual);
 
-    if (data.expiryDate) {
-      if (new Date(data.expiryDate) < new Date()) data.status = 'EXPIRED';
-      else if (qual.status === 'EXPIRED' && !data.status) data.status = 'ACTIVE';
-    }
+
     return this.prisma.qualification.update({
       where: { id: qualificationId },
       data,
@@ -510,11 +505,8 @@ export class EmployeesService {
   async addQualification(user: any, employeeId: string, data: any, businessIdHeader?: string) {
     await this.findOne(user, employeeId, businessIdHeader);
     
-    // Auto status update based on expiry
-    let status = data.status || 'ACTIVE';
-    if (data.expiryDate && new Date(data.expiryDate) < new Date()) {
-      status = 'EXPIRED';
-    }
+    data = qualificationFields(data);
+    const status = data.status || 'ACTIVE';
 
     return this.prisma.qualification.create({
       data: {
@@ -532,12 +524,6 @@ export class EmployeesService {
     await this.findOne(user, qual.employeeId, businessIdHeader);
     data = qualificationFields(data, qual);
 
-    // Auto status update based on expiry
-    if (data.expiryDate) {
-      if (new Date(data.expiryDate) < new Date()) {
-        data.status = 'EXPIRED';
-      }
-    }
 
     return this.prisma.qualification.update({
       where: { id: qualificationId },
@@ -575,16 +561,17 @@ export class EmployeesService {
       where: {
         status: 'ACTIVE',
         expiryDate: { not: null, gte: today },
-        employee: { status: { in: ['ACTIVE', 'ON_LEAVE'] } },
+        employee: { status: 'ACTIVE' },
         type: { in: ['CERTIFICATION', 'LICENSE'] },
       },
       include: {
-        employee: { select: { id: true, firstName: true, lastName: true, userId: true, businessId: true, business: { select: { ownerId: true } } } },
+        employee: { select: { id: true, firstName: true, lastName: true, status: true, userId: true, businessId: true, business: { select: { ownerId: true } } } },
       },
     });
 
     for (const qual of expiringCandidates) {
       const employee = (qual as any).employee;
+      if (employee?.status !== 'ACTIVE') continue;
       const admins = qual.type === 'LICENSE' ? await this.prisma.employee.findMany({
         where: { businessId: employee.businessId, status: 'ACTIVE', user: { role: UserRole.BUSINESS_ADMIN } },
         select: { userId: true },

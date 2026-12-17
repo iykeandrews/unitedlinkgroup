@@ -1,3 +1,4 @@
+import { credentialStatus, qualificationFields } from '../employees/qualification-fields';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { UserRole } from '@unitedlinkgroup/types';
@@ -39,10 +40,11 @@ export class CompanyCertificationsService {
   async list(user: any, headerBusinessId?: string, queryBusinessId?: string) {
     const businessId = await this.resolveBusinessId(user, headerBusinessId, queryBusinessId);
     await this.assertBusinessAccess(user, businessId);
-    return this.prisma.companyCertification.findMany({
+    const rows = await this.prisma.companyCertification.findMany({
       where: { businessId },
       orderBy: { expiryDate: 'asc' },
     });
+    return rows.map(q => ({...q,status:credentialStatus(q.expiryDate,q.status)}));
   }
 
   async create(user: any, headerBusinessId: string | undefined, dto: UpsertCompanyCertificationDto, queryBusinessId?: string) {
@@ -50,8 +52,8 @@ export class CompanyCertificationsService {
     await this.assertBusinessAccess(user, businessId);
     const userId = this.getUserId(user);
 
-    let status = dto.status || 'ACTIVE';
-    if (dto.expiryDate && new Date(dto.expiryDate) < new Date()) status = 'EXPIRED';
+    const dates = qualificationFields(dto);
+    const status = dates.status || 'ACTIVE';
 
     return this.prisma.companyCertification.create({
       data: {
@@ -60,8 +62,8 @@ export class CompanyCertificationsService {
         type: dto.type || 'CERTIFICATION',
         issuingOrganization: dto.issuingOrganization || null,
         credentialId: dto.credentialId || null,
-        issueDate: dto.issueDate ? new Date(dto.issueDate) : null,
-        expiryDate: dto.expiryDate ? new Date(dto.expiryDate) : null,
+        issueDate: dates.issueDate ?? null,
+        expiryDate: dates.expiryDate ?? null,
         fileUrl: dto.fileUrl || null,
         status,
         createdByUserId: userId,
@@ -80,17 +82,14 @@ export class CompanyCertificationsService {
     if (dto.type !== undefined) data.type = dto.type;
     if (dto.issuingOrganization !== undefined) data.issuingOrganization = dto.issuingOrganization || null;
     if (dto.credentialId !== undefined) data.credentialId = dto.credentialId || null;
-    if (dto.issueDate !== undefined) data.issueDate = dto.issueDate ? new Date(dto.issueDate) : null;
-    if (dto.expiryDate !== undefined) data.expiryDate = dto.expiryDate ? new Date(dto.expiryDate) : null;
+    if (dto.issueDate !== undefined) data.issueDate = dto.issueDate || null;
+    if (dto.expiryDate !== undefined) data.expiryDate = dto.expiryDate || null;
     if (dto.fileUrl !== undefined) data.fileUrl = dto.fileUrl || null;
 
-    if (dto.status !== undefined) {
-      data.status = dto.status;
-    } else if (dto.expiryDate) {
-      data.status = new Date(dto.expiryDate) < new Date() ? 'EXPIRED' : 'ACTIVE';
-    }
+    if(dto.status !== undefined)data.status=dto.status;
+    const normalized = qualificationFields(data, existing);
 
-    return this.prisma.companyCertification.update({ where: { id }, data });
+    return this.prisma.companyCertification.update({ where: { id }, data: normalized });
   }
 
   async delete(user: any, headerBusinessId: string | undefined, id: string, queryBusinessId?: string) {

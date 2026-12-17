@@ -52,6 +52,11 @@ export function ShiftModal({
      notes: ''
    });
 
+   const [officerSearch,setOfficerSearch]=useState('');
+   const [replacementSearch,setReplacementSearch]=useState('');
+   const officerMatches=(employee:Employee,search:string)=>{const haystack=[employee.firstName,employee.lastName,employee.email].filter(Boolean).join(' ').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return search.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/).every(word=>haystack.includes(word));};
+   const matchingOfficers=employees.filter(employee=>officerMatches(employee,officerSearch));
+   const matchingReplacements=employees.filter(employee=>employee.id!==formData.employeeId&&officerMatches(employee,replacementSearch));
    const [saving, setSaving] = useState(false);
    const saveInFlight = useRef(false);
    const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -86,6 +91,7 @@ export function ShiftModal({
 
   useEffect(() => {
     if (isOpen) {
+      setOfficerSearch('');setReplacementSearch('');
       if (shift) {
         const start = new Date(shift.startTime);
         const end = shift.endTime ? new Date(shift.endTime) : null;
@@ -293,11 +299,13 @@ export function ShiftModal({
 
   const findReplacement = () => {
     setReplacementId('');
+    setReplacementSearch('');
     setReplacementMode('EDIT');
     setShowReplacementPicker(true);
   };
   const reassignCoverage = () => {
     setReplacementId('');
+    setReplacementSearch('');
     setReplacementMode('COVERAGE');
     setShowReplacementPicker(true);
   };
@@ -432,7 +440,8 @@ export function ShiftModal({
                     </div>
                     <div className="flex-1">
                         <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wide">Employee</label>
-                        <select
+                        {!placementControlsDisabled&&<input type="search" aria-label="Search officers" placeholder="Search officers by name or email…" value={officerSearch} onChange={event=>setOfficerSearch(event.target.value)} className="mb-2 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"/>}
+                        <select aria-label="Select officer"
                             required
                             disabled={placementControlsDisabled}
                             className={`w-full bg-transparent border-none p-0 text-sm font-medium text-slate-900 dark:text-white focus:ring-0 ${placementControlsDisabled ? 'cursor-default' : 'cursor-pointer hover:underline'}`}
@@ -440,12 +449,13 @@ export function ShiftModal({
                             onChange={e => setFormData({ ...formData, employeeId: e.target.value })}
                         >
                             <option value="">Select Employee</option>
-                            {employees.map(emp => (
+                            {employees.filter(emp => officerMatches(emp,officerSearch)||emp.id===formData.employeeId).map(emp => (
                                 <option key={emp.id} value={emp.id}>
                                     {emp.firstName} {emp.lastName} {emp.hourlyRate ? `(${formatCurrency(emp.hourlyRate, selectedBusiness?.currencyCode)}/hr)` : ''}
                                 </option>
                             ))}
                         </select>
+                        {!placementControlsDisabled&&officerSearch&&<p role="status" className="mt-1 text-xs text-slate-500">{matchingOfficers.length?matchingOfficers.length+' matching officers':'No officers match your search.'}</p>}
                     </div>
                 </div>
 
@@ -456,7 +466,7 @@ export function ShiftModal({
                     </div>
                     <div className="flex-1">
                         <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wide">Location</label>
-                        <select
+                        <select aria-label="Select location"
                             required
                             disabled={placementControlsDisabled}
                             className={`w-full bg-transparent border-none p-0 text-sm font-medium text-slate-900 dark:text-white focus:ring-0 ${placementControlsDisabled ? 'cursor-default' : 'cursor-pointer hover:underline'}`}
@@ -938,18 +948,21 @@ export function ShiftModal({
               <div className="p-4 border-b border-slate-200 dark:border-slate-700 font-semibold">Find replacement</div>
               <div className="p-4 space-y-3">
                 <label className="block text-sm">Select employee</label>
+                <input type="search" aria-label="Search replacement officers" placeholder="Search officers by name or email…" value={replacementSearch} onChange={event=>setReplacementSearch(event.target.value)} className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"/>
                 <select
+                  aria-label="Select replacement officer"
                   value={replacementId}
                   onChange={(e) => setReplacementId(e.target.value)}
                   className="w-full rounded-md border border-slate-300 dark:border-slate-600 px-3 py-2 bg-white dark:bg-slate-700 text-sm"
                 >
                   <option value="">Choose an employee</option>
-                  {employees.filter(e => e.id !== formData.employeeId).map(e => (
+                  {employees.filter(e => e.id !== formData.employeeId&&(officerMatches(e,replacementSearch)||e.id===replacementId)).map(e => (
                     <option key={e.id} value={e.id}>
                         {e.firstName} {e.lastName} {e.hourlyRate ? `(${formatCurrency(e.hourlyRate, selectedBusiness?.currencyCode)}/hr)` : ''}
                       </option>
                   ))}
                 </select>
+                {replacementSearch&&<p role="status" className="text-xs text-slate-500">{matchingReplacements.length?matchingReplacements.length+' matching officers':'No officers match your search.'}</p>}
               </div>
               <div className="p-4 flex justify-end gap-2 border-t border-slate-200 dark:border-slate-700">
                 <button onClick={() => { setShowReplacementPicker(false); }} className="px-4 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-600">Cancel</button>

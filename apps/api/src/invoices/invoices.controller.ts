@@ -20,7 +20,7 @@ import { Roles } from "../auth/roles.decorator";
 import { UserRole } from "@unitedlinkgroup/types";
 import { UpdateInvoiceDto } from "./dto/update-invoice.dto";
 import { RecordPaymentDto, VoidPaymentDto } from "./dto/record-payment.dto";
-import { generateInvoicePdf } from "./invoice-pdf";
+import { renderInvoiceDocument } from "./invoice-document";
 import { CreateInvoiceDto } from "./dto/create-invoice.dto";
 
 @Controller("invoices")
@@ -245,7 +245,7 @@ export class InvoicesController {
       req.user,
       header,
     );
-    const pdf = await generateInvoicePdf({ business, invoice });
+    const pdf = await renderInvoiceDocument(business, invoice);
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",

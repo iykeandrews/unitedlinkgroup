@@ -1,3 +1,4 @@
+import { invoiceDocumentRelations } from './invoice-document';
 import { invoiceEmail } from "./invoice-email";
 import { firstEmailTerms } from "./invoice-terms";
 import { resolveInvoiceLogo } from "./invoice-logo";
@@ -23,12 +24,7 @@ import {
   PAYMENT_METHODS,
 } from "./invoice-accounting";
 import { RecordPaymentDto, VoidPaymentDto } from "./dto/record-payment.dto";
-const include = {
-  items: true,
-  client: true,
-  location: true,
-  payments: { orderBy: { createdAt: "desc" as const } },
-};
+const include = invoiceDocumentRelations;
 @Injectable()
 export class InvoicesService {
   constructor(

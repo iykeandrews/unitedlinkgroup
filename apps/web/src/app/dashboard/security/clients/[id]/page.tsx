@@ -7,10 +7,14 @@ import { ChevronLeft, Save, Building, MapPin, Phone, CreditCard, Plus, ExternalL
 import { toast } from 'sonner';
 import api from '../../../../../lib/api';
 import InvoiceList from '../../../../../components/invoices/InvoiceList';
+import ClientPortalAccess from '@/components/clients/ClientPortalAccess';
+import {useAuth} from '@/context/auth-context';
 import AddressAutocomplete from '../../../../../components/ui/AddressAutocomplete';
 
 export default function ClientDetailsPage() {
   const router = useRouter();
+  const {user}=useAuth();
+  const canManagePortal=['SUPER_ADMIN','BUSINESS_ADMIN'].includes(String(user?.role));
   const params = useParams();
   const { id } = params;
 
@@ -205,7 +209,8 @@ export default function ClientDetailsPage() {
 
       {/* Tabs */}
       <div className="border-b border-slate-200 dark:border-slate-700 mb-6">
-        <nav className="-mb-px flex space-x-8">
+        <nav className="-mb-px flex space-x-8 overflow-x-auto">
+          {canManagePortal&&<button onClick={()=>setActiveTab('portal')} className={'shrink-0 border-b-2 px-1 pb-4 text-sm font-medium '+(activeTab==='portal'?'border-blue-500 text-blue-600':'border-transparent text-slate-500')}>Client Portal</button>}
           <button
             onClick={() => setActiveTab('profile')}
             className={`pb-4 px-1 border-b-2 font-medium text-sm transition-colors ${
@@ -242,6 +247,7 @@ export default function ClientDetailsPage() {
         </nav>
       </div>
 
+      {activeTab==='portal'&&canManagePortal&&<ClientPortalAccess clientId={String(id)}/>}
       {/* Tab Content */}
       {activeTab === 'profile' && (
         <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl">
