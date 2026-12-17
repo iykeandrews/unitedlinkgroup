@@ -35,6 +35,7 @@ function match(row,where={}){
  if(v instanceof Date)return +new Date(actual)===+v;
  if(v&&typeof v==='object'){
   if('in'in v)return v.in.includes(actual);
+  if('not'in v)return actual!==v.not;
   if('contains'in v)return String(actual||'').toLowerCase().includes(String(v.contains).toLowerCase());
   if('gte'in v||'lt'in v)return (!v.gte||+new Date(actual)>=+v.gte)&&(!v.lt||+new Date(actual)<+v.lt);
   return actual!=null&&match(actual,v);
@@ -133,6 +134,13 @@ if(require.main===module)(async()=>{
  await assert.rejects(()=>service.authenticate('client_portal_session='+sessionBeforeRecovery.token),e=>e.status===401);
  const recovered=await service.login({businessId:b1.id,email:input.email,password:'RecoveredPassword123!'});assert.equal(recovered.profile.mustChangePassword,false);
  assert.ok(!JSON.stringify(audits).includes(resetToken));
+  for(let i=0;i<127;i++)incidents.push({...incidents[0],id:uuid(),title:'Pagination report '+i,clientVisible:i%2===0,clientVisibleToId:c1.id});
+ const adminPage=await service.adminIncidents(admin,c1.id,{page:2,pageSize:10});assert.equal(adminPage.page,2);assert.equal(adminPage.items.length,10);assert.equal(adminPage.total,131);assert.equal(adminPage.pages,14);assert.ok(adminPage.items.every(r=>r.location.name.startsWith('Sample')));
+ const clamped=await service.adminIncidents(admin,c1.id,{page:99,pageSize:10});assert.equal(clamped.page,14);assert.equal(clamped.items.length,1);
+ const privateReports=await service.adminIncidents(admin,c1.id,{pageSize:50,sharing:'private'});assert.ok(privateReports.items.every(r=>!r.clientVisible));assert.equal(privateReports.total,privateReports.summary.private);
+ const searched=await service.adminIncidents(admin,c1.id,{search:'Pagination report 26',sharing:'shared',pageSize:10});assert.equal(searched.total,1);
+ await assert.rejects(()=>service.adminIncidents(admin,c1.id,{locationId:l3.id}),e=>e.status===400);
+ await assert.rejects(()=>service.adminIncidents({...admin,role:'MANAGER'},c1.id,{}),e=>e.status===403);
   assert.ok(audits.length>8);
  console.log('PASS client portal: isolated credentials, first-login password, cookie auth, tenant/site boundaries, invoice and photo/PDF ownership, explicit incident publication, private field exclusion, permission/suspension/re-enable revocation, export controls, invitation targeting, audit privacy, DST and CSRF.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -31,9 +31,23 @@ export class ClientPortalService{
  async provider(id:string){const b=await this.db.business.findFirst({where:{id,status:'ACTIVE'},select:{id:true,name:true}});if(!b)throw new NotFoundException('Service provider not found');return b;}
  async admin(user:any,clientId:string,header?:string){
   const {business:b,client:c}=await this.client(user,clientId,header);
-  const [accounts,locations,incidents]=await Promise.all([this.accounts.findMany({where:{businessId:b.id,clientId},orderBy:{createdAt:'desc'}}),this.db.location.findMany({where:{businessId:b.id,clientId},select:{id:true,name:true,address:true,status:true}}),this.db.incidentReport.findMany({where:{businessId:b.id,location:{businessId:b.id,clientId}},select:{id:true,title:true,reportNumber:true,incidentAt:true,reportedAt:true,severity:true,status:true,description:true,responseAction:true,buildingArea:true,clientVisible:true,clientVisibleToId:true,location:{select:{name:true}}},orderBy:{reportedAt:'desc'},take:100})]);
-  return {enabled:(c as any).portalEnabled,loginUrl:this.loginUrl(b.id),provider:b.name,client:c.name,accounts:accounts.map(safeAccount),locations,incidents:incidents.map(r=>({...r,clientVisible:r.clientVisible&&r.clientVisibleToId===clientId}))};
+  const [accounts,locations]=await Promise.all([this.accounts.findMany({where:{businessId:b.id,clientId},orderBy:{createdAt:'desc'}}),this.db.location.findMany({where:{businessId:b.id,clientId},select:{id:true,name:true,address:true,status:true}})]);
+  return {enabled:(c as any).portalEnabled,loginUrl:this.loginUrl(b.id),provider:b.name,client:c.name,contactEmail:c.email,accounts:accounts.map(safeAccount),locations};
  }
+ async adminIncidents(user:any,clientId:string,q:any,header?:string){
+  const {business:b}=await this.client(user,clientId,header),pagination=portalPage(q);
+  if(q.sharing&&!['all','shared','private'].includes(q.sharing))throw new BadRequestException('Choose a valid sharing filter.');
+  const scope={businessId:b.id,location:{businessId:b.id,clientId}};
+  if(q.locationId&&!await this.db.location.findFirst({where:{id:String(q.locationId),businessId:b.id,clientId},select:{id:true}}))throw new BadRequestException('Select a site belonging to this client.');
+  const shared={clientVisible:true,clientVisibleToId:clientId};
+  const search=String(q.search||'').trim().slice(0,120);
+  const where={...scope,...(q.locationId?{location:{...scope.location,id:String(q.locationId)}}:{}),...(q.sharing==='shared'?shared:q.sharing==='private'?{OR:[{clientVisible:false},{clientVisibleToId:null},{clientVisibleToId:{not:clientId}}]}:{}),...(search?{AND:[{OR:[{title:{contains:search,mode:'insensitive' as const}},{reportNumber:{contains:search,mode:'insensitive' as const}}]}]}:{})};
+  const [total,all,sharedCount]=await Promise.all([this.db.incidentReport.count({where}),this.db.incidentReport.count({where:scope}),this.db.incidentReport.count({where:{...scope,...shared}})]);
+  const pages=Math.max(1,Math.ceil(total/pagination.pageSize)),page=Math.min(pagination.page,pages);
+  const rows=await this.db.incidentReport.findMany({where,select:{...incidentSelect,clientVisible:true,clientVisibleToId:true},orderBy:[{reportedAt:'desc'},{id:'desc'}],skip:(page-1)*pagination.pageSize,take:pagination.pageSize});
+  return {items:rows.map(r=>({...r,images:undefined,photoCount:jsonArray(r.images).length,clientVisible:r.clientVisible&&r.clientVisibleToId===clientId})),total,page,pageSize:pagination.pageSize,pages,summary:{total:all,shared:sharedCount,private:all-sharedCount}};
+ }
+
  async settings(user:any,clientId:string,enabled:boolean,header?:string){
   const {business:b}=await this.client(user,clientId,header);
   await this.db.$transaction(async tx=>{await tx.client.update({where:{id:clientId},data:{portalEnabled:enabled} as any});await (tx as any).clientPortalAccount.updateMany({where:{businessId:b.id,clientId},data:{tokenVersion:{increment:1}}});await tx.auditLog.create({data:{businessId:b.id,userId:user.userId,action:enabled?'CLIENT_PORTAL_ENABLED':'CLIENT_PORTAL_DISABLED',resource:'CLIENT_PORTAL',resourceId:clientId}});});

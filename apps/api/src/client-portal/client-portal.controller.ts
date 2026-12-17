@@ -48,6 +48,8 @@ export class ClientPortalController{
  }
  @Get('admin/:clientId') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN)
  admin(@Request() req:any,@Param('clientId') id:string,@Headers('x-business-id') businessId?:string){return this.service.admin(req.user,id,businessId);}
+ @Get('admin/:clientId/incidents') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN)
+ adminIncidents(@Request() req:any,@Param('clientId') id:string,@Query() query:any,@Headers('x-business-id') businessId?:string){return this.service.adminIncidents(req.user,id,query,businessId);}
  @Patch('admin/:clientId/settings') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN)
  settings(@Request() req:any,@Param('clientId') id:string,@Body() dto:PortalSettingsDto,@Headers('x-business-id') businessId?:string){return this.service.settings(req.user,id,dto.enabled,businessId);}
  @Post('admin/:clientId/accounts') @UseGuards(JwtAuthGuard,RolesGuard) @Roles(UserRole.SUPER_ADMIN,UserRole.BUSINESS_ADMIN)
