@@ -156,6 +156,12 @@ export function buildFinanceSummary(data: any, query: any) {
     }
   }
   for (const repayment of data.repayments) {
+    // Payroll-linked repayments belong to the earning period, not the payment date.
+    if (repayment.payroll) {
+      const start = new Date(repayment.payroll.periodStart).toISOString().slice(0, 10);
+      const end = new Date(repayment.payroll.periodEnd).toISOString().slice(0, 10);
+      if (start < from || end > to) continue;
+    }
     if (
       repayment.payrollId &&
       (stubLoanIds.has(repayment.payrollId + "|" + repayment.loanId) ||

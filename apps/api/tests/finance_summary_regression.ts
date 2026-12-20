@@ -137,6 +137,19 @@ async function main() {
   assert.equal(report.totals.approvedHours, 12);
   assert.equal(report.totals.scheduledHours, 8);
   assert.equal(report.totals.deductions, 20);
+  const repayment = (id: string, amount: number, payroll?: any) => ({
+    id, loanId: id, payrollId: payroll ? id : null, payroll,
+    date: new Date("2026-09-25T12:00Z"), amount,
+    loan: {employeeId:"W2", employee:w2},
+  });
+  const priorPeriod = buildFinanceSummary({...data, repayments:[
+    ...data.repayments,
+    repayment("prior-payroll-paid-late", 500, {periodStart:new Date("2026-09-01"),periodEnd:new Date("2026-09-15")}),
+    repayment("standalone", 7),
+    repayment("current-payroll", 9, {periodStart:new Date("2026-09-16"),periodEnd:new Date("2026-09-30")}),
+  ]}, query);
+  assert.equal(priorPeriod.totals.deductions,36);
+  assert(!priorPeriod.deductions.some((d:any)=>d.reference==="prior-payroll-paid-late"));
   const worker = report.workers.find((w) => w.employeeId === "W2");
   assert.equal(worker.taxParts.futa, 0.42);
   assert.equal(worker.employerTax, 12.66);
